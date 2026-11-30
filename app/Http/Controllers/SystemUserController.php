@@ -20,21 +20,27 @@ class SystemUserController extends Controller
     {
         /* Users: oldest → latest */
         /* System Users */
+        /* System Users: Oldest → Latest */
         $users = User::query()
             ->with(['roles', 'doctor'])
             ->oldest('created_at')
             ->get()
             ->each(function ($user) {
-                $user->profile_image =
-                    $user->hasRole('doctor') &&
-                    $user->doctor &&
-                    $user->doctor->image
-                    ? asset($user->doctor->image)
-                    : (
-                        $user->profile_picture
-                        ? asset($user->profile_picture)
-                        : asset('uploads/images/default.jpg')
-                    );
+                $defaultImage = asset('uploads/images/default.jpg');
+
+                $doctorImage = $user->hasRole('doctor')
+                    ? $user->doctor?->image
+                    : null;
+
+                $profileImage = $user->profile_picture;
+
+                if ($doctorImage && file_exists(public_path($doctorImage))) {
+                    $user->profile_image = asset($doctorImage);
+                } elseif ($profileImage && file_exists(public_path($profileImage))) {
+                    $user->profile_image = asset($profileImage);
+                } else {
+                    $user->profile_image = $defaultImage;
+                }
             });
 
         /* Patient appointments eligible for creating a patient account */
@@ -152,9 +158,7 @@ class SystemUserController extends Controller
         $draw = (int) $request->input('draw', 1);
         $start = (int) $request->input('start', 0);
         $length = (int) $request->input('length', 10);
-
         $totalRecords = User::count();
-
         $filteredRecords = (clone $query)->count();
 
         $users = $query

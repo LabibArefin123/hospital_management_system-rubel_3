@@ -1,30 +1,37 @@
-$(document).ready(function () {
+(function ($) {
     "use strict";
 
-    const filterSection = $("#systemUserFilterSection");
-    const toggleButton = $("#toggleSystemUserFilter");
-    const buttonText = $("#systemUserFilterButtonText");
-    const searchInput = $("#systemUserSearch");
+    $(document).on("click", "#toggleSystemUserFilter", function () {
+        const button = $(this);
+        const section = $("#systemUserFilterSection");
+        const buttonText = $("#systemUserFilterButtonText");
 
-    if (!filterSection.length || !toggleButton.length) {
-        return;
-    }
+        if (!section.length) {
+            console.error("System User Filter Section not found.");
+            return;
+        }
 
-    toggleButton.on("click", function () {
-        filterSection.toggleClass("d-none");
+        section.toggleClass("d-none");
 
-        if (filterSection.hasClass("d-none")) {
-            buttonText.text(
-                window.SystemUserFilterState.hasActiveFilter()
-                    ? "Filter Applied"
-                    : "Filter Users",
-            );
-        } else {
-            buttonText.text("Hide Filter");
+        const isOpen = !section.hasClass("d-none");
 
-            setTimeout(function () {
-                searchInput.trigger("focus");
-            }, 100);
+        button.attr("aria-expanded", isOpen ? "true" : "false");
+
+        buttonText.text(isOpen ? "Hide Filters" : "Filter Users");
+
+        button.toggleClass("active", isOpen);
+
+        if (isOpen) {
+            $("#systemUserRoleFilter").trigger("focus");
         }
     });
-});
+
+    /*
+     * Update active filter appearance when role changes.
+     */
+    $(document).on("change", "#systemUserRoleFilter", function () {
+        if (window.SystemUserFilterState) {
+            window.SystemUserFilterState.update();
+        }
+    });
+})(jQuery);

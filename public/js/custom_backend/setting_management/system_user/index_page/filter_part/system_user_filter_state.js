@@ -3,53 +3,58 @@
 
     window.SystemUserFilterState = {
         getTable: function () {
-            if ($.fn.DataTable.isDataTable("#dataTables")) {
-                return $("#dataTables").DataTable();
+            if (!$.fn.DataTable || !$.fn.DataTable.isDataTable("#dataTables")) {
+                return null;
             }
 
-            return null;
+            return $("#dataTables").DataTable();
         },
 
-        hasActiveFilter: function () {
-            const searchValue = $("#systemUserSearch").val().trim();
-            const roleValue = $("#systemUserRoleFilter").val().trim();
-
-            return searchValue !== "" || roleValue !== "";
+        getRole: function () {
+            return $("#systemUserRoleFilter").val() || "";
         },
 
-        updateClearSearchButton: function () {
-            const searchInput = $("#systemUserSearch");
-            const clearSearchButton = $("#systemUserClearSearch");
+        updateButton: function () {
+            const role = this.getRole();
+            const button = $("#toggleSystemUserFilter");
 
-            if (searchInput.val().trim() !== "") {
-                clearSearchButton.removeClass("d-none");
-            } else {
-                clearSearchButton.addClass("d-none");
+            button.toggleClass("active", Boolean(role));
+        },
+
+        apply: function () {
+            const table = this.getTable();
+
+            if (!table) {
+                console.error(
+                    "System Users DataTable has not been initialized.",
+                );
+                return;
             }
+
+            const role = this.getRole();
+
+            const escapedRole = $.fn.dataTable.util.escapeRegex(role);
+
+            /*
+             * Role is the second column (index 1).
+             * Exact matching prevents partial role matches.
+             */
+            table
+                .column(1)
+                .search(role ? "^" + escapedRole + "$" : "", true, false)
+                .draw();
+
+            this.updateButton();
         },
 
-        updateFilterButton: function () {
-            const toggleButton = $("#toggleSystemUserFilter");
-            const buttonText = $("#systemUserFilterButtonText");
+        clear: function () {
+            $("#systemUserRoleFilter").val("");
 
-            if (this.hasActiveFilter()) {
-                toggleButton
-                    .removeClass("btn-outline-primary")
-                    .addClass("btn-primary");
-
-                buttonText.text("Filter Applied");
-            } else {
-                toggleButton
-                    .removeClass("btn-primary")
-                    .addClass("btn-outline-primary");
-
-                buttonText.text("Filter Users");
-            }
+            this.apply();
         },
 
         update: function () {
-            this.updateClearSearchButton();
-            this.updateFilterButton();
+            this.updateButton();
         },
     };
 })(window, jQuery);

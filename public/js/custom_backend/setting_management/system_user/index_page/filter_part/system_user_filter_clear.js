@@ -1,34 +1,12 @@
-$(document).ready(function () {
+(function ($) {
     "use strict";
 
-    const clearButton = $("#clearSystemUserFilter");
-    const clearSearchButton = $("#clearSystemUserSearch");
-    const searchInput = $("#systemUserSearch");
-    const roleFilter = $("#systemUserRoleFilter");
-
-    clearButton.on("click", function (event) {
-        event.preventDefault();
-        searchInput.val("");
-        roleFilter.val("");
-
-        const table = window.SystemUserFilterState.getTable();
-
-        if (table) {
-            table.search("");
-            table.column(1).search("");
-            table.draw();
+    $(document).on("click", "#clearSystemUserFilter", function () {
+        if (!window.SystemUserFilterState) {
+            console.error("SystemUserFilterState is not loaded.");
+            return;
         }
 
-        window.SystemUserFilterState.update();
+        window.SystemUserFilterState.clear();
     });
-
-    clearSearchButton.on("click", function (event) {
-        event.preventDefault();
-
-        searchInput.val("");
-
-        window.SystemUserFilterState.update();
-
-        searchInput.trigger("focus");
-    });
-});
+})(jQuery);

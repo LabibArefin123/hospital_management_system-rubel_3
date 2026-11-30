@@ -1,50 +1,26 @@
-$(document).ready(function () {
+(function ($) {
     "use strict";
-    const applyButton = $("#applySystemUserFilter");
 
-    if (!applyButton.length) {
-        return;
-    }
-
-    applyButton.on("click", function (event) {
-        event.preventDefault();
-
-        const table = window.SystemUserFilterState.getTable();
-
-        if (!table) {
-            console.warn(
-                "[System User Filter] DataTable #dataTables is not initialized.",
-            );
-
+    $(document).on("click", "#applySystemUserFilter", function () {
+        if (!window.SystemUserFilterState) {
+            console.error("SystemUserFilterState is not loaded.");
             return;
         }
 
-        const searchValue = $("#systemUserSearch").val().trim();
-        const roleValue = $("#systemUserRoleFilter").val().trim();
-
-        table.search(searchValue);
+        window.SystemUserFilterState.apply();
 
         /*
-        |--------------------------------------------------------------------------
-        | DATA TABLE COLUMN INDEX
-        |--------------------------------------------------------------------------
-        |
-        | 0 = #
-        | 1 = Role
-        | 2 = Picture
-        | 3 = Name
-        | 4 = Email
-        | 5 = Primary Phone
-        | 6 = Alt. Phone
-        | 7 = Username
-        | 8 = Actions
-        |
-        */
+         * Close filter section after applying.
+         */
+        $("#systemUserFilterSection").addClass("d-none");
 
-        table.column(1).search(roleValue);
+        $("#toggleSystemUserFilter").attr("aria-expanded", "false");
 
-        table.draw();
+        $("#systemUserFilterButtonText").text("Filter Users");
 
-        window.SystemUserFilterState.update();
+        $("#toggleSystemUserFilter").toggleClass(
+            "active",
+            Boolean($("#systemUserRoleFilter").val()),
+        );
     });
-});
+})(jQuery);

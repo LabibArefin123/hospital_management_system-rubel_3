@@ -1,16 +1,24 @@
-/** PATIENT USER AUTO FILL CORE */
 (function (window, $) {
     "use strict";
+
     window.PatientAutoFill = window.PatientAutoFill || {};
+
+    const PatientAutoFill = window.PatientAutoFill;
+
     PatientAutoFill.elements = {};
+
     PatientAutoFill.initElements = function () {
-        this.elements.appointmentSelect = $("#patientAppointment");
-        this.elements.nameInput = $("#patientUserName");
-        this.elements.phoneInput = $("#patientUserPhone");
-        this.elements.emailInput = $("#patientUserEmail");
-        this.elements.infoBox = $("#patientUserInfo");
-        this.elements.submitButton = $("#patientUserSubmit");
-        this.elements.modal = $("#patientUserModal");
-        this.elements.form = $("#patientUserForm");
+        this.elements = {
+            appointmentSelect: $("#patientAppointment"),
+            nameInput: $("#patientUserName"),
+            phoneInput: $("#patientUserPhone"),
+            emailInput: $("#patientUserEmail"),
+            passwordInput: $("#patientUserPassword"),
+            confirmationInput: $("#patientUserPasswordConfirmation"),
+            infoBox: $("#patientUserInfo"),
+            submitButton: $("#patientUserSubmit"),
+            modal: $("#patientUserModal"),
+            form: $("#patientUserForm"),
+        };
     };
 })(window, jQuery);
