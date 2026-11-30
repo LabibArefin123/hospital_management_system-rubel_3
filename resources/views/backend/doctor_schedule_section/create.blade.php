@@ -16,13 +16,7 @@
 @stop
 
 @section('content_header')
-    <div class="doctor-schedule-header">
-        <h1>Add New Doctor Schedule</h1>
-        <a href="{{ route('doctor-schedules.index') }}" class="doctor-schedule-back-btn btn btn-warning"><i
-                class="fas fa-arrow-left"></i>
-            <span>Go Back</span>
-        </a>
-    </div>
+    @include('backend.doctor_schedule_section.partial_layout.create_page.header_part')
 @stop
 
 @section('content')
@@ -30,7 +24,6 @@
     @include('backend.doctor_schedule_section.partial_layout.create_page.part_1')
     {{-- FORM SECTION --}}
     @include('backend.doctor_schedule_section.partial_layout.create_page.part_2')
-
 @stop
 
 @section('js')

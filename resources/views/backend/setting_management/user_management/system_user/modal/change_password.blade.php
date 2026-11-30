@@ -60,7 +60,7 @@
                         </label>
                         <div class="input-group">
                             <input type="password" name="password" id="password" class="form-control"
-                                placeholder="Enter new password" autocomplete="new-password" required>
+                                placeholder="Enter new password" autocomplete="new-password">
                             <div class="input-group-append">
                                 <button type="button" class="btn btn-outline-secondary toggle-password"
                                     data-target="password" tabindex="-1">
@@ -78,8 +78,7 @@
                         </label>
                         <div class="input-group">
                             <input type="password" name="password_confirmation" id="password_confirmation"
-                                class="form-control" placeholder="Confirm new password" autocomplete="new-password"
-                                required>
+                                class="form-control" placeholder="Confirm new password" autocomplete="new-password">
                             <div class="input-group-append">
                                 <button type="button" class="btn btn-outline-secondary toggle-password"
                                     data-target="password_confirmation" tabindex="-1">

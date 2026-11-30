@@ -12,23 +12,7 @@
 @stop
 
 @section('content_header')
-    <div class="doctor-page-header">
-        <div class="doctor-header-content">
-            <div class="doctor-header-icon">
-                <i class="fas fa-user-md"></i>
-            </div>
-
-            <div>
-                <h1>Add New Doctor</h1>
-                <p>Create a professional doctor profile and manage their information.</p>
-            </div>
-        </div>
-
-        <a href="{{ route('doctors.index') }}" class="doctor-back-btn">
-            <i class="fas fa-arrow-left"></i>
-            <span>Go Back</span>
-        </a>
-    </div>
+    @include('backend.doctor_page.partial_layout.create_page.header_part')
 @stop
 
 @section('content')

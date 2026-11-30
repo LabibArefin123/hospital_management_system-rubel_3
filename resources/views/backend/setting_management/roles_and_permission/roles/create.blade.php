@@ -12,39 +12,18 @@
 @stop
 
 @section('content_header')
-    <div class="role-page-header">
-        <div class="role-header-content">
-            <div class="role-header-icon">
-                <i class="fas fa-user-shield"></i>
-            </div>
-            <div>
-                <h1>Create Role</h1>
-                <p>Create a new role and configure access permissions.</p>
-            </div>
-        </div>
-
-        <a href="{{ route('roles.index') }}" class="role-back-btn">
-            <i class="fas fa-arrow-left"></i>
-            <span>Back to Roles</span>
-        </a>
-    </div>
+    @include('backend.setting_management.roles_and_permission.roles.partial_layout.create_page.header_part')
 @stop
 
 @section('content')
     {{-- ERROR ALERT --}}
     @include('backend.setting_management.roles_and_permission.roles.partial_layout.error_message')
-
-    <form method="POST"
-        action="{{ route('roles.store') }}"
-        data-confirm="create">
+    <form method="POST" action="{{ route('roles.store') }}" data-confirm="create">
         @csrf
-
         {{-- ROLE INFO --}}
         @include('backend.setting_management.roles_and_permission.roles.partial_layout.create_page.part_1')
-
         {{-- GLOBAL ACTION CARD --}}
         @include('backend.setting_management.roles_and_permission.roles.partial_layout.create_page.part_2')
-
         {{-- PERMISSION SECTION --}}
         <div class="permission-manager-card">
             {{-- HEADER --}}
@@ -53,12 +32,6 @@
             {{-- SCROLLABLE BODY --}}
             @include('backend.setting_management.roles_and_permission.roles.partial_layout.create_page.part_4')
         </div>
-
-        {{-- PAGINATION --}}
-        <div class="d-flex justify-content-center mt-4">
-            {{ $permissions->links('pagination::bootstrap-5') }}
-        </div>
-
         {{-- SUBMIT --}}
         <div class="role-submit-wrapper">
             <button type="submit" class="role-submit-btn">
@@ -70,8 +43,16 @@
 @stop
 
 @section('js')
-    <script src="{{ asset('js/custom_backend/setting_management/roles_and_permission/roles/create_page/role-global-select.js') }}"></script>
-    <script src="{{ asset('js/custom_backend/setting_management/roles_and_permission/roles/create_page/role-global-unselect.js') }}"></script>
-    <script src="{{ asset('js/custom_backend/setting_management/roles_and_permission/roles/create_page/role-group-select.js') }}"></script>
-    <script src="{{ asset('js/custom_backend/setting_management/roles_and_permission/roles/create_page/role-group-unselect.js') }}"></script>
+    <script
+        src="{{ asset('js/custom_backend/setting_management/roles_and_permission/roles/create_page/role-global-select.js') }}">
+    </script>
+    <script
+        src="{{ asset('js/custom_backend/setting_management/roles_and_permission/roles/create_page/role-global-unselect.js') }}">
+    </script>
+    <script
+        src="{{ asset('js/custom_backend/setting_management/roles_and_permission/roles/create_page/role-group-select.js') }}">
+    </script>
+    <script
+        src="{{ asset('js/custom_backend/setting_management/roles_and_permission/roles/create_page/role-group-unselect.js') }}">
+    </script>
 @stop

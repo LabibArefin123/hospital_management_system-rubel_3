@@ -16,5 +16,13 @@
 @import url("./custom_layout/backend-brand.css");
 @import url("./custom_components/backend-hover.css");
 @import url("./custom_components/backend-animation.css");
+@import url("./custom_components/datatable_part/datatable_base.css");
+/* @import url("./custom_components/datatable_part/datatable_controls.css"); */
+@import url("./custom_components/datatable_part/datatable_table.css");
+@import url("./custom_components/datatable_part/datatable_resp.css");
+@import url("./custom_components/datatable_part/datatable_table/datatable_table_base.css");
+@import url("./custom_components/datatable_part/datatable_table/datatable_table_body.css");
+@import url("./custom_components/datatable_part/datatable_table/datatable_table_header.css");
+@import url("./custom_components/datatable_part/datatable_table/datatable_table_elements.css");
 
 @import url("./custom_utilities/backend-responsive.css");

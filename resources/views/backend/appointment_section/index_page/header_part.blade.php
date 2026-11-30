@@ -1,0 +1,13 @@
+ <div class="appointment-page-header">
+     <div class="appointment-page-heading">
+         <div class="appointment-page-icon"><i class="fas fa-calendar-check"></i></div>
+         <div>
+             <h1>Appointment Management</h1>
+             <p>Manage doctor consultations and healthcare service appointments.</p>
+         </div>
+     </div>
+     <div class="appointment-page-summary">
+         <span><i class="fas fa-calendar-alt"></i> {{ $doctorAppointments->count() + $serviceAppointments->count() }}
+             Total</span>
+     </div>
+ </div>
