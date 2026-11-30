@@ -1,0 +1,72 @@
+/* =========================================
+   NEWSLETTER SHOW - DETAIL ITEMS
+========================================= */
+
+.newsletter-detail-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    min-width: 0;
+    padding: 22px 10px;
+    border-bottom: 1px solid #f0f2f5;
+}
+
+/* Detail Icons */
+
+.newsletter-detail-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 39px;
+    height: 39px;
+    color: #198754;
+    background: #eaf7ef;
+    border-radius: 9px;
+    font-size: 15px;
+}
+
+.domain-detail-icon {
+    color: #2563eb;
+    background: #eff6ff;
+}
+
+.date-detail-icon {
+    color: #7c3aed;
+    background: #f3eefe;
+}
+
+.id-detail-icon {
+    color: #d97706;
+    background: #fff7e8;
+}
+
+/* Detail Content */
+
+.newsletter-detail-content {
+    min-width: 0;
+}
+
+.newsletter-detail-content label {
+    display: block;
+    margin-bottom: 7px;
+    color: #98a2b3;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+.newsletter-detail-value {
+    color: #344054;
+    font-size: 13px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.newsletter-detail-content small {
+    display: block;
+    margin-top: 5px;
+    color: #98a2b3;
+    font-size: 10px;
+}

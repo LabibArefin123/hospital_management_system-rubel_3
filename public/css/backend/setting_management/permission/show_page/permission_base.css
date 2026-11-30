@@ -1,0 +1,127 @@
+/* =========================================
+   PERMISSION SHOW - HEADER
+========================================= */
+
+.permission-show-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 25px;
+    margin-bottom: 22px;
+    background: linear-gradient(120deg, #ffffff, #f4f8ff);
+    border: 1px solid #e7edf5;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(16, 24, 40, 0.035);
+}
+
+.permission-show-header-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+.permission-show-header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 57px;
+    height: 57px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #167d50, #20a36a);
+    border-radius: 14px;
+    font-size: 23px;
+    box-shadow: 0 5px 12px rgba(25, 135, 84, 0.2);
+}
+
+.permission-show-header-text h1 {
+    margin: 0 0 6px;
+    color: #182230;
+    font-size: 23px;
+    font-weight: 750;
+}
+
+.permission-show-header-text p {
+    margin: 0 0 10px;
+    color: #667085;
+    font-size: 13px;
+}
+
+.permission-show-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    color: #98a2b3;
+    font-size: 11px;
+}
+
+.permission-show-breadcrumb i {
+    font-size: 9px;
+}
+
+.permission-show-breadcrumb a {
+    color: #667085;
+    text-decoration: none;
+}
+
+.permission-show-breadcrumb a:hover {
+    color: #198754;
+}
+
+.permission-show-breadcrumb strong {
+    color: #198754;
+}
+
+/* Header Actions */
+
+.permission-show-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-shrink: 0;
+}
+
+.permission-show-back-btn,
+.permission-show-edit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 9px 14px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none !important;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.permission-show-back-btn {
+    color: #475467;
+    background: #ffffff;
+    border-color: #e4e7ec;
+}
+
+.permission-show-back-btn:hover {
+    color: #198754;
+    background: #eaf7ef;
+    border-color: #b7e4c7;
+}
+
+.permission-show-edit-btn {
+    color: #ffffff;
+    background: #198754;
+    border-color: #198754;
+}
+
+.permission-show-edit-btn:hover {
+    color: #ffffff;
+    background: #146c43;
+    border-color: #146c43;
+    transform: translateY(-2px);
+}

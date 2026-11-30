@@ -1,0 +1,132 @@
+/* =========================================
+   PERMISSION SHOW - RESPONSIVE
+========================================= */
+
+@media (max-width: 1199.98px) {
+    .permission-show-content {
+        grid-template-columns: minmax(0, 1.4fr) minmax(230px, 0.8fr);
+    }
+
+    .permission-overview-card {
+        padding: 17px;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .permission-show-overview {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .permission-show-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .permission-show-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 19px;
+    }
+
+    .permission-show-header-content {
+        align-items: flex-start;
+    }
+
+    .permission-show-header-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 20px;
+    }
+
+    .permission-show-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .permission-show-cancel-btn,
+    .permission-show-update-btn {
+        width: 100%;
+    }
+
+    .permission-roles-card-header {
+        padding: 18px;
+    }
+
+    .permission-show-header-text h1 {
+        font-size: 19px;
+    }
+
+    .permission-show-header-actions {
+        width: 100%;
+    }
+
+    .permission-show-header-actions > a {
+        flex: 1;
+    }
+
+    .permission-show-overview {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .permission-show-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 18px;
+    }
+
+    .permission-show-card-body {
+        grid-template-columns: 1fr;
+        padding: 5px 17px;
+    }
+
+    .permission-detail-item {
+        padding: 17px 5px;
+    }
+}
+
+@media (max-width: 480px) {
+    .permission-show-header-content {
+        gap: 11px;
+    }
+
+    .permission-show-header-text h1 {
+        font-size: 17px;
+    }
+
+    .permission-show-header-text p {
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .permission-show-breadcrumb {
+        gap: 6px;
+        font-size: 9px;
+    }
+
+    .permission-show-header-actions {
+        flex-direction: column;
+    }
+
+    .permission-show-header-actions > a {
+        width: 100%;
+    }
+
+    .permission-show-card-heading h5 {
+        font-size: 13px;
+    }
+
+      .permission-roles-card-body {
+        padding: 14px;
+    }
+
+    .permission-role-item {
+        gap: 8px;
+    }
+
+    .permission-role-badge {
+        font-size: 8px;
+    }
+
+}

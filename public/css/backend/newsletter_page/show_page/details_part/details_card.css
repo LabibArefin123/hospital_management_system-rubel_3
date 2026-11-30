@@ -1,0 +1,73 @@
+/* =========================================
+   NEWSLETTER SHOW - INFORMATION CARD
+========================================= */
+
+.newsletter-show-card {
+    overflow: hidden;
+}
+
+/* Card Header */
+
+.newsletter-show-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 21px 23px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.newsletter-show-card-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.newsletter-show-title-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    color: #198754;
+    background: #eaf7ef;
+    border-radius: 10px;
+    font-size: 17px;
+}
+
+.newsletter-show-card-title h3 {
+    margin: 0 0 5px;
+    color: #182230;
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.newsletter-show-card-title p {
+    margin: 0;
+    color: #98a2b3;
+    font-size: 11px;
+}
+
+/* Record Badge */
+
+.newsletter-record-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    color: #475467;
+    background: #f2f4f7;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Card Body */
+
+.newsletter-show-card-body {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    padding: 8px 22px;
+}

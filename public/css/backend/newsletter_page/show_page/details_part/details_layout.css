@@ -1,0 +1,18 @@
+/* =========================================
+   NEWSLETTER SHOW - CONTENT LAYOUT
+========================================= */
+
+.newsletter-show-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(250px, 0.8fr);
+    gap: 20px;
+    align-items: stretch;
+}
+
+.newsletter-show-card,
+.newsletter-summary-card {
+    background: #ffffff;
+    border: 1px solid #e8edf3;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(16, 24, 40, 0.035);
+}

@@ -1,0 +1,121 @@
+/* =========================================
+   NEWSLETTER SHOW - RESPONSIVE
+========================================= */
+
+@media (max-width: 1199.98px) {
+    .newsletter-show-content {
+        grid-template-columns: minmax(0, 1.4fr) minmax(220px, 0.8fr);
+    }
+
+    .newsletter-show-overview-card {
+        padding: 17px;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .newsletter-show-overview {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .newsletter-show-content {
+        grid-template-columns: 1fr;
+    }
+
+    .newsletter-summary-card {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .newsletter-show-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 19px;
+    }
+
+    .newsletter-show-header-content {
+        align-items: flex-start;
+    }
+
+    .newsletter-show-header-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 20px;
+    }
+
+    .newsletter-show-header-text h1 {
+        font-size: 19px;
+    }
+
+    .newsletter-show-header-actions,
+    .newsletter-back-btn {
+        width: 100%;
+    }
+
+    .newsletter-show-overview {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .newsletter-show-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 18px;
+    }
+
+    .newsletter-show-card-body {
+        grid-template-columns: 1fr;
+        padding: 5px 17px;
+    }
+
+    .newsletter-detail-item {
+        padding: 17px 5px;
+    }
+
+    .newsletter-show-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .newsletter-show-footer form,
+    .newsletter-footer-back,
+    .newsletter-footer-delete {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .newsletter-show-header-content {
+        gap: 11px;
+    }
+
+    .newsletter-show-header-text h1 {
+        font-size: 17px;
+    }
+
+    .newsletter-show-header-text p {
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .newsletter-show-breadcrumb {
+        gap: 6px;
+        font-size: 9px;
+    }
+
+    .newsletter-show-overview-card {
+        padding: 16px;
+    }
+
+    .newsletter-show-card-title h3 {
+        font-size: 13px;
+    }
+
+    .newsletter-record-badge {
+        font-size: 9px;
+    }
+
+    .newsletter-summary-card {
+        padding: 20px 17px;
+    }
+}

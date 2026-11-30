@@ -1,0 +1,100 @@
+/* =========================================
+   NEWSLETTER SHOW - HEADER
+========================================= */
+
+.newsletter-show-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 25px;
+    margin-bottom: 22px;
+    background: linear-gradient(120deg, #ffffff, #f4f8ff);
+    border: 1px solid #e7edf5;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(16, 24, 40, 0.035);
+}
+
+.newsletter-show-header-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+.newsletter-show-header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 57px;
+    height: 57px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #167d50, #20a36a);
+    border-radius: 14px;
+    font-size: 23px;
+    box-shadow: 0 5px 12px rgba(25, 135, 84, 0.2);
+}
+
+.newsletter-show-header-text h1 {
+    margin: 0 0 6px;
+    color: #182230;
+    font-size: 23px;
+    font-weight: 750;
+}
+
+.newsletter-show-header-text p {
+    margin: 0 0 10px;
+    color: #667085;
+    font-size: 13px;
+}
+
+.newsletter-show-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    color: #98a2b3;
+    font-size: 11px;
+}
+
+.newsletter-show-breadcrumb i {
+    font-size: 9px;
+}
+
+.newsletter-show-breadcrumb a {
+    color: #667085;
+    text-decoration: none;
+}
+
+.newsletter-show-breadcrumb a:hover {
+    color: #198754;
+}
+
+.newsletter-show-breadcrumb strong {
+    color: #198754;
+}
+
+.newsletter-back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 15px;
+    color: #ffffff;
+    background: #198754;
+    border: 1px solid #198754;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none !important;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.newsletter-back-btn:hover {
+    color: #ffffff;
+    background: #146c43;
+    border-color: #146c43;
+    transform: translateY(-2px);
+}

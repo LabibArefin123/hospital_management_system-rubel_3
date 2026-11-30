@@ -1,0 +1,65 @@
+/* =========================================
+   NEWSLETTER SHOW - FOOTER ACTIONS
+========================================= */
+
+.newsletter-show-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px 21px;
+    margin-top: 20px;
+    background: #ffffff;
+    border: 1px solid #e8edf3;
+    border-radius: 11px;
+}
+
+.newsletter-show-footer form {
+    margin: 0;
+}
+
+/* Common Button Styles */
+
+.newsletter-footer-back,
+.newsletter-footer-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 37px;
+    padding: 9px 14px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Back Button */
+
+.newsletter-footer-back {
+    color: #475467;
+    background: #f2f4f7;
+    border-color: #e4e7ec;
+}
+
+.newsletter-footer-back:hover {
+    color: #198754;
+    background: #eaf7ef;
+}
+
+/* Delete Button */
+
+.newsletter-footer-delete {
+    color: #dc3545;
+    background: #fff1f2;
+    border-color: #ffe0e3;
+}
+
+.newsletter-footer-delete:hover {
+    color: #ffffff;
+    background: #dc3545;
+    border-color: #dc3545;
+}

@@ -7,8 +7,7 @@
     <link rel="stylesheet" href="{{ asset('css/backend/setting_management/permission/index_page/permission_total.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/setting_management/permission/index_page/permission_form.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/setting_management/permission/index_page/permission_table.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/setting_management/permission/index_page/permission_responsive.css') }}">
+    <link rel="stylesheet"href="{{ asset('css/backend/setting_management/permission/index_page/permission_resp.css') }}">
 @stop
 
 @section('content_header')
@@ -226,13 +225,16 @@
 
                                 <td class="text-center">
                                     <div class="permission-action-buttons">
-
                                         <a href="{{ route('permissions.edit', $permission->id) }}"
-                                            class="permission-edit-btn">
+                                            class="btn btn-sm permission-edit-btn">
                                             <i class="fas fa-edit"></i>
                                             <span>Edit</span>
                                         </a>
-
+                                        <a href="{{ route('permissions.show', $permission->id) }}"
+                                            class="btn btn-sm btn-info">
+                                            <i class="fas fa-eye"></i>
+                                            View
+                                        </a>
                                         <form action="{{ route('permissions.destroy', $permission->id) }}" method="POST"
                                             class="permission-delete-form">
                                             @csrf
@@ -240,7 +242,7 @@
 
                                             <button
                                                 onclick="return confirm('Are you sure you want to delete this permission?')"
-                                                type="submit" class="permission-delete-btn">
+                                                type="submit" class="btn btn-sm permission-delete-btn">
                                                 <i class="fas fa-trash"></i>
                                                 <span>Delete</span>
                                             </button>

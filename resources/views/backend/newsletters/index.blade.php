@@ -2,60 +2,31 @@
 
 @section('title', 'Newsletter Subscribers')
 
+@section('adminlte_css')
+    <link rel="stylesheet" href="{{ asset('css/backend/newsletter_page/index_page/newsletter_base.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/newsletter_page/index_page/newsletter_header.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/newsletter_page/index_page/newsletter_table.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/newsletter_page/index_page/newsletter_resp.css') }}">
+@endsection
+
+@section('content_header')
+    @include('backend.newsletters.partials.index_page.header_part')
+@endsection
+
 @section('content')
+    <div class="newsletter-page">
+        {{-- Overview Section --}}
+        @include('backend.newsletters.partials.index_page.part_1')
 
-    <div class="card">
+        {{-- Subscriber Table --}}
+        <div class="newsletter-table-card">
+            @include('backend.newsletters.partials.index_page.table_header')
+            @include('backend.newsletters.partials.index_page.table_content')
 
-        <div class="card-header bg-primary text-white">
-            <h5 class="mb-0">Newsletter Subscribers</h5>
+            {{-- Pagination --}}
+            @if ($newsletters->hasPages())
+                @include('backend.newsletters.partials.index_page.pagination_part')
+            @endif
         </div>
-
-        <div class="card-body table-responsive">
-
-            <table class="table table-bordered table-hover">
-                <thead>
-                    <tr>
-                        <th>#</th>
-                        <th>Email</th>
-                        <th>Domain</th>
-                        <th>Subscribed At</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    @foreach ($newsletters as $key => $item)
-                        <tr>
-                            <td>{{ $key + 1 }}</td>
-                            <td>{{ $item->email }}</td>
-                            <td>{{ $item->domain }}</td>
-                            <td>{{ $item->created_at->format('d M Y,  H:i:s A') }}</td>
-                            <td>
-                                <a href="{{ route('newsletters.show', $item->id) }}" class="btn btn-sm btn-info">
-                                    View
-                                </a>
-
-                                <form action="{{ route('newsletters.destroy', $item->id) }}" method="POST" class="d-inline">
-
-                                    @csrf
-                                    @method('DELETE')
-
-                                    <button class="btn btn-sm btn-danger">
-                                        Delete
-                                    </button>
-
-                                </form>
-                            </td>
-                        </tr>
-                    @endforeach
-                </tbody>
-
-            </table>
-
-            {{ $newsletters->links() }}
-
-        </div>
-
     </div>
-
 @endsection

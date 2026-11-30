@@ -1,0 +1,227 @@
+/* =========================================
+   ASSIGNED ROLES CARD
+========================================= */
+
+.permission-roles-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.permission-roles-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 21px 20px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.permission-roles-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    color: #7c3aed;
+    background: #f3eefe;
+    border-radius: 10px;
+    font-size: 17px;
+}
+
+.permission-roles-card-header h5 {
+    margin: 0 0 5px;
+    color: #182230;
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.permission-roles-card-header p {
+    margin: 0;
+    color: #98a2b3;
+    font-size: 11px;
+}
+
+.permission-roles-card-body {
+    padding: 18px;
+}
+
+/* Role Count */
+
+.permission-role-count {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    margin-bottom: 15px;
+    background: #f8fafc;
+    border: 1px solid #edf0f4;
+    border-radius: 8px;
+}
+
+.permission-role-count span {
+    color: #667085;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.permission-role-count strong {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 29px;
+    height: 29px;
+    padding: 0 7px;
+    color: #7c3aed;
+    background: #f3eefe;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+/* Role Item */
+
+.permission-role-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px 10px;
+    border-bottom: 1px solid #f0f2f5;
+    transition: background 0.2s ease;
+}
+
+.permission-role-item:hover {
+    background: #fafbfc;
+}
+
+.permission-role-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    color: #7c3aed;
+    background: #f3eefe;
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+.permission-role-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    gap: 4px;
+}
+
+.permission-role-content strong {
+    color: #344054;
+    font-size: 12px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.permission-role-content small {
+    color: #98a2b3;
+    font-size: 10px;
+}
+
+.permission-role-badge {
+    padding: 5px 8px;
+    color: #16834d;
+    background: #eaf7ef;
+    border-radius: 5px;
+    font-size: 9px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Empty Roles */
+
+.permission-no-roles {
+    padding: 30px 12px;
+    text-align: center;
+}
+
+.permission-no-roles-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 12px;
+    color: #98a2b3;
+    background: #f2f4f7;
+    border-radius: 50%;
+    font-size: 20px;
+}
+
+.permission-no-roles h6 {
+    margin-bottom: 7px;
+    color: #344054;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.permission-no-roles p {
+    margin: 0;
+    color: #98a2b3;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   FOOTER ACTIONS
+========================================= */
+
+.permission-show-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px 21px;
+    margin-top: 20px;
+    background: #ffffff;
+    border: 1px solid #e8edf3;
+    border-radius: 11px;
+}
+
+.permission-show-cancel-btn,
+.permission-show-update-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 9px 15px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: all 0.2s ease;
+}
+
+.permission-show-cancel-btn {
+    color: #475467;
+    background: #f2f4f7;
+    border-color: #e4e7ec;
+}
+
+.permission-show-cancel-btn:hover {
+    color: #198754;
+    background: #eaf7ef;
+    border-color: #b7e4c7;
+}
+
+.permission-show-update-btn {
+    color: #ffffff;
+    background: #198754;
+    border-color: #198754;
+}
+
+.permission-show-update-btn:hover {
+    color: #ffffff;
+    background: #146c43;
+    border-color: #146c43;
+    transform: translateY(-2px);
+}

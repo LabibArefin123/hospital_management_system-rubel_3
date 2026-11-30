@@ -1,0 +1,91 @@
+/* =========================================
+   NEWSLETTER RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 991.98px) {
+    .newsletter-overview {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .newsletter-header-stat {
+        padding: 10px 12px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .newsletter-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 19px;
+    }
+
+    .newsletter-header-content {
+        align-items: flex-start;
+    }
+
+    .newsletter-header-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 20px;
+    }
+
+    .newsletter-header-text h1 {
+        font-size: 19px;
+    }
+
+    .newsletter-header-stat {
+        width: 100%;
+    }
+
+    .newsletter-overview {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .newsletter-overview-card {
+        padding: 17px;
+    }
+
+    .newsletter-table-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 18px;
+    }
+
+    .newsletter-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .newsletter-header-content {
+        gap: 11px;
+    }
+
+    .newsletter-header-text h1 {
+        font-size: 17px;
+    }
+
+    .newsletter-header-text p {
+        font-size: 11px;
+    }
+
+    .newsletter-breadcrumb {
+        gap: 6px;
+        font-size: 10px;
+    }
+
+    .newsletter-overview-card {
+        gap: 13px;
+    }
+
+    .overview-details h3 {
+        font-size: 22px;
+    }
+
+    .newsletter-pagination .pagination {
+        flex-wrap: wrap;
+    }
+}

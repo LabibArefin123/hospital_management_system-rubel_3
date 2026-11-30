@@ -1,0 +1,103 @@
+/* =========================================
+   NEWSLETTER PAGE HEADER
+========================================= */
+
+.newsletter-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 22px 25px;
+    margin-bottom: 22px;
+    background: linear-gradient(120deg, #ffffff 0%, #f4f8ff 100%);
+    border: 1px solid #e7edf5;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(16, 24, 40, 0.035);
+}
+
+.newsletter-header-content {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    min-width: 0;
+}
+
+.newsletter-header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 58px;
+    height: 58px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #167d50, #20a36a);
+    border-radius: 14px;
+    font-size: 24px;
+    box-shadow: 0 5px 12px rgba(25, 135, 84, 0.2);
+}
+
+.newsletter-header-text h1 {
+    margin: 0 0 6px;
+    color: #182230;
+    font-size: 23px;
+    font-weight: 750;
+}
+
+.newsletter-header-text p {
+    margin: 0 0 10px;
+    color: #667085;
+    font-size: 13px;
+}
+
+.newsletter-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    color: #98a2b3;
+    font-size: 11px;
+}
+
+.newsletter-breadcrumb i {
+    font-size: 9px;
+}
+
+.newsletter-breadcrumb strong {
+    color: #198754;
+    font-weight: 700;
+}
+
+.newsletter-header-stat {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 17px;
+    background: #ffffff;
+    border: 1px solid #e6ebf2;
+    border-radius: 11px;
+}
+
+.newsletter-header-stat .stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    color: #198754;
+    background: #eaf7ef;
+    border-radius: 10px;
+}
+
+.newsletter-header-stat small {
+    display: block;
+    margin-bottom: 3px;
+    color: #667085;
+    font-size: 11px;
+}
+
+.newsletter-header-stat h3 {
+    margin: 0;
+    color: #182230;
+    font-size: 21px;
+    font-weight: 750;
+}
