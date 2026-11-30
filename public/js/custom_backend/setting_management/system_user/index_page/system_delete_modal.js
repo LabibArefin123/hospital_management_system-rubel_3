@@ -1,120 +1,138 @@
 document.addEventListener("DOMContentLoaded", function () {
-    ("use strict");
+    "use strict";
+
     console.log("[System Delete Modal] INIT");
-    const modalElement = document.getElementById("systemDeleteModal"),
-        form = document.getElementById("systemDeleteForm"),
-        confirmButton = document.getElementById("systemDeleteConfirm"),
-        userName = document.getElementById("systemDeleteUserName"),
-        userEmail = document.getElementById("systemDeleteUserEmail"),
-        userRole = document.getElementById("systemDeleteUserRole"),
-        userPicture = document.getElementById("systemDeleteUserPicture"),
-        deleteButtons = document.querySelectorAll(".system-user-delete-btn");
-    if (!modalElement) {
+
+    const modalElement = document.getElementById("systemDeleteModal");
+    const form = document.getElementById("systemDeleteForm");
+    const confirmButton = document.getElementById("systemDeleteConfirm");
+
+    const userName = document.getElementById("systemDeleteUserName");
+    const userEmail = document.getElementById("systemDeleteUserEmail");
+    const userRole = document.getElementById("systemDeleteUserRole");
+    const userPicture = document.getElementById("systemDeleteUserPicture");
+
+    const defaultPicture = "uploads/images/default.jpg";
+
+    if (!modalElement || !form || !confirmButton || !userPicture) {
         console.error(
-            "[System Delete Modal] ERROR: #systemDeleteModal not found",
+            "[System Delete Modal] Required modal elements are missing.",
         );
         return;
     }
-    if (!form) {
-        console.error(
-            "[System Delete Modal] ERROR: #systemDeleteForm not found",
-        );
-        return;
-    }
+
     if (!window.bootstrap || !window.bootstrap.Modal) {
-        console.error(
-            "[System Delete Modal] ERROR: Bootstrap 5 Modal API not found",
-            window.bootstrap,
-        );
+        console.error("[System Delete Modal] Bootstrap 5 Modal API not found.");
         return;
     }
-    console.log("[System Delete Modal] Bootstrap 5 Modal API found");
-    console.log("[System Delete Modal] Delete buttons:", deleteButtons.length);
+
     const deleteModal = bootstrap.Modal.getOrCreateInstance(modalElement);
+
     let isSubmitting = false;
-    deleteButtons.forEach(function (button, index) {
-        button.removeAttribute("data-bs-toggle");
-        button.removeAttribute("data-bs-target");
-        button.addEventListener("click", function (event) {
-            event.preventDefault();
-            event.stopPropagation();
-            console.group("[System Delete Modal] DELETE CLICK");
-            const deleteUrl = this.dataset.deleteUrl || "";
-            const name = this.dataset.userName || "User";
-            const email = this.dataset.userEmail || "";
-            const role = this.dataset.userRole || "No Role Assigned";
-            const picture = this.dataset.userPicture || "";
-            console.log("Button index:", index);
-            console.log("User ID:", this.dataset.userId);
-            console.log("User name:", name);
-            console.log("Delete URL:", deleteUrl);
-            console.log("Modal:", modalElement);
-            console.log("Modal instance:", deleteModal);
-            console.groupEnd();
-            if (!deleteUrl) {
-                console.error(
-                    "[System Delete Modal] ERROR: Delete URL is empty",
-                );
-                return;
-            }
-            form.action = deleteUrl;
-            if (userName) userName.textContent = name;
-            if (userEmail) userEmail.textContent = email;
-            if (userRole) userRole.textContent = role;
-            if (userPicture) {
-                userPicture.src = picture || "uploads/images/default.jpg";
-                userPicture.alt = name;
-            }
-            isSubmitting = false;
-            confirmButton.disabled = false;
-            confirmButton.classList.remove("is-loading");
-            confirmButton.innerHTML =
-                '<i class="fas fa-trash-alt"></i> Delete User';
-            console.log("[System Delete Modal] Opening modal...");
-            deleteModal.show();
-        });
-    });
-    modalElement.addEventListener("show.bs.modal", function () {
-        console.log("[System Delete Modal] SHOW EVENT");
-    });
-    modalElement.addEventListener("shown.bs.modal", function () {
-        console.log("[System Delete Modal] SHOWN EVENT");
-    });
-    modalElement.addEventListener("hide.bs.modal", function () {
-        console.log("[System Delete Modal] HIDE EVENT");
-    });
-    modalElement.addEventListener("hidden.bs.modal", function () {
-        console.log("[System Delete Modal] HIDDEN EVENT");
-        if (isSubmitting) return;
+
+    function resetModal() {
         form.action = "";
+
         confirmButton.disabled = false;
         confirmButton.classList.remove("is-loading");
         confirmButton.innerHTML =
             '<i class="fas fa-trash-alt"></i> Delete User';
+
         if (userName) userName.textContent = "User Name";
         if (userEmail) userEmail.textContent = "Email";
         if (userRole) userRole.textContent = "Role";
-        if (userPicture) userPicture.src = "uploads/images/default.jpg";
+
+        userPicture.onerror = null;
+        userPicture.src = defaultPicture;
+        userPicture.alt = "Default User Picture";
+    }
+
+    // Event delegation supports dynamically added table rows.
+    document.addEventListener("click", function (event) {
+        const button = event.target.closest(".system-user-delete-btn");
+
+        if (!button) return;
+
+        event.preventDefault();
+        event.stopPropagation();
+
+        const deleteUrl = button.dataset.deleteUrl || "";
+        const name = button.dataset.userName || "User";
+        const email = button.dataset.userEmail || "";
+        const role = button.dataset.userRole || "No Role Assigned";
+
+        const picture =
+            button.dataset.userPicture ||
+            button.dataset.defaultPicture ||
+            defaultPicture;
+
+        const fallbackPicture = button.dataset.defaultPicture || defaultPicture;
+
+        console.log("[System Delete Modal] Opening:", {
+            userId: button.dataset.userId,
+            name: name,
+            role: role,
+            picture: picture,
+            deleteUrl: deleteUrl,
+        });
+
+        if (!deleteUrl) {
+            console.error("[System Delete Modal] Delete URL is missing.");
+            return;
+        }
+
+        form.action = deleteUrl;
+
+        if (userName) userName.textContent = name;
+        if (userEmail) userEmail.textContent = email;
+        if (userRole) userRole.textContent = role;
+
+        // Display the same image selected for the table.
+        userPicture.onerror = function () {
+            this.onerror = null;
+            this.src = fallbackPicture;
+        };
+
+        userPicture.src = picture;
+        userPicture.alt = name;
+
+        isSubmitting = false;
+
+        confirmButton.disabled = false;
+        confirmButton.classList.remove("is-loading");
+
+        confirmButton.innerHTML =
+            '<i class="fas fa-trash-alt"></i> Delete User';
+
+        deleteModal.show();
     });
+
+    modalElement.addEventListener("hidden.bs.modal", function () {
+        if (!isSubmitting) {
+            resetModal();
+        }
+    });
+
     form.addEventListener("submit", function (event) {
-        console.group("[System Delete Modal] FORM SUBMIT");
-        console.log("Action:", form.action);
-        console.log("Method:", form.method);
         if (!form.action) {
             event.preventDefault();
-            console.error("[System Delete Modal] BLOCKED: empty form action");
+            console.error("[System Delete Modal] Empty form action.");
+            return;
         }
+
         if (isSubmitting) {
             event.preventDefault();
-            console.warn("[System Delete Modal] BLOCKED: already submitting");
-        } else {
-            isSubmitting = true;
-            confirmButton.disabled = true;
-            confirmButton.classList.add("is-loading");
-            confirmButton.innerHTML =
-                '<i class="fas fa-spinner fa-spin"></i> Deleting...';
+            return;
         }
-        console.groupEnd();
+
+        isSubmitting = true;
+
+        confirmButton.disabled = true;
+        confirmButton.classList.add("is-loading");
+
+        confirmButton.innerHTML =
+            '<i class="fas fa-spinner fa-spin"></i> Deleting...';
     });
+
     console.log("[System Delete Modal] READY");
 });

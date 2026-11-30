@@ -110,9 +110,16 @@
 
                                 {{-- PROFILE PICTURE --}}
                                 <td class="system-user-picture-cell">
-                                    <img src="{{ $user->profile_image }}" alt="{{ $user->name }}"
-                                        class="system-user-table-picture" loading="lazy"
-                                        onerror="this.onerror=null;this.src='{{ asset('uploads/images/default.jpg') }}';">
+                                    @if ($user->hasRole('doctor') && $user->doctor && $user->doctor->image)
+                                        <img class="system-user-table-picture" src="{{ asset($user->doctor->image) }}"
+                                            alt="{{ $user->name }}">
+                                    @elseif ($user->profile_picture)
+                                        <img class="system-user-table-picture" src="{{ asset($user->profile_picture) }}"
+                                            alt="{{ $user->name }}">
+                                    @else
+                                        <img class="system-user-table-picture"
+                                            src="{{ asset('uploads/images/default.jpg') }}" alt="{{ $user->name }}">
+                                    @endif
                                 </td>
 
                                 {{-- USER INFORMATION --}}
@@ -152,7 +159,7 @@
                                                 data-user-id="{{ $user->id }}" data-user-name="{{ $user->name }}"
                                                 data-user-email="{{ $user->email ?? '' }}"
                                                 data-user-role="{{ $userRoles }}"
-                                                data-user-picture="{{ $user->profile_image }}"
+                                                data-user-picture="{{ $user->hasRole('doctor') && $user->doctor && $user->doctor->image ? asset($user->doctor->image) : ($user->profile_picture ? asset($user->profile_picture) : asset('uploads/images/default.jpg')) }}"
                                                 data-password-url="{{ url('system_users/' . $user->id . '/change-password') }}"
                                                 data-default-picture="{{ asset('uploads/images/default.jpg') }}"
                                                 data-bs-toggle="modal" data-bs-target="#changePasswordModal">
@@ -167,7 +174,7 @@
                                                 data-user-id="{{ $user->id }}" data-user-name="{{ $user->name }}"
                                                 data-user-email="{{ $user->email ?? '' }}"
                                                 data-user-role="{{ $userRoles }}"
-                                                data-user-picture="{{ $user->profile_image }}"
+                                                data-user-picture="{{ $user->hasRole('doctor') && $user->doctor && $user->doctor->image ? asset($user->doctor->image) : ($user->profile_picture ? asset($user->profile_picture) : asset('uploads/images/default.jpg')) }}"
                                                 data-delete-url="{{ route('system_users.destroy', $user->id) }}"
                                                 data-default-picture="{{ asset('uploads/images/default.jpg') }}">
 

@@ -28,16 +28,10 @@ class SystemUserController extends Controller
             ->each(function ($user) {
                 $defaultImage = asset('uploads/images/default.jpg');
 
-                $doctorImage = $user->hasRole('doctor')
-                    ? $user->doctor?->image
-                    : null;
-
-                $profileImage = $user->profile_picture;
-
-                if ($doctorImage && file_exists(public_path($doctorImage))) {
-                    $user->profile_image = asset($doctorImage);
-                } elseif ($profileImage && file_exists(public_path($profileImage))) {
-                    $user->profile_image = asset($profileImage);
+                if ($user->hasRole('doctor') && $user->doctor && $user->doctor->image) {
+                    $user->profile_image = asset($user->doctor->image);
+                } elseif ($user->profile_picture) {
+                    $user->profile_image = asset($user->profile_picture);
                 } else {
                     $user->profile_image = $defaultImage;
                 }

@@ -22,8 +22,8 @@
                 </div>
                 <div class="system-delete-account-info">
                     <div class="system-delete-account-avatar">
-                        <img id="systemDeleteUserPicture" src="{{ asset('uploads/images/default.jpg') }}"
-                            alt="User">
+                        <img src="{{ asset('uploads/images/default.jpg') }}" id="systemDeleteUserPicture"
+                            class="system-delete-user-picture" alt="User Picture">
                     </div>
                     <div class="system-delete-account-details">
                         <strong id="systemDeleteUserName">User Name</strong>
