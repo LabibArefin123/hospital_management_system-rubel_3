@@ -1,0 +1,26 @@
+/* ==========================================
+   PAYMENT TABLE FOOTER
+========================================== */
+
+.payment-table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 15px 20px;
+
+    background: #ffffff;
+    border-top: 1px solid #edf0f4;
+}
+
+.payment-table-summary {
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.payment-table-summary strong {
+    color: #475569;
+    font-weight: 700;
+}

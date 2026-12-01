@@ -1,0 +1,8 @@
+/* ==========================================
+   DOCTOR MODAL - MAIN CSS
+========================================== */
+
+@import url("./doctor_modal_base.css");
+@import url("./doctor_modal_header.css");
+@import url("./doctor_modal_body.css");
+@import url("./doctor_modal_resp.css");

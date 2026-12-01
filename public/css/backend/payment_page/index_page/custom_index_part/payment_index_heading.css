@@ -1,0 +1,143 @@
+/* ==========================================
+   PAYMENT TABLE HEADER
+========================================== */
+
+.payment-table-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    width: 100%;
+    padding: 18px 20px;
+
+    background: #ffffff;
+    border-bottom: 1px solid #edf0f4;
+}
+
+/* ==========================================
+   HEADING CONTENT
+========================================== */
+
+.payment-table-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    min-width: 0;
+}
+
+.payment-table-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+
+    border: 1px solid #dbeafe;
+    border-radius: 12px;
+
+    background: #eff6ff;
+    color: #2563eb;
+
+    font-size: 17px;
+}
+
+.payment-table-heading-content {
+    min-width: 0;
+}
+
+.payment-table-heading-content h3 {
+    margin: 0;
+
+    color: #1e293b;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.2px;
+}
+
+.payment-table-heading-content p {
+    margin: 4px 0 0;
+
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   HEADER META
+========================================== */
+
+.payment-table-header-meta {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    flex-shrink: 0;
+}
+
+/* ==========================================
+   TOTAL PAYMENT BADGE
+========================================== */
+
+.payment-total-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    padding: 8px 12px;
+
+    border: 1px solid #dbeafe;
+    border-radius: 8px;
+
+    background: #eff6ff;
+    color: #2563eb;
+
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.payment-total-badge i {
+    font-size: 11px;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 575.98px) {
+    .payment-table-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+
+        padding: 16px;
+    }
+
+    .payment-table-heading {
+        gap: 11px;
+    }
+
+    .payment-table-heading-icon {
+        width: 40px;
+        height: 40px;
+        flex-basis: 40px;
+
+        font-size: 15px;
+    }
+
+    .payment-table-heading-content h3 {
+        font-size: 14px;
+    }
+
+    .payment-table-header-meta {
+        width: 100%;
+        justify-content: flex-start;
+    }
+}

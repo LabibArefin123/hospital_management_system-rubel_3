@@ -1,0 +1,76 @@
+/* ==========================================
+   DOCTOR MODAL RESPONSIVE
+========================================== */
+
+@media (max-width: 767.98px) {
+    #doctorModal .modal-dialog {
+        max-width: calc(100% - 24px);
+        margin: 12px auto;
+    }
+
+    #doctorModal .doctor-profile-section {
+        padding: 20px;
+    }
+
+    #doctorModal .doctor-stat-grid {
+        padding: 0 20px 20px;
+    }
+
+    #doctorModal .doctor-details-section,
+    #doctorModal .doctor-about-section {
+        padding: 18px 20px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    #doctorModal .doctor-modal-header {
+        padding: 16px;
+    }
+
+    #doctorModal .doctor-modal-heading-icon {
+        width: 38px;
+        height: 38px;
+        flex-basis: 38px;
+    }
+
+    #doctorModal .doctor-profile-section {
+        align-items: flex-start;
+        gap: 13px;
+        padding: 17px;
+    }
+
+    #doctorModal .doctor-profile-image-wrapper,
+    #doctorModal .doctor-profile-image {
+        width: 68px;
+        height: 68px;
+        flex-basis: 68px;
+    }
+
+    #doctorModal .doctor-profile-info h4 {
+        font-size: 16px;
+    }
+
+    #doctorModal .doctor-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+        padding: 0 17px 18px;
+    }
+
+    #doctorModal .doctor-stat-value {
+        font-size: 16px;
+    }
+
+    #doctorModal .doctor-details-section,
+    #doctorModal .doctor-about-section {
+        padding: 17px;
+    }
+
+    #doctorModal .doctor-details-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    #doctorModal .modal-footer {
+        padding: 14px 17px;
+    }
+}

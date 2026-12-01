@@ -1,13 +1,14 @@
 <div class="payment-table-card">
 
-    {{-- Table Header --}}
+    {{-- TABLE HEADER --}}
     <div class="payment-table-header">
+
         <div class="payment-table-heading">
             <div class="payment-table-heading-icon">
                 <i class="fas fa-receipt"></i>
             </div>
 
-            <div>
+            <div class="payment-table-heading-content">
                 <h3>Payment Transactions</h3>
                 <p>Review and manage online payment records</p>
             </div>
@@ -16,17 +17,18 @@
         <div class="payment-table-header-meta">
             <span class="payment-total-badge">
                 <i class="fas fa-layer-group"></i>
-                {{ $payments->total() }} Payments
+                <span>{{ $payments->total() }} Payments</span>
             </span>
         </div>
+
     </div>
 
-    {{-- Table --}}
+
+    {{-- PAYMENT TABLE --}}
     <div class="payment-table-container">
+
         <div class="table-responsive payment-table-responsive">
 
-            {{-- Important: Do not use id="dataTables" here.
-                 This table uses Laravel server-side pagination. --}}
             <table class="table payment-table">
 
                 <thead>
@@ -45,24 +47,31 @@
                     </tr>
                 </thead>
 
+
                 <tbody>
+
                     @forelse ($payments as $payment)
                         <tr>
 
-                            {{-- Serial --}}
+                            {{-- SERIAL NUMBER --}}
                             <td class="payment-serial">
-                                {{ $loop->iteration }}
+                                {{ $payments->firstItem() + $loop->index }}
                             </td>
 
-                            {{-- Patient --}}
+
+                            {{-- PATIENT --}}
                             <td>
                                 <div class="payment-patient-cell">
 
-                                    <img src="{{ $payment->patient_image_url }}" alt="{{ $payment->patient_name }}"
-                                        class="payment-patient-image" loading="lazy">
+                                    <img src="{{ $payment->patient_image_url ?: asset('uploads/images/default.jpg') }}"
+                                        alt="{{ $payment->patient_name ?: 'Patient' }}" class="payment-patient-image"
+                                        loading="lazy">
 
                                     <div class="payment-patient-details">
-                                        <strong>{{ $payment->patient_name }}</strong>
+
+                                        <strong>
+                                            {{ $payment->patient_name ?: 'Guest User' }}
+                                        </strong>
 
                                         @if ($payment->patient_phone)
                                             <small>
@@ -74,114 +83,210 @@
                                                 No phone number
                                             </small>
                                         @endif
+
                                     </div>
 
                                 </div>
                             </td>
 
-                            {{-- Appointment --}}
+
+                            {{-- APPOINTMENT --}}
                             <td>
                                 <span class="appointment-number">
-                                    {{ $payment->appointment_number }}
+                                    {{ $payment->appointment_number ?: 'N/A' }}
                                 </span>
                             </td>
 
-                            {{-- Doctor / Service --}}
+
+                            {{-- DOCTOR / SERVICE --}}
                             <td>
-                                <div class="provider-cell">
 
-                                    <div class="provider-image">
-                                        <img src="{{ $payment->provider_image_url }}"
-                                            alt="{{ $payment->provider_name }}" loading="lazy">
+                                @if ($payment->provider_type === 'Doctor' && !empty($payment->provider_modal_data))
+                                    {{-- DOCTOR PROVIDER --}}
+                                    <button type="button" class="provider-cell provider-modal-trigger"
+                                        data-bs-toggle="modal" data-bs-target="#doctorModal"
+                                        data-name="{{ $payment->provider_modal_data['name'] ?? '' }}"
+                                        data-email="{{ $payment->provider_modal_data['email'] ?? '' }}"
+                                        data-speciality="{{ $payment->provider_modal_data['speciality'] ?? '' }}"
+                                        data-image="{{ $payment->provider_modal_data['image'] ?? '' }}"
+                                        data-default-image="{{ asset('uploads/images/default.jpg') }}"
+                                        data-experience="{{ $payment->provider_modal_data['experience'] ?? 0 }}"
+                                        data-patients="{{ $payment->provider_modal_data['patients'] ?? 0 }}"
+                                        data-success-rate="{{ $payment->provider_modal_data['success_rate'] ?? 0 }}"
+                                        data-fee="{{ $payment->provider_modal_data['fee'] ?? 0 }}"
+                                        data-qualification="{{ $payment->provider_modal_data['qualification'] ?? '' }}"
+                                        data-location="{{ $payment->provider_modal_data['location'] ?? '' }}"
+                                        data-availability="{{ $payment->provider_modal_data['availability'] ?? '' }}"
+                                        data-about="{{ $payment->provider_modal_data['about'] ?? '' }}"
+                                        aria-label="View doctor details">
+
+                                        <div class="provider-image">
+                                            <img src="{{ $payment->provider_image_url ?: asset('uploads/images/default.jpg') }}"
+                                                alt="{{ $payment->provider_name }}" loading="lazy">
+                                        </div>
+
+                                        <div class="provider-details">
+                                            <strong>{{ $payment->provider_name ?: 'N/A' }}</strong>
+                                            <small>Doctor</small>
+                                        </div>
+
+                                    </button>
+                                @elseif ($payment->provider_type === 'Service' && !empty($payment->provider_modal_data))
+                                    {{-- SERVICE PROVIDER --}}
+                                    <button type="button" class="provider-cell provider-modal-trigger"
+                                        data-bs-toggle="modal" data-bs-target="#serviceModal"
+                                        data-title="{{ $payment->provider_modal_data['title'] ?? '' }}"
+                                        data-price="{{ $payment->provider_modal_data['price'] ?? '0.00' }}"
+                                        data-image="{{ $payment->provider_modal_data['image'] ?? '' }}"
+                                        data-default-image="{{ asset('uploads/images/default.jpg') }}"
+                                        data-description="{{ $payment->provider_modal_data['description'] ?? '' }}"
+                                        data-instructions="{{ $payment->provider_modal_data['instructions'] ?? '' }}"
+                                        aria-label="View service details">
+
+                                        <div class="provider-image">
+                                            <img src="{{ $payment->provider_image_url ?: asset('uploads/images/default.jpg') }}"
+                                                alt="{{ $payment->provider_name }}" loading="lazy">
+                                        </div>
+
+                                        <div class="provider-details">
+                                            <strong>{{ $payment->provider_name ?: 'N/A' }}</strong>
+                                            <small>Service</small>
+                                        </div>
+
+                                    </button>
+                                @else
+                                    {{-- DEFAULT PROVIDER --}}
+                                    <div class="provider-cell">
+
+                                        <div class="provider-image">
+                                            <img src="{{ $payment->provider_image_url ?: asset('uploads/images/default.jpg') }}"
+                                                alt="{{ $payment->provider_name ?: 'Provider' }}" loading="lazy">
+                                        </div>
+
+                                        <div class="provider-details">
+                                            <strong>{{ $payment->provider_name ?: 'N/A' }}</strong>
+                                            <small>{{ $payment->provider_type ?: 'Provider' }}</small>
+                                        </div>
+
                                     </div>
+                                @endif
 
-                                    <div class="provider-details">
-                                        <strong>{{ $payment->provider_name }}</strong>
-                                        <small>{{ $payment->provider_type }}</small>
-                                    </div>
-
-                                </div>
                             </td>
 
-                            {{-- Transaction ID --}}
+
+                            {{-- TRANSACTION ID --}}
                             <td>
                                 <span class="transaction-id" title="{{ $payment->transaction_display }}">
-                                    {{ $payment->transaction_display }}
+
+                                    {{ $payment->transaction_display ?: 'N/A' }}
+
                                 </span>
                             </td>
 
-                            {{-- Reference --}}
+
+                            {{-- PAYMENT REFERENCE --}}
                             <td>
                                 <span class="payment-reference" title="{{ $payment->reference_display }}">
-                                    {{ $payment->reference_display }}
+
+                                    {{ $payment->reference_display ?: 'N/A' }}
+
                                 </span>
                             </td>
 
-                            {{-- Amount --}}
+
+                            {{-- AMOUNT --}}
                             <td>
                                 <strong class="payment-amount">
                                     ৳{{ $payment->formatted_amount }}
                                 </strong>
                             </td>
 
-                            {{-- Payment Method --}}
+
+                            {{-- PAYMENT METHOD --}}
                             <td>
                                 <span class="payment-method-badge badge-{{ $payment->method_badge }}">
                                     {{ $payment->method_label }}
                                 </span>
                             </td>
 
-                            {{-- Status --}}
+
+                            {{-- PAYMENT STATUS --}}
                             <td>
                                 <span class="payment-status-badge payment-status-{{ $payment->status_badge }}">
+
                                     <span class="payment-status-dot"></span>
+
                                     {{ $payment->status_label }}
+
                                 </span>
                             </td>
 
-                            {{-- Date --}}
+
+                            {{-- DATE & TIME --}}
                             <td>
                                 <div class="payment-date-cell">
-                                    <strong>{{ $payment->formatted_date }}</strong>
+
+                                    <strong>
+                                        {{ $payment->formatted_date }}
+                                    </strong>
+
                                     <small>
                                         <i class="far fa-clock"></i>
                                         {{ $payment->formatted_time }}
                                     </small>
+
                                 </div>
                             </td>
 
-                            {{-- Actions --}}
+
+                            {{-- ACTIONS --}}
                             <td class="payment-action-cell">
+
                                 <div class="payment-actions">
 
+                                    {{-- VIEW PAYMENT --}}
                                     <a href="{{ route('payments.show', $payment->id) }}"
-                                        class="payment-action-btn payment-view-btn" title="View Payment">
+                                        class="payment-action-btn payment-view-btn" title="View Payment"
+                                        aria-label="View payment">
+
                                         <i class="fas fa-eye"></i>
                                         <span>View</span>
+
                                     </a>
 
+
+                                    {{-- DELETE PAYMENT --}}
                                     <form action="{{ route('payments.destroy', $payment->id) }}" method="POST"
                                         onsubmit="return confirm('Are you sure you want to delete this payment?')">
+
                                         @csrf
                                         @method('DELETE')
 
                                         <button type="submit" class="payment-action-btn payment-delete-btn"
-                                            title="Delete Payment">
+                                            title="Delete Payment" aria-label="Delete payment">
+
                                             <i class="fas fa-trash-alt"></i>
                                             <span>Delete</span>
+
                                         </button>
+
                                     </form>
 
                                 </div>
+
                             </td>
 
                         </tr>
 
+
                     @empty
 
+                        {{-- EMPTY STATE --}}
                         <tr>
                             <td colspan="11">
+
                                 <div class="payment-empty-state">
+
                                     <div class="payment-empty-icon">
                                         <i class="fas fa-receipt"></i>
                                     </div>
@@ -191,20 +296,28 @@
                                     <span>
                                         There are currently no payment transactions matching your records.
                                     </span>
+
                                 </div>
+
                             </td>
                         </tr>
                     @endforelse
+
                 </tbody>
 
             </table>
+
         </div>
+
     </div>
 
-    {{-- Pagination Footer --}}
+
+    {{-- TABLE FOOTER --}}
     <div class="payment-table-footer">
 
+        {{-- PAGINATION SUMMARY --}}
         <div class="payment-table-summary">
+
             @if ($payments->total() > 0)
                 Showing
                 <strong>{{ $payments->firstItem() }}</strong>
@@ -216,11 +329,14 @@
             @else
                 No payments available
             @endif
+
         </div>
 
+
+        {{-- BOOTSTRAP 5 PAGINATION --}}
         @if ($payments->hasPages())
             <div class="payment-pagination">
-                {{ $payments->links() }}
+                {{ $payments->onEachSide(1)->links('pagination::bootstrap-5') }}
             </div>
         @endif
 

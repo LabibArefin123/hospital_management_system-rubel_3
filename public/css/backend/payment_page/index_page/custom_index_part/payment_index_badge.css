@@ -1,0 +1,17 @@
+/* ==========================================
+   PAYMENT TOTAL BADGE
+========================================== */
+
+.payment-total-badge {
+    gap: 7px;
+    padding: 8px 12px;
+
+    background: #eff6ff;
+    color: #2563eb;
+
+    font-size: 11px;
+}
+
+.payment-total-badge i {
+    font-size: 11px;
+}

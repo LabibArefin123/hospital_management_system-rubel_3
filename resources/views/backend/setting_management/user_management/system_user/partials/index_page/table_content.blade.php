@@ -85,7 +85,32 @@
                         {{-- PROFILE PICTURE --}}
                         <td class="system-user-picture-cell">
 
-                            <img class="system-user-table-picture" src="{{ $userPicture }}" alt="{{ $user->name }}">
+                            @if ($user->hasRole('doctor') && $user->doctor)
+                                @php
+                                    $doctor = $user->doctor;
+                                @endphp
+
+                                <button type="button" class="border-0 bg-transparent p-0" data-bs-toggle="modal"
+                                    data-bs-target="#doctorModal" data-name="{{ $doctor->name ?: $user->name }}"
+                                    data-email="{{ $doctor->email ?: $user->email }}"
+                                    data-speciality="{{ $doctor->speciality }}" data-image="{{ $userPicture }}"
+                                    data-default-image="{{ asset('uploads/images/default.jpg') }}"
+                                    data-experience="{{ $doctor->experience_years ?? 0 }}"
+                                    data-patients="{{ $doctor->total_patients ?? 0 }}"
+                                    data-success-rate="{{ $doctor->success_rate ?? 0 }}"
+                                    data-fee="{{ $doctor->consultation_fee ?? 0 }}"
+                                    data-qualification="{{ $doctor->qualification }}"
+                                    data-location="{{ $doctor->location }}"
+                                    data-availability="{{ $doctor->availability }}" data-about="{{ $doctor->about }}"
+                                    aria-label="View doctor details">
+
+                                    <img class="system-user-table-picture" src="{{ $userPicture }}"
+                                        alt="{{ $user->name }}">
+                                </button>
+                            @else
+                                <img class="system-user-table-picture" src="{{ $userPicture }}"
+                                    alt="{{ $user->name }}">
+                            @endif
 
                         </td>
 
@@ -154,23 +179,16 @@
                                         <span>Delete</span>
                                     </button>
                                 @endif
-
                             </div>
-
                         </td>
-
                     </tr>
                 @endforeach
-
             </tbody>
-
         </table>
-
     </div>
 
     {{-- TABLE FOOTER --}}
     <div class="system-user-table-footer">
-
         <div id="systemUserTableInfo" class="system-user-table-info" aria-live="polite"></div>
 
         <div class="system-user-table-pagination">
@@ -186,9 +204,6 @@
                 Next
                 <i class="fas fa-chevron-right"></i>
             </button>
-
         </div>
-
     </div>
-
 </div>

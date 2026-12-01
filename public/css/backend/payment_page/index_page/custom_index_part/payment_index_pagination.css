@@ -1,0 +1,105 @@
+/* ==========================================
+   PAYMENT PAGINATION
+========================================== */
+
+.payment-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.payment-pagination nav {
+    display: flex;
+    align-items: center;
+}
+
+/* ==========================================
+   HIDE LARAVEL DEFAULT PAGINATION SUMMARY
+========================================== */
+
+.payment-pagination nav p.small.text-muted {
+    display: none !important;
+}
+
+.payment-pagination nav .d-none.flex-sm-fill {
+    justify-content: flex-end !important;
+}
+
+.payment-pagination .pagination {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+}
+
+.payment-pagination .page-item {
+    margin: 0;
+}
+
+.payment-pagination .page-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 32px;
+    min-height: 32px;
+    padding: 5px 10px;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 6px !important;
+
+    color: #475569;
+    background: #ffffff;
+
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+
+    box-shadow: none;
+    transition: all 0.2s ease;
+}
+
+.payment-pagination .page-item.active .page-link {
+    border-color: #2563eb;
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.payment-pagination .page-item.disabled .page-link {
+    background: #f8fafc;
+    color: #cbd5e1;
+    pointer-events: none;
+}
+
+.payment-pagination .page-link:hover {
+    border-color: #bfdbfe;
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.payment-pagination .page-item.active .page-link:hover {
+    border-color: #2563eb;
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.payment-pagination .page-link:focus {
+    box-shadow: none;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 767.98px) {
+    .payment-pagination {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .payment-pagination .page-link {
+        min-width: 30px;
+        min-height: 30px;
+        padding: 4px 8px;
+    }
+}

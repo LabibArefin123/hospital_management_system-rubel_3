@@ -11,27 +11,40 @@
 <link rel="stylesheet" href="{{ asset('css/backend/backend.css') }}">
 {{-- Dashboard Paginator CSS Start  --}}
 {{-- Doctor Paginator CSS Start  --}}
-<link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/pagination_part/doctor_part/doctor_paginator_base.css') }}">
-<link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/pagination_part/doctor_part/doctor_paginator_info.css') }}">
-<link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/pagination_part/doctor_part/doctor_paginator_navigation.css') }}">
-<link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/pagination_part/doctor_part/doctor_paginator_states.css') }}">
-<link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/pagination_part/doctor_part/doctor_paginator_icons.css') }}">
-<link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/pagination_part/doctor_part/doctor_paginator_resp.css') }}">
+<link rel="stylesheet"
+    href="{{ asset('css/backend/dashboard_page/pagination_part/doctor_part/doctor_paginator_base.css') }}">
+<link rel="stylesheet"
+    href="{{ asset('css/backend/dashboard_page/pagination_part/doctor_part/doctor_paginator_info.css') }}">
+<link rel="stylesheet"
+    href="{{ asset('css/backend/dashboard_page/pagination_part/doctor_part/doctor_paginator_navigation.css') }}">
+<link rel="stylesheet"
+    href="{{ asset('css/backend/dashboard_page/pagination_part/doctor_part/doctor_paginator_states.css') }}">
+<link rel="stylesheet"
+    href="{{ asset('css/backend/dashboard_page/pagination_part/doctor_part/doctor_paginator_icons.css') }}">
+<link rel="stylesheet"
+    href="{{ asset('css/backend/dashboard_page/pagination_part/doctor_part/doctor_paginator_resp.css') }}">
 {{-- Doctor Paginator CSS End  --}}
 {{-- Service Paginator CSS Start  --}}
-<link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/pagination_part/service_part/service_paginator_base.css') }}">
-<link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/pagination_part/service_part/service_paginator_info.css') }}">
-<link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/pagination_part/service_part/service_paginator_navigation.css') }}">
-<link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/pagination_part/service_part/service_paginator_states.css') }}">
-<link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/pagination_part/service_part/service_paginator_icons.css') }}">
-<link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/pagination_part/service_part/service_paginator_resp.css') }}">
+<link rel="stylesheet"
+    href="{{ asset('css/backend/dashboard_page/pagination_part/service_part/service_paginator_base.css') }}">
+<link rel="stylesheet"
+    href="{{ asset('css/backend/dashboard_page/pagination_part/service_part/service_paginator_info.css') }}">
+<link rel="stylesheet"
+    href="{{ asset('css/backend/dashboard_page/pagination_part/service_part/service_paginator_navigation.css') }}">
+<link rel="stylesheet"
+    href="{{ asset('css/backend/dashboard_page/pagination_part/service_part/service_paginator_states.css') }}">
+<link rel="stylesheet"
+    href="{{ asset('css/backend/dashboard_page/pagination_part/service_part/service_paginator_icons.css') }}">
+<link rel="stylesheet"
+    href="{{ asset('css/backend/dashboard_page/pagination_part/service_part/service_paginator_resp.css') }}">
 {{-- Service Paginator CSS End  --}}
 <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/service_paginator.css') }}">
 {{-- Dashboard Paginator CSS End  --}}
 {{-- Validation Modal CSS Start  --}}
 <link rel="stylesheet" href="{{ asset('css/backend/custom_components/validation_part/validation_modal.css') }}">
 <link rel="stylesheet" href="{{ asset('css/backend/custom_components/validation_part/validation_modal_icon.css') }}">
-<link rel="stylesheet" href="{{ asset('css/backend/custom_components/validation_part/validation_modal_actions.css') }}">
+<link rel="stylesheet"
+    href="{{ asset('css/backend/custom_components/validation_part/validation_modal_actions.css') }}">
 {{-- Validation Modal CSS End  --}}
 {{-- Appointment Status Start  --}}
 <link rel="stylesheet" href="{{ asset('css/backend/custom_components/appointment_status/status_modal.css') }}">
@@ -39,6 +52,10 @@
 <link rel="stylesheet" href="{{ asset('css/backend/custom_components/appointment_status/status_modal_patient.css') }}">
 <link rel="stylesheet" href="{{ asset('css/backend/custom_components/appointment_status/status_modal_actions.css') }}">
 {{-- Appointment Status End  --}}
+{{-- Global Modal CSS Start --}}
+<link rel="stylesheet" href="{{ asset('css/backend/custom_components/global_modal/doctor_modal/doctor_modal.css') }}">
+<link rel="stylesheet" href="{{ asset('css/backend/custom_components/global_modal/service_modal/service_modal.css') }}">
+{{-- Global Modal CSS End --}}
 @section('classes_body', $layoutHelper->makeBodyClasses())
 
 @section('body_data', $layoutHelper->makeBodyData())
@@ -46,6 +63,8 @@
 @section('body')
     <div class="wrapper">
         @include('backend.global_modals.validation_modal')
+        @include('backend.global_modals.doctor_modal')
+        @include('backend.global_modals.service_modal')
         {{-- PRELOADER --}}
         @if ($preloaderHelper->isPreloaderEnabled())
             @include('adminlte::partials.common.preloader')

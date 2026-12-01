@@ -1,0 +1,242 @@
+/* ==========================================
+   DOCTOR PROFILE SECTION
+========================================== */
+
+#doctorModal .doctor-profile-section {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    padding: 24px;
+
+    background: #ffffff;
+}
+
+#doctorModal .doctor-profile-image-wrapper {
+    position: relative;
+    flex: 0 0 86px;
+}
+
+#doctorModal .doctor-profile-image {
+    display: block;
+
+    width: 86px;
+    height: 86px;
+
+    object-fit: cover;
+
+    border: 3px solid #eff6ff;
+    border-radius: 17px;
+
+    background: #f1f5f9;
+}
+
+#doctorModal .doctor-profile-info {
+    flex: 1;
+    min-width: 0;
+}
+
+#doctorModal .doctor-profile-info h4 {
+    margin: 0 0 5px;
+
+    color: #172033;
+    font-size: 19px;
+    font-weight: 750;
+}
+
+#doctorModal .doctor-speciality {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    color: #2563eb;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+#doctorModal .doctor-email {
+    margin-top: 7px;
+
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+/* ==========================================
+   DOCTOR STATISTICS
+========================================== */
+
+#doctorModal .doctor-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+
+    padding: 0 24px 22px;
+}
+
+#doctorModal .doctor-stat-card {
+    padding: 14px;
+
+    border: 1px solid #edf0f4;
+    border-radius: 12px;
+
+    background: #f8fafc;
+}
+
+#doctorModal .doctor-stat-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    margin-bottom: 8px;
+
+    color: #94a3b8;
+    font-size: 10px;
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+#doctorModal .doctor-stat-label i {
+    color: #2563eb;
+    font-size: 12px;
+}
+
+#doctorModal .doctor-stat-value {
+    color: #1e293b;
+    font-size: 19px;
+    font-weight: 750;
+}
+
+/* ==========================================
+   DOCTOR DETAILS
+========================================== */
+
+#doctorModal .doctor-details-section {
+    padding: 20px 24px;
+
+    border-top: 1px solid #edf0f4;
+}
+
+#doctorModal .doctor-section-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    margin-bottom: 17px;
+
+    color: #1e293b;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+#doctorModal .doctor-section-title i {
+    color: #2563eb;
+    font-size: 14px;
+}
+
+#doctorModal .doctor-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 22px;
+}
+
+#doctorModal .doctor-detail-item {
+    min-width: 0;
+}
+
+#doctorModal .doctor-detail-label {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: #94a3b8;
+    font-size: 10px;
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+#doctorModal .doctor-detail-value {
+    color: #334155;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   DOCTOR ABOUT
+========================================== */
+
+#doctorModal .doctor-about-section {
+    padding: 20px 24px;
+
+    border-top: 1px solid #edf0f4;
+}
+
+#doctorModal .doctor-about-content {
+    padding: 14px 16px;
+
+    border: 1px solid #edf0f4;
+    border-radius: 11px;
+
+    background: #f8fafc;
+
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.8;
+
+    white-space: pre-line;
+}
+
+/* ==========================================
+   DOCTOR AVAILABILITY
+========================================== */
+
+#doctorModal .doctor-availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 6px 10px;
+
+    border-radius: 7px;
+
+    background: #ecfdf5;
+    color: #059669;
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* ==========================================
+   MODAL FOOTER BUTTONS
+========================================== */
+
+#doctorModal .doctor-modal-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    padding: 9px 16px;
+
+    border-radius: 8px;
+
+    font-size: 11px;
+    font-weight: 650;
+
+    transition: all 0.2s ease;
+}
+
+#doctorModal .doctor-modal-btn-secondary {
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #475569;
+}
+
+#doctorModal .doctor-modal-btn-secondary:hover {
+    border-color: #cbd5e1;
+    background: #f8fafc;
+}

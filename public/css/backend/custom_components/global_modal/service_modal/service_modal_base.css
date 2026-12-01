@@ -1,0 +1,66 @@
+/* ==========================================
+   SERVICE MODAL BASE
+========================================== */
+
+#serviceModal .modal-dialog {
+    width: 100%;
+    max-width: 1200px;
+    margin: 1.75rem auto;
+}
+
+#serviceModal .modal-content {
+    overflow: hidden;
+    border: 0;
+    border-radius: 18px;
+    background: #ffffff;
+
+    box-shadow:
+        0 20px 60px rgba(15, 23, 42, 0.16),
+        0 4px 15px rgba(15, 23, 42, 0.06);
+}
+
+#serviceModal .modal-body {
+    padding: 0;
+}
+
+#serviceModal .modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 16px 24px;
+
+    border-top: 1px solid #edf0f4;
+    background: #ffffff;
+}
+
+#serviceModal .service-modal-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    padding: 9px 17px;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+
+    background: #ffffff;
+    color: #475569;
+
+    font-size: 11px;
+    font-weight: 650;
+
+    transition: all 0.2s ease;
+}
+
+#serviceModal .service-modal-btn:hover {
+    border-color: #cbd5e1;
+    background: #f8fafc;
+    color: #1e293b;
+}
+
+#serviceModal .service-modal-close:focus,
+#serviceModal .service-modal-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}

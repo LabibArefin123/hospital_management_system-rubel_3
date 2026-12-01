@@ -1,0 +1,45 @@
+/* ==========================================
+   DOCTOR MODAL BASE
+========================================== */
+
+#doctorModal .modal-dialog {
+    max-width: 1200px;
+    margin: 1.75rem auto;
+}
+
+#doctorModal .modal-content {
+    overflow: hidden;
+
+    border: 0;
+    border-radius: 18px;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 20px 60px rgba(15, 23, 42, 0.16),
+        0 4px 15px rgba(15, 23, 42, 0.06);
+}
+
+#doctorModal .modal-body {
+    padding: 0;
+}
+
+#doctorModal .modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+
+    padding: 16px 24px;
+
+    border-top: 1px solid #edf0f4;
+    background: #ffffff;
+}
+
+/* ==========================================
+   MODAL BACKDROP
+========================================== */
+
+.modal-backdrop.show {
+    opacity: 0.55;
+}

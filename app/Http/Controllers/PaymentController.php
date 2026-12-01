@@ -9,9 +9,9 @@ use Illuminate\Http\Request;
 class PaymentController extends Controller
 {
     /*  INDEX PAGE*/
+
     public function index(Request $request)
     {
-
         $payments = Payment::with([
             'user',
             'appointment',
@@ -36,35 +36,42 @@ class PaymentController extends Controller
             ->paginate(5)
             ->withQueryString();
 
-
         foreach ($payments as $payment) {
             $appointment = $payment->appointment;
-            $type = $appointment?->type;
+
+            $type = strtolower($appointment?->type ?? '');
             $method = strtolower($payment->payment_method ?? '');
             $status = strtolower($payment->status ?? '');
 
+            $doctor = $appointment?->doctor;
+            $service = $appointment?->service;
+            $user = $payment->user;
+
+            // ==========================================
+            // PATIENT INFORMATION
+            // ==========================================
+
             $payment->patient_name = $appointment?->name ?? 'Guest User';
             $payment->patient_phone = $appointment?->phone ?? null;
+
             $payment->appointment_number = $appointment
                 ? '#' . $appointment->id
                 : 'N/A';
 
-            /*Patient Profile Image  */
-            $user = $payment->user;
-
-            if (
+            $payment->patient_image_url =
                 $user &&
                 in_array(strtolower($user->role ?? ''), ['user', 'admin']) &&
                 !empty($user->profile_picture)
-            ) {
-                $payment->patient_image_url = asset($user->profile_picture);
-            } else {
-                $payment->patient_image_url = asset('uploads/images/default.jpg');
-            }
+                ? asset($user->profile_picture)
+                : asset('uploads/images/default.jpg');
+
+            // ==========================================
+            // PROVIDER INFORMATION
+            // ==========================================
 
             $payment->provider_name = match ($type) {
-                'doctor' => $appointment?->doctor?->name ?? 'N/A',
-                'service' => $appointment?->service?->title ?? 'N/A',
+                'doctor' => $doctor?->name ?? 'N/A',
+                'service' => $service?->title ?? 'N/A',
                 default => 'N/A',
             };
 
@@ -75,8 +82,8 @@ class PaymentController extends Controller
             };
 
             $payment->provider_image = match ($type) {
-                'doctor' => $appointment?->doctor?->image ?? null,
-                'service' => $appointment?->service?->image ?? null,
+                'doctor' => $doctor?->image ?? null,
+                'service' => $service?->image ?? null,
                 default => null,
             };
 
@@ -84,9 +91,54 @@ class PaymentController extends Controller
                 ? asset($payment->provider_image)
                 : asset('images/default-avatar.png');
 
+            // ==========================================
+            // PROVIDER MODAL DATA
+            // ==========================================
+
+            $payment->provider_modal_data = [];
+
+            if ($type === 'doctor' && $doctor) {
+                $payment->provider_modal_data = [
+                    'name' => $doctor->name ?? '',
+                    'email' => $doctor->email ?? '',
+                    'speciality' => $doctor->speciality ?? '',
+                    'image' => $payment->provider_image_url,
+
+                    'experience' => $doctor->experience_years ?? 0,
+                    'patients' => $doctor->total_patients ?? 0,
+                    'success_rate' => $doctor->success_rate ?? 0,
+                    'fee' => $doctor->consultation_fee ?? 0,
+
+                    'qualification' => $doctor->qualification ?? '',
+                    'location' => $doctor->location ?? '',
+                    'availability' => $doctor->availability ?? '',
+                    'about' => $doctor->about ?? '',
+                ];
+            } elseif ($type === 'service' && $service) {
+                $payment->provider_modal_data = [
+                    'title' => $service->title ?? '',
+                    'price' => number_format((float) ($service->price ?? 0), 2, '.', ''),
+                    'image' => $payment->provider_image_url,
+
+                    'description' => $service->description ?? '',
+                    'instructions' => json_encode(
+                        $service->instructions ?? [],
+                        JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES
+                    ),
+                ];
+            }
+
+            // ==========================================
+            // TRANSACTION INFORMATION
+            // ==========================================
+
             $payment->transaction_display = $payment->transaction_id ?? 'N/A';
             $payment->reference_display = $payment->payment_reference ?? 'N/A';
-            $payment->formatted_amount = number_format($payment->amount, 2);
+            $payment->formatted_amount = number_format((float) $payment->amount, 2);
+
+            // ==========================================
+            // PAYMENT METHOD
+            // ==========================================
 
             $payment->method_label = match ($method) {
                 'bkash' => 'bKash',
@@ -102,6 +154,10 @@ class PaymentController extends Controller
                 default => 'secondary',
             };
 
+            // ==========================================
+            // PAYMENT STATUS
+            // ==========================================
+
             $payment->status_label = match ($status) {
                 'paid' => 'Paid',
                 'failed' => 'Failed',
@@ -114,8 +170,13 @@ class PaymentController extends Controller
                 default => 'warning',
             };
 
+            // ==========================================
+            // DATE AND TIME
+            // ==========================================
+
             $payment->formatted_date = $payment->created_at?->format('d M Y') ?? 'N/A';
             $payment->formatted_time = $payment->created_at?->format('h:i A') ?? 'N/A';
+            
         }
 
         return view('backend.payment.index', compact('payments'));
