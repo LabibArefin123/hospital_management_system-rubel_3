@@ -73,7 +73,7 @@
 
                         <td>
                             <span class="contact-info-badge">
-                                <i class="fas fa-concierge-bell"></i>
+                                <i class="fas fa-notes-medical"></i>
                                 {{ $contact->service ?? 'N/A' }}
                             </span>
                         </td>

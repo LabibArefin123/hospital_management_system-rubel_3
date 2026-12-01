@@ -7,7 +7,7 @@
             </h4>
         @else
             <h4 class="font-weight-bold mb-0">
-                <i class="fas fa-concierge-bell text-info mr-2"></i>
+                <i class="fas fa-notes-medical text-info mr-2"></i>
                 Service Information
             </h4>
         @endif
@@ -46,7 +46,8 @@
 
                             <div class="col-md-6 mb-3">
                                 <small class="text-muted d-block">Consultation Fee</small>
-                                <strong class="text-success">৳ {{ number_format($doctor->consultation_fee ?? 0, 2) }}</strong>
+                                <strong class="text-success">৳
+                                    {{ number_format($doctor->consultation_fee ?? 0, 2) }}</strong>
                             </div>
                         </div>
                     </div>

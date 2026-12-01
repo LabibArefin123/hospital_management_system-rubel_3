@@ -1,0 +1,146 @@
+/* ==========================================
+   SERVICE SCHEDULE - SCHEDULE CARDS
+========================================== */
+
+.service-schedule-page .card-body {
+    background: #fbfcfe;
+}
+
+/* Schedule item */
+
+.service-schedule-page .service-schedule-item {
+    position: relative;
+    height: 100%;
+    min-height: 170px;
+    padding: 17px;
+    border: 1px solid var(--schedule-border);
+    border-radius: 12px;
+    background: #ffffff;
+    overflow: hidden;
+    transition:
+        transform 0.22s ease,
+        box-shadow 0.22s ease,
+        border-color 0.22s ease;
+}
+
+.service-schedule-page .service-schedule-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.07);
+}
+
+/* Available */
+
+.service-schedule-page .service-schedule-item.is-available {
+    border-left: 4px solid var(--schedule-success);
+}
+
+.service-schedule-page .service-schedule-item.is-available:hover {
+    border-color: #86efac;
+    border-left-color: var(--schedule-success);
+}
+
+/* Booked */
+
+.service-schedule-page .service-schedule-item.is-booked {
+    border-left: 4px solid var(--schedule-danger);
+    background: #fffdfd;
+}
+
+.service-schedule-page .service-schedule-item.is-booked:hover {
+    border-color: #fecaca;
+    border-left-color: var(--schedule-danger);
+}
+
+/* ==========================================
+   DATE DISPLAY
+========================================== */
+
+.service-schedule-page .service-schedule-date {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+
+    margin: 0 0 12px !important;
+    padding: 0;
+
+    color: #172033 !important;
+    font-size: 13px !important;
+    font-weight: 750 !important;
+    line-height: 1.5;
+
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.service-schedule-page .service-schedule-date i {
+    flex-shrink: 0;
+    color: #2563eb !important;
+    font-size: 14px;
+}
+
+/* ==========================================
+   TIME DISPLAY
+========================================== */
+
+.service-schedule-page .service-schedule-time {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+
+    margin: 0 !important;
+    padding: 0;
+
+    color: #475569 !important;
+    font-size: 12px !important;
+    font-weight: 650 !important;
+    line-height: 1.6;
+
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.service-schedule-page .service-schedule-time i {
+    flex-shrink: 0;
+    color: #0d9488 !important;
+    font-size: 13px;
+}
+
+/* ==========================================
+   STATUS BADGES
+========================================== */
+
+.service-schedule-page .service-schedule-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+
+    padding: 6px 9px;
+
+    border-radius: 6px;
+
+    font-size: 10px;
+    font-weight: 750;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.service-schedule-page .service-schedule-status.available {
+    color: #15803d !important;
+    background: #dcfce7 !important;
+}
+
+.service-schedule-page .service-schedule-status.booked {
+    color: #b91c1c !important;
+    background: #fee2e2 !important;
+}
+
+/* ==========================================
+   CARD DIVIDER
+========================================== */
+
+.service-schedule-page .service-schedule-item hr {
+    margin: 16px 0 13px;
+    border: 0;
+    border-top: 1px solid #edf0f5;
+    opacity: 1;
+}

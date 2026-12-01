@@ -18,13 +18,7 @@
 @stop
 
 @section('content_header')
-    <div class="service-create-header">
-        <h3>Create Service</h3>
-        <a href="{{ route('services.index') }}" class="btn btn-secondary btn-sm back-btn">
-            <i class="fas fa-arrow-left"></i>
-            Back
-        </a>
-    </div>
+    @include('backend.service_page.partial_layout.create_page.header_part')
 @stop
 
 @section('content')

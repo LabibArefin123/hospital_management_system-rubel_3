@@ -1,7 +1,7 @@
 <div class="appointment-section appointment-section-service" data-section-type="service">
     <div class="appointment-section-header">
         <div class="appointment-section-title">
-            <div class="appointment-section-icon appointment-section-icon-service"><i class="fas fa-concierge-bell"></i>
+            <div class="appointment-section-icon appointment-section-icon-service"><i class="fas fa-notes-medical"></i>
             </div>
             <div>
                 <h3>Service Appointments</h3>
@@ -19,7 +19,7 @@
                 <div class="appointment-card-inner">
                     <div class="appointment-card-top">
                         <div class="appointment-type-badge appointment-type-service"><i
-                                class="fas fa-concierge-bell"></i> Service Appointment</div>
+                                class="fas fa-notes-medical"></i> Service Appointment</div>
                         @if ($appointment->status == 'pending')
                             <span class="appointment-status appointment-status-pending">Pending</span>
                         @elseif($appointment->status == 'confirmed')
@@ -91,7 +91,7 @@
             </div>
         @empty
             <div class="col-12 appointment-empty-state">
-                <i class="fas fa-concierge-bell"></i>
+                <i class="fas fa-notes-medical"></i>
                 <h5>No Service Appointments</h5>
                 <p>There are currently no service appointments.</p>
             </div>

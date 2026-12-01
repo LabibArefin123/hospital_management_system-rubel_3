@@ -3,7 +3,7 @@
           <div class="appointment-section-header service-header">
               <div class="appointment-section-title">
                   <div class="appointment-section-icon">
-                      <i class="fas fa-concierge-bell"></i>
+                      <i class="fas fa-notes-medical"></i>
                   </div>
                   <div class="appointment-section-info">
                       <h4>Service Bookings</h4>

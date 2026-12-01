@@ -1,0 +1,101 @@
+/* ==========================================
+   SERVICE SCHEDULE - RESPONSIVE
+========================================== */
+
+@media (max-width: 991.98px) {
+    .service-schedule-page .card-header {
+        padding: 18px;
+    }
+
+    .service-schedule-page .card-body {
+        padding: 17px;
+    }
+
+    .service-schedule-title {
+        font-size: 16px;
+    }
+
+    .service-schedule-item {
+        min-height: 160px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .content-header h1 {
+        font-size: 21px;
+    }
+
+    .content-header > .d-flex {
+        align-items: flex-start !important;
+        gap: 14px;
+    }
+
+    .content-header .btn-primary {
+        padding: 9px 12px;
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+    .service-schedule-page .card-header {
+        padding: 15px;
+    }
+
+    .service-schedule-info {
+        gap: 11px;
+    }
+
+    .service-schedule-image {
+        width: 58px;
+        height: 58px;
+        flex-basis: 58px;
+    }
+
+    .service-schedule-title {
+        font-size: 15px;
+    }
+
+    .service-schedule-toggle {
+        width: 100%;
+        margin-top: 15px;
+    }
+
+    .service-schedule-page .card-header > .d-flex {
+        align-items: stretch !important;
+        flex-direction: column;
+    }
+
+    .service-schedule-page .card-body {
+        padding: 13px;
+    }
+
+    .service-schedule-item {
+        min-height: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .content-header h1 {
+        font-size: 19px;
+    }
+
+    .content-header p {
+        font-size: 11px;
+    }
+
+    .content-header > .d-flex {
+        flex-wrap: wrap;
+    }
+
+    .content-header .btn-primary {
+        width: 100%;
+    }
+
+    .service-schedule-summary .badge {
+        padding: 6px 8px;
+        font-size: 10px;
+    }
+
+    .service-schedule-actions {
+        justify-content: flex-start;
+    }
+}

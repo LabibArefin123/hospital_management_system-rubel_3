@@ -61,7 +61,7 @@
                                 </span>
                             @elseif ($appointment->type === 'service')
                                 <span class="badge badge-success">
-                                    <i class="fas fa-concierge-bell mr-1"></i>
+                                    <i class="fas fa-notes-medical mr-1"></i>
                                     Service
                                 </span>
                             @else
@@ -82,7 +82,7 @@
                         <td>
                             <a href="{{ route('appointments.show', $appointment->id) }}"
                                 class="btn btn-info btn-sm appointment-action-btn">
-                                <i class="fas fa-eye"></i>
+
                                 <span>View Appointment</span>
                             </a>
                         </td>

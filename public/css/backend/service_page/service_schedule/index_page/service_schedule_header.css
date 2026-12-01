@@ -1,0 +1,134 @@
+/* ==========================================
+   SERVICE SCHEDULE - PAGE & SERVICE HEADER
+========================================== */
+
+/* Page heading */
+
+.content-header h1 {
+    color: var(--schedule-text);
+    font-size: 25px;
+    font-weight: 750 !important;
+    letter-spacing: -0.6px;
+}
+
+.content-header h1 i {
+    margin-right: 7px;
+}
+
+.content-header p {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Add Schedule button */
+
+.content-header .btn-primary {
+    padding: 10px 17px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--schedule-primary);
+    font-size: 13px;
+    font-weight: 650;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.17) !important;
+}
+
+.content-header .btn-primary:hover {
+    background: var(--schedule-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 16px rgba(37, 99, 235, 0.22) !important;
+}
+
+.content-header .btn-primary i {
+    margin-right: 5px;
+}
+
+/* Service card header */
+
+.service-schedule-page .card-header {
+    padding: 21px 23px;
+    background: #fff;
+    border-bottom: 1px solid var(--schedule-border) !important;
+}
+
+.service-schedule-info {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: 16px;
+}
+
+.service-schedule-image {
+    width: 72px;
+    height: 72px;
+    flex: 0 0 72px;
+    padding: 3px;
+    border: 1px solid var(--schedule-border);
+    border-radius: 12px;
+    background: #f8fafc;
+    object-fit: cover;
+}
+
+.service-schedule-title {
+    margin: 0 0 9px;
+    color: var(--schedule-text);
+    font-size: 18px;
+    font-weight: 750;
+    letter-spacing: -0.3px;
+    overflow-wrap: anywhere;
+}
+
+/* Summary badges */
+
+.service-schedule-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.service-schedule-summary .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 11px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.service-schedule-summary .badge-success {
+    color: #15803d;
+    background: #ecfdf3;
+}
+
+.service-schedule-summary .badge-danger {
+    color: #dc2626;
+    background: #fef2f2;
+}
+
+/* View schedule button */
+
+.service-schedule-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border: 1px solid var(--schedule-border);
+    border-radius: 9px;
+    background: #fff;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.service-schedule-toggle i {
+    color: var(--schedule-primary);
+}
+
+.service-schedule-toggle:hover {
+    border-color: #bfdbfe;
+    background: #eff6ff;
+    color: var(--schedule-primary);
+}

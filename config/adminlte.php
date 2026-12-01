@@ -415,7 +415,7 @@ return [
         /* SERVICE MENU */
         [
             'text' => 'Service Management',
-            'icon' => 'fas fa-concierge-bell',
+            'icon' => 'fas fa-notes-medical',
             'icon_color' => 'warning',
 
             'submenu' => [

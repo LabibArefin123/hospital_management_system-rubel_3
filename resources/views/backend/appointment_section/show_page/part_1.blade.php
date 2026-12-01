@@ -9,7 +9,7 @@
                         <span class="badge badge-primary px-3 py-2 mr-2"><i class="fas fa-user-md mr-1"></i>Doctor
                             Consultation</span>
                     @else
-                        <span class="badge badge-info px-3 py-2 mr-2"><i class="fas fa-concierge-bell mr-1"></i>Service
+                        <span class="badge badge-info px-3 py-2 mr-2"><i class="fas fa-notes-medical mr-1"></i>Service
                             Appointment</span>
                     @endif
                     @if ($appointment->status === 'confirmed')

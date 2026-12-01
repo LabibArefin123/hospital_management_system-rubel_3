@@ -3,7 +3,16 @@
 @section('title', 'Service Schedules')
 
 @section('adminlte_css')
-    <link rel="stylesheet" href="{{ asset('css/backend/schedule_management/service_schedule/service_schedule_action.css') }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/service_page/service_schedule/index_page/service_schedule_base.css') }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/service_page/service_schedule/index_page/service_schedule_header.css') }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/service_page/service_schedule/index_page/service_schedule_cards.css') }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/service_page/service_schedule/index_page/service_schedule_actions.css') }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/service_page/service_schedule/index_page/service_schedule_resp.css') }}">
 @stop
 
 @section('content_header')
@@ -27,91 +36,124 @@
 @stop
 
 @section('content')
-    <div class="row">
-        @forelse($groupedSchedules as $serviceId=>$serviceData)
+    <div class="row service-schedule-page">
+        @forelse($groupedSchedules as $serviceId => $serviceData)
             <div class="col-12 mb-4">
-                <div class="card shadow border-0">
-                    <div class="card-header bg-white border-0">
+                <div class="card">
+
+                    <div class="card-header">
                         <div class="d-flex justify-content-between align-items-center flex-wrap">
-                            <div class="d-flex align-items-center">
-                                <div class="rounded-circle d-flex align-items-center justify-content-center mr-3">
-                                    <img src="{{ asset($serviceData['service']->image) }}" width="70" height="70"
-                                        style="object-fit:cover;border-radius:8px;">
-                                </div>
+
+                            <div class="service-schedule-info">
+                                <img src="{{ asset($serviceData['service']->image) }}"
+                                    alt="{{ $serviceData['service']->title ?? 'Service' }}" class="service-schedule-image">
+
                                 <div>
-                                    <h4 class="font-weight-bold mb-1">{{ $serviceData['service']->title ?? 'N/A' }}</h4>
-                                    <div class="d-flex flex-wrap">
-                                        <span
-                                            class="badge badge-success mr-2 px-3 py-2">{{ $serviceData['availableCount'] }}
-                                            Available</span>
-                                        <span class="badge badge-danger px-3 py-2">{{ $serviceData['bookedCount'] }}
-                                            Booked</span>
+                                    <h4 class="service-schedule-title">
+                                        {{ $serviceData['service']->title ?? 'N/A' }}
+                                    </h4>
+
+                                    <div class="service-schedule-summary">
+                                        <span class="badge badge-success">
+                                            <i class="fas fa-check-circle"></i>
+                                            {{ $serviceData['availableCount'] }} Available
+                                        </span>
+
+                                        <span class="badge badge-danger">
+                                            <i class="fas fa-calendar-times"></i>
+                                            {{ $serviceData['bookedCount'] }} Booked
+                                        </span>
                                     </div>
                                 </div>
                             </div>
-                            <button class="btn btn-light border" data-toggle="collapse"
-                                data-target="#serviceSchedule{{ $serviceId }}">
-                                <i class="fas fa-calendar-alt text-primary"></i>
+
+                            <button class="service-schedule-toggle" data-toggle="collapse"
+                                data-target="#serviceSchedule{{ $serviceId }}" aria-expanded="true"
+                                aria-controls="serviceSchedule{{ $serviceId }}">
+                                <i class="fas fa-calendar-alt"></i>
                                 View Schedule
+                                <i class="fas fa-chevron-down"></i>
                             </button>
+
                         </div>
                     </div>
+
                     <div id="serviceSchedule{{ $serviceId }}" class="collapse show">
                         <div class="card-body">
                             <div class="row">
+
                                 @foreach ($serviceData['schedules'] as $schedule)
-                                    <div class="col-md-3 mb-3">
+                                    <div class="col-xl-3 col-lg-4 col-md-6 mb-3">
+
                                         <div
-                                            class="border rounded-lg p-3 h-100 {{ $schedule->is_booked ? 'border-danger bg-light' : 'border-success bg-white' }}">
+                                            class="service-schedule-item {{ $schedule->is_booked ? 'is-booked' : 'is-available' }}">
+
                                             <div class="d-flex justify-content-between align-items-start">
+
                                                 <div>
-                                                    <h6 class="font-weight-bold mb-2">
-                                                        <i class="fas fa-calendar text-info"></i>
+                                                    <h6 class="service-schedule-date">
+                                                        <i class="fas fa-calendar-day"></i>
                                                         {{ $schedule->formatted_date }}
                                                     </h6>
-                                                    <p class="mb-2">
-                                                        <i class="fas fa-clock text-success"></i>
+
+                                                    <p class="service-schedule-time">
+                                                        <i class="fas fa-clock"></i>
                                                         {{ $schedule->formatted_time }}
                                                     </p>
                                                 </div>
-                                                <div>
-                                                    @if ($schedule->is_booked)
-                                                        <span class="badge badge-danger px-3 py-2">Booked</span>
-                                                    @else
-                                                        <span class="badge badge-success px-3 py-2">Available</span>
-                                                    @endif
-                                                </div>
+
+                                                @if ($schedule->is_booked)
+                                                    <span class="service-schedule-status booked">
+                                                        <i class="fas fa-lock"></i>
+                                                        Booked
+                                                    </span>
+                                                @else
+                                                    <span class="service-schedule-status available">
+                                                        <i class="fas fa-check-circle"></i>
+                                                        Available
+                                                    </span>
+                                                @endif
+
                                             </div>
+
                                             <hr>
+
                                             <div class="service-schedule-actions">
+
                                                 <a href="{{ route('service-schedules.show', $schedule->id) }}"
-                                                    class="btn btn-info btn-sm service-schedule-action-btn"
-                                                    title="View Schedule">
-                                                    <i class="fas fa-eye"></i>
+                                                    class="btn service-schedule-action-btn btn-info" title="View Schedule">
+                                                    View
                                                 </a>
+
                                                 <a href="{{ route('service-schedules.edit', $schedule->id) }}"
-                                                    class="btn btn-warning btn-sm service-schedule-action-btn"
+                                                    class="btn service-schedule-action-btn btn-warning"
                                                     title="Edit Schedule">
-                                                    <i class="fas fa-edit"></i>
+                                                    Edit
                                                 </a>
+
                                                 <form action="{{ route('service-schedules.destroy', $schedule->id) }}"
                                                     method="POST" class="service-schedule-action-form">
                                                     @csrf
                                                     @method('DELETE')
+
                                                     <button type="submit"
-                                                        class="btn btn-danger btn-sm service-schedule-action-btn"
+                                                        class="btn service-schedule-action-btn btn-danger"
                                                         title="Delete Schedule"
                                                         onclick="return confirm('Delete schedule?')">
-                                                        <i class="fas fa-trash"></i>
+                                                        Delete
                                                     </button>
                                                 </form>
+
                                             </div>
+
                                         </div>
                                     </div>
                                 @endforeach
+
                             </div>
                         </div>
                     </div>
+
                 </div>
             </div>
         @empty
@@ -123,5 +165,4 @@
             </div>
         @endforelse
     </div>
-    <div style="height:5px"></div>
 @stop

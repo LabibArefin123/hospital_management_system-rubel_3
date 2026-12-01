@@ -9,7 +9,7 @@
                 <div class="service-modal-heading">
 
                     <div class="service-modal-heading-icon">
-                        <i class="fas fa-concierge-bell"></i>
+                        <i class="fas fa-notes-medical"></i>
                     </div>
 
                     <div class="service-modal-heading-content">

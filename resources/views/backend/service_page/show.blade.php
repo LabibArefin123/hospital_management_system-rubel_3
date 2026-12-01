@@ -14,7 +14,7 @@
     <div class="service-show-header">
         <div class="service-show-header-content">
             <h3>
-                <i class="fas fa-concierge-bell"></i>
+                <i class="fas fa-notes-medical"></i>
                 Service Details
             </h3>
         </div>

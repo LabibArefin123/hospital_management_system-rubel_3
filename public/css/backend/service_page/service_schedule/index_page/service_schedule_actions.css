@@ -1,0 +1,81 @@
+/* ==========================================
+   SERVICE SCHEDULE - ACTION BUTTONS
+========================================== */
+
+.service-schedule-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 7px;
+}
+
+.service-schedule-action-form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.service-schedule-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 50px;
+    height: 32px;
+    padding: 0;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    font-size: 12px;
+    transition: all 0.2s ease;
+}
+
+/* View */
+
+.service-schedule-action-btn.btn-info {
+    color: #0369a1;
+    border-color: #bae6fd;
+    background: #f0f9ff;
+}
+
+.service-schedule-action-btn.btn-info:hover {
+    color: #fff;
+    border-color: #0284c7;
+    background: #0284c7;
+}
+
+/* Edit */
+
+.service-schedule-action-btn.btn-warning {
+    color: #b45309;
+    border-color: #fde68a;
+    background: #fffbeb;
+}
+
+.service-schedule-action-btn.btn-warning:hover {
+    color: #fff;
+    border-color: #d97706;
+    background: #d97706;
+}
+
+/* Delete */
+
+.service-schedule-action-btn.btn-danger {
+    color: #dc2626;
+    border-color: #fecaca;
+    background: #fef2f2;
+}
+
+.service-schedule-action-btn.btn-danger:hover {
+    color: #fff;
+    border-color: #dc2626;
+    background: #dc2626;
+}
+
+/* Focus accessibility */
+
+.service-schedule-action-btn:focus,
+.service-schedule-toggle:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.13);
+}

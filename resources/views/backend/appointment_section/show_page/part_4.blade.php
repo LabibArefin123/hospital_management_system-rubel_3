@@ -25,7 +25,7 @@
                     @if ($appointment->type === 'doctor')
                         <strong><i class="fas fa-user-md text-primary mr-1"></i>Doctor Consultation</strong>
                     @else
-                        <strong><i class="fas fa-concierge-bell text-info mr-1"></i>Service</strong>
+                        <strong><i class="fas fa-notes-medical text-info mr-1"></i>Service</strong>
                     @endif
                 </div>
             </div>

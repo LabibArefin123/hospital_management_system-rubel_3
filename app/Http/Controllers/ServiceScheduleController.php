@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Appointment;
+use Carbon\Carbon;
 use App\Models\Service;
 use App\Models\ServiceSchedule;
 use Illuminate\Http\Request;
@@ -12,9 +12,24 @@ class ServiceScheduleController extends Controller
     /**
      * Schedule List
      */
+
     public function index()
     {
-        $schedules = ServiceSchedule::with('service')->latest()->get();
+        $schedules = ServiceSchedule::with('service')
+            ->latest()
+            ->get();
+
+        // Format schedule date and time
+        $schedules->each(function ($schedule) {
+            $schedule->formatted_date = $schedule->date
+                ? Carbon::parse($schedule->date)->format('d M Y')
+                : 'N/A';
+
+            $schedule->formatted_time = $schedule->time
+                ? Carbon::parse($schedule->time)->format('h:i A')
+                : 'N/A';
+        });
+
         $groupedSchedules = $schedules->groupBy('service_id')->map(function ($serviceSchedules) {
             return [
                 'service' => $serviceSchedules->first()->service,
@@ -23,8 +38,10 @@ class ServiceScheduleController extends Controller
                 'bookedCount' => $serviceSchedules->where('is_booked', 1)->count(),
             ];
         });
-        return view('backend.service_doctor_schedule_section.index', compact('groupedSchedules'));
+
+        return view('backend.service_schedule_section.index', compact('groupedSchedules'));
     }
+
     /**
      * Create Page
      */
@@ -33,7 +50,7 @@ class ServiceScheduleController extends Controller
         $services = Service::orderBy('title')->get();
 
         return view(
-            'backend.service_doctor_schedule_section.create',
+            'backend.service_schedule_section.create',
             compact('services')
         );
     }
@@ -70,7 +87,7 @@ class ServiceScheduleController extends Controller
             ->findOrFail($id);
 
         return view(
-            'backend.service_doctor_schedule_section.show',
+            'backend.service_schedule_section.show',
             compact('schedule')
         );
     }
@@ -84,7 +101,7 @@ class ServiceScheduleController extends Controller
         $services = Service::orderBy('title')->get();
 
         return view(
-            'backend.service_doctor_schedule_section.edit',
+            'backend.service_schedule_section.edit',
             compact('schedule', 'services')
         );
     }

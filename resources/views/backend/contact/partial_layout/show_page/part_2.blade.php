@@ -44,7 +44,7 @@
             <div class="contact-detail-group">
                 <label class="contact-detail-label">Service</label>
                 <div class="contact-detail-value {{ !$contact->service ? 'muted' : '' }}">
-                    <i class="fas fa-concierge-bell"></i>
+                    <i class="fas fa-notes-medical"></i>
                     {{ $contact->service ?? 'N/A' }}
                 </div>
             </div>
