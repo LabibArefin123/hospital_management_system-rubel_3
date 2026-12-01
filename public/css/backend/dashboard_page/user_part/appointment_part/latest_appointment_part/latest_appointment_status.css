@@ -1,0 +1,42 @@
+/* =========================================================
+   APPOINTMENT STATUS
+========================================================= */
+
+.user-appointment-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: fit-content;
+    min-width: 85px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.user-appointment-status .status-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    flex: 0 0 6px;
+    background: currentColor;
+    border-radius: 50%;
+}
+
+.user-appointment-status.status-confirmed {
+    color: #047857;
+    background: #d1fae5;
+}
+
+.user-appointment-status.status-pending {
+    color: #b45309;
+    background: #fef3c7;
+}
+
+.user-appointment-status.status-cancelled {
+    color: #b91c1c;
+    background: #fee2e2;
+}

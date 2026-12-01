@@ -142,7 +142,6 @@
 
                             {{-- APPOINTMENT NAME --}}
                             <td>
-
                                 @if ($appointment->type === 'doctor' && $appointment->doctor && !empty($appointment->provider_modal_data))
                                     <button type="button" class="provider-cell provider-modal-trigger"
                                         data-bs-toggle="modal" data-bs-target="#doctorModal"
@@ -211,12 +210,10 @@
 
                                     </div>
                                 @endif
-
                             </td>
 
                             {{-- APPOINTMENT TYPE --}}
                             <td>
-
                                 @if ($appointment->type === 'doctor')
                                     <span class="badge badge-primary">
 
@@ -231,8 +228,7 @@
                                     <span class="badge badge-secondary">
                                         {{ ucfirst($appointment->type ?? 'N/A') }}
                                     </span>
-                                @endif
-
+                                @endif  
                             </td>
 
                             {{-- DATE --}}

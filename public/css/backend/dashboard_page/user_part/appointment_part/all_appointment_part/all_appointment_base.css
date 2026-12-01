@@ -1,0 +1,340 @@
+/* =========================================================
+   ALL APPOINTMENTS CARD
+========================================================= */
+
+.user-all-appointment-card {
+    width: 100%;
+    margin-bottom: 20px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #edf0f4;
+    border-radius: 15px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.045);
+}
+
+.appointment-box-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 19px 22px;
+    background: #ffffff;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.appointment-box-header h5 {
+    margin: 0;
+    color: #1e293b;
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.appointment-box-header p {
+    margin: 5px 0 0;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.appointment-box-header-icon {
+    display: flex;
+    flex: 0 0 40px;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    color: #0d9488;
+    background: #f0fdfa;
+    border: 1px solid #ccfbf1;
+    border-radius: 11px;
+    font-size: 16px;
+}
+
+/* =========================================================
+   TABLE WRAPPER
+========================================================= */
+
+.appointment-table-wrapper {
+    width: 100%;
+}
+
+.appointment-table-wrapper .table-responsive {
+    width: 100%;
+    margin: 0;
+    overflow-x: auto;
+}
+
+/* =========================================================
+   APPOINTMENT TABLE
+========================================================= */
+
+.appointment-table {
+    width: 100%;
+    min-width: 1050px;
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    vertical-align: middle;
+}
+
+.appointment-table thead th {
+    padding: 14px 15px;
+    color: #64748b;
+    background: #f8fafc;
+    border-top: none;
+    border-bottom: 1px solid #e9eef4;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 0.55px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.appointment-table tbody td {
+    padding: 13px 15px;
+    color: #475569;
+    border-top: none;
+    border-bottom: 1px solid #f0f2f5;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.appointment-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.appointment-table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.appointment-table tbody tr:hover {
+    background: #f8fbfc;
+}
+
+/* =========================================================
+   PROVIDER DETAILS
+========================================================= */
+
+.appointment-provider-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    max-width: 225px;
+    min-width: 145px;
+    padding: 4px 7px 4px 4px;
+    color: inherit;
+    text-align: left;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+button.appointment-provider-trigger:hover {
+    background: #f0fdfa;
+    border-color: #ccfbf1;
+}
+
+.appointment-provider-trigger:focus-visible {
+    outline: 3px solid rgba(13, 148, 136, 0.2);
+    outline-offset: 2px;
+}
+
+.appointment-provider-static {
+    cursor: default;
+}
+
+.appointment-provider-static:hover {
+    background: transparent;
+    border-color: transparent;
+}
+
+.appointment-provider-image {
+    display: block;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    overflow: hidden;
+    background: #f1f5f9;
+    border: 2px solid #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 1px 5px rgba(15, 23, 42, 0.1);
+}
+
+.appointment-provider-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.2s ease;
+}
+
+button.appointment-provider-trigger:hover .appointment-provider-image img {
+    transform: scale(1.06);
+}
+
+.appointment-provider-details {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.appointment-provider-details strong {
+    display: block;
+    overflow: hidden;
+    max-width: 165px;
+    color: #1e293b;
+    font-size: 12px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.appointment-provider-details small {
+    color: #0d9488;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/* =========================================================
+   SECONDARY TEXT
+========================================================= */
+
+.appointment-secondary-text {
+    display: inline-block;
+    max-width: 170px;
+    overflow: hidden;
+    color: #64748b;
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   APPOINTMENT TYPE
+========================================================= */
+
+.appointment-type-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 68px;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.appointment-type-badge.type-doctor {
+    color: #1d4ed8;
+    background: #eff6ff;
+}
+
+.appointment-type-badge.type-service {
+    color: #7c3aed;
+    background: #f5f3ff;
+}
+
+/* =========================================================
+   DATE AND TIME
+========================================================= */
+
+.appointment-date-text,
+.appointment-time-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.appointment-date-text i,
+.appointment-time-text i {
+    color: #94a3b8;
+}
+
+/* =========================================================
+   PAYMENT AMOUNT
+========================================================= */
+
+.appointment-amount {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 9px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.appointment-amount i {
+    font-size: 10px;
+}
+
+.appointment-amount-paid,
+.appointment-amount-online,
+.appointment-amount-cash-received {
+    color: #047857;
+    background: #d1fae5;
+}
+
+.appointment-amount-cash-pending {
+    color: #b45309;
+    background: #fef3c7;
+}
+
+.appointment-amount-pending {
+    color: #64748b;
+    background: #f1f5f9;
+}
+
+/* =========================================================
+   TABLE STATUS
+========================================================= */
+
+.appointment-table .appointment-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: fit-content;
+    min-width: 85px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.appointment-table .status-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    flex: 0 0 6px;
+    background: currentColor;
+    border-radius: 50%;
+}
+
+.appointment-table .appointment-status.status-confirmed {
+    color: #047857;
+    background: #d1fae5;
+}
+
+.appointment-table .appointment-status.status-pending {
+    color: #b45309;
+    background: #fef3c7;
+}
+
+.appointment-table .appointment-status.status-cancelled {
+    color: #b91c1c;
+    background: #fee2e2;
+}
+
+.user-appointment-section-spacing {
+    margin-top: 22px;
+}

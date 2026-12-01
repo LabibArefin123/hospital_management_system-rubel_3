@@ -11,6 +11,14 @@
     <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/doctor_part/filter_part/doctor_filter.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/doctor_part/section_part/header_part.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/doctor_part/section_part/appointment_patient.css') }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/dashboard_page/doctor_part/latest_appointment/latest_appointment_base.css') }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/dashboard_page/doctor_part/latest_appointment/latest_appointment_header.css') }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/dashboard_page/doctor_part/latest_appointment/latest_appointment_table.css') }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/dashboard_page/doctor_part/latest_appointment/latest_appointment_resp.css') }}">
 @stop
 @section('content')
     {{-- Card Box section --}}

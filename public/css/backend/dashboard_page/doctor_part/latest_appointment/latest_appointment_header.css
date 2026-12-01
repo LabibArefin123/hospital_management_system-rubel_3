@@ -1,0 +1,60 @@
+/* ==========================================
+   LATEST APPOINTMENT - HEADER
+========================================== */
+
+.latest-appointment-card .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 68px;
+    padding: 18px 22px;
+    background: #ffffff;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.latest-appointment-card .card-title {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin: 0;
+    color: #172b4d;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+.latest-appointment-card .card-title::before {
+    display: inline-block;
+    width: 4px;
+    height: 23px;
+    background: #16a36a;
+    border-radius: 5px;
+    content: "";
+}
+
+.latest-appointment-card .card-tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.latest-appointment-card .card-tools .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 12px;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    transition: all 0.2s ease;
+}
+
+.latest-appointment-card .card-tools .btn:hover {
+    color: #ffffff;
+    background: #16a36a;
+    border-color: #16a36a;
+}

@@ -1,0 +1,126 @@
+/* =========================================================
+   LATEST APPOINTMENT CARD
+========================================================= */
+
+.user-latest-appointment-card {
+    width: 100%;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #edf0f4;
+    border-radius: 15px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.045);
+}
+
+.user-appointment-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 19px 22px;
+    background: #ffffff;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.user-appointment-card-header h5 {
+    margin: 0;
+    color: #1e293b;
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.user-appointment-card-header p {
+    margin: 5px 0 0;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.user-appointment-header-icon {
+    display: flex;
+    flex: 0 0 40px;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    color: #0d9488;
+    background: #f0fdfa;
+    border: 1px solid #ccfbf1;
+    border-radius: 11px;
+    font-size: 16px;
+}
+
+/* =========================================================
+   LATEST APPOINTMENT LIST
+========================================================= */
+
+.user-latest-appointment-body {
+    padding: 4px 22px;
+}
+
+.user-latest-appointment-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 17px 0;
+    border-bottom: 1px solid #f0f2f5;
+    transition: background-color 0.2s ease;
+}
+
+.user-latest-appointment-item:last-child {
+    border-bottom: none;
+}
+
+.user-latest-appointment-item:hover {
+    background: #fcfdfd;
+}
+
+.user-latest-provider {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    gap: 9px;
+}
+
+/* =========================================================
+   APPOINTMENT DATE AND TIME
+========================================================= */
+
+.user-latest-appointment-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding-left: 61px;
+}
+
+.user-latest-appointment-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.user-latest-appointment-meta i {
+    color: #0d9488;
+    font-size: 11px;
+}
+
+/* =========================================================
+   RIGHT SIDE
+========================================================= */
+
+.user-latest-appointment-right {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 9px;
+}
+
+.user-latest-appointment-amount {
+    color: #1e293b;
+    font-size: 13px;
+    font-weight: 750;
+}

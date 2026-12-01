@@ -1,0 +1,150 @@
+/* =========================================================
+   TABLE SCROLLBAR
+========================================================= */
+
+.appointment-table-wrapper .table-responsive::-webkit-scrollbar {
+    height: 6px;
+}
+
+.appointment-table-wrapper .table-responsive::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+.appointment-table-wrapper .table-responsive::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+.appointment-table-wrapper .table-responsive::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* =========================================================
+   PAGINATION
+========================================================= */
+
+.appointment-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 15px 20px;
+    background: #ffffff;
+    border-top: 1px solid #edf0f4;
+}
+
+.appointment-pagination-info {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.appointment-pagination-info strong {
+    color: #475569;
+    font-weight: 700;
+}
+
+.appointment-pagination-links nav {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.appointment-pagination-links .pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0;
+}
+
+.appointment-pagination-links .page-link {
+    min-width: 32px;
+    padding: 6px 10px;
+    color: #64748b;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px !important;
+    font-size: 11px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.appointment-pagination-links .page-item.active .page-link {
+    color: #ffffff;
+    background: #0d9488;
+    border-color: #0d9488;
+}
+
+.appointment-pagination-links .page-item.disabled .page-link {
+    color: #cbd5e1;
+    background: #f8fafc;
+}
+
+/* =========================================================
+   TABLE EMPTY STATE
+========================================================= */
+
+.appointment-table-empty {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    padding: 38px 20px;
+    text-align: center;
+}
+
+.appointment-table-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin-bottom: 15px;
+    color: #0d9488;
+    background: #f0fdfa;
+    border: 1px solid #ccfbf1;
+    border-radius: 50%;
+    font-size: 24px;
+}
+
+.appointment-table-empty h6 {
+    margin: 0 0 7px;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.appointment-table-empty p {
+    max-width: 390px;
+    margin: 0 0 17px;
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   EMPTY STATE BOOKING BUTTON
+========================================================= */
+
+.appointment-empty-book-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 9px 15px;
+    color: #ffffff !important;
+    background: #0d9488;
+    border: 1px solid #0d9488;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: all 0.2s ease;
+}
+
+.appointment-empty-book-btn:hover {
+    color: #ffffff;
+    background: #0f766e;
+    border-color: #0f766e;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(13, 148, 136, 0.18);
+}
