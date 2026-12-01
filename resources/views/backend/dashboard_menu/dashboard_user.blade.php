@@ -10,33 +10,16 @@
     <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/user_part/header_part/dashboard_header.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/user_part/payment_part/payment_box.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/user_part/appointment_part/appointment_empty.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/dashboard_page/user_part/appointment_part/latest_appointment_part/latest_appointment_base.css') }}">
-
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/dashboard_page/user_part/appointment_part/latest_appointment_part/latest_appointment_provider.css') }}">
-
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/dashboard_page/user_part/appointment_part/latest_appointment_part/latest_appointment_status.css') }}">
-
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/dashboard_page/user_part/appointment_part/latest_appointment_part/latest_appointment_empty.css') }}">
-
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/dashboard_page/user_part/appointment_part/latest_appointment_part/latest_appointment_responsive.css') }}">
-
+    <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/user_part/appointment_part/latest_appointment_part/latest_appointment_base.css') }}">
+    <link rel="stylesheet"  href="{{ asset('css/backend/dashboard_page/user_part/appointment_part/latest_appointment_part/latest_appointment_provider.css') }}"> 
+    <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/user_part/appointment_part/latest_appointment_part/latest_appointment_status.css') }}">
+    <link rel="stylesheet"  href="{{ asset('css/backend/dashboard_page/user_part/appointment_part/latest_appointment_part/latest_appointment_empty.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/user_part/appointment_part/latest_appointment_part/latest_appointment_responsive.css') }}">
     {{-- All Appointments --}}
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/dashboard_page/user_part/appointment_part/all_appointment_part/all_appointment_base.css') }}">
-
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/dashboard_page/user_part/appointment_part/all_appointment_part/all_appointment_table.css') }}">
-
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/dashboard_page/user_part/appointment_part/all_appointment_part/all_appointment_actions.css') }}">
-
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/dashboard_page/user_part/appointment_part/all_appointment_part/all_appointment_responsive.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/user_part/appointment_part/all_appointment_part/all_appointment_base.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/user_part/appointment_part/all_appointment_part/all_appointment_table.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/user_part/appointment_part/all_appointment_part/all_appointment_actions.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/user_part/appointment_part/all_appointment_part/all_appointment_responsive.css') }}">
 @stop
 
 @section('content')

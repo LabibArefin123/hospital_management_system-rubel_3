@@ -13,6 +13,8 @@
     <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/admin_part/section_part/header_part.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/admin_part/section_part/appointment_patient.css') }}">
     <link rel="stylesheet"
+        href="{{ asset('css/backend/dashboard_page/admin_part/latest_appointment/appointment_card.css') }}">
+    <link rel="stylesheet"
         href="{{ asset('css/backend/dashboard_page/admin_part/latest_appointment/latest_appointment_base.css') }}">
     <link rel="stylesheet"
         href="{{ asset('css/backend/dashboard_page/admin_part/latest_appointment/latest_appointment_header.css') }}">
