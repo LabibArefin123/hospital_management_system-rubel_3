@@ -18,21 +18,62 @@ class DoctorController extends Controller
      */
     public function index()
     {
-        /* ADMIN CAN SEE ALL DOCTORS */
+        // ==========================================
+        // DOCTOR LIST
+        // ==========================================
+
         if (auth()->user()->hasRole('admin')) {
-            $doctors = Doctor::latest()->get();
-        }
 
-        /* DOCTOR CAN SEE ONLY OWN PROFILE */ elseif (auth()->user()->hasRole('doctor')) {
-            $doctors = Doctor::where(
-                'user_id',
-                auth()->id()
-            )->latest()->get();
-        }
+            // Admin can see all doctors
+            $doctors = Doctor::with('user')
+                ->latest()
+                ->get();
+        } elseif (auth()->user()->hasRole('doctor')) {
 
-        /* OTHER USERS */ else {
+            // Doctor can see only their own profile
+            $doctors = Doctor::with('user')
+                ->where('user_id', auth()->id())
+                ->latest()
+                ->get();
+        } else {
+
+            // Other users cannot see doctors
             $doctors = collect();
         }
+
+        // ==========================================
+        // DOCTOR INFORMATION
+        // ==========================================
+
+        foreach ($doctors as $doctor) {
+
+            $doctor->doctor_name = $doctor->name ?? 'N/A';
+
+            $doctor->doctor_image = $doctor->image ?? null;
+
+            $doctor->doctor_image_url = $doctor->doctor_image
+                ? asset($doctor->doctor_image)
+                : asset('uploads/images/default.jpg');
+
+            $doctor->doctor_modal_data = [
+                'name' => $doctor->name ?? '',
+                'email' => $doctor->user?->email ?? '',
+                'speciality' => $doctor->speciality ?? '',
+                'image' => $doctor->doctor_image_url,
+                'experience' => $doctor->experience_years ?? 0,
+                'patients' => $doctor->total_patients ?? 0,
+                'success_rate' => $doctor->success_rate ?? 0,
+                'fee' => $doctor->consultation_fee ?? 0,
+                'qualification' => $doctor->qualification ?? '',
+                'location' => $doctor->location ?? '',
+                'availability' => $doctor->availability ?? '',
+                'about' => $doctor->about ?? '',
+            ];
+        }
+
+        // ==========================================
+        // RETURN VIEW
+        // ==========================================
 
         return view(
             'backend.doctor_page.index',

@@ -1,0 +1,154 @@
+/* ==========================================
+   DOCTOR SCHEDULE SHOW - RESPONSIVE
+========================================== */
+
+@media (max-width: 1199px) {
+    .doctor-overview-content {
+        grid-template-columns: 145px minmax(0, 1fr);
+        gap: 22px;
+    }
+
+    .doctor-overview-image {
+        width: 145px;
+        height: 145px;
+    }
+
+    .doctor-overview-meta {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 20px 0 0;
+        border-top: 1px solid #edf1f6;
+        border-left: 0;
+    }
+
+    .doctor-patient-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767px) {
+    .doctor-show-header {
+        align-items: flex-start;
+    }
+
+    .doctor-show-heading {
+        align-items: flex-start;
+    }
+
+    .doctor-show-heading h1 {
+        font-size: 19px;
+    }
+
+    .doctor-show-heading p {
+        max-width: 280px;
+        line-height: 1.6;
+    }
+
+    .doctor-show-actions {
+        width: 100%;
+    }
+
+    .doctor-action-btn {
+        flex: 1;
+        padding: 9px 10px;
+        font-size: 11px;
+    }
+
+    .doctor-overview-card {
+        padding: 18px;
+    }
+
+    .doctor-overview-content {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .doctor-overview-image {
+        width: 125px;
+        height: 125px;
+    }
+
+    .doctor-overview-main h2 {
+        font-size: 19px;
+    }
+
+    .doctor-overview-meta {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .doctor-appointment-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 18px;
+    }
+
+    .doctor-appointment-heading h3 {
+        font-size: 15px;
+    }
+
+    .doctor-appointment-record {
+        margin: 14px;
+        padding: 16px;
+    }
+
+    .doctor-patient-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .doctor-payment-section {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .doctor-schedule-information-card {
+        padding: 18px;
+    }
+
+    .doctor-schedule-information-body {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 420px) {
+    .doctor-show-heading-icon {
+        width: 43px;
+        height: 43px;
+        font-size: 18px;
+    }
+
+    .doctor-show-heading h1 {
+        font-size: 17px;
+    }
+
+    .doctor-show-actions {
+        flex-direction: column;
+    }
+
+    .doctor-action-btn {
+        width: 100%;
+    }
+
+    .doctor-overview-top {
+        flex-direction: column;
+    }
+
+    .doctor-appointment-record-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .doctor-schedule-info-row {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        gap: 7px;
+        padding: 12px 0;
+    }
+
+    .doctor-schedule-info-row strong {
+        text-align: left;
+    }
+}

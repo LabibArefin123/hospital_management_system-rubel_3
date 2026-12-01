@@ -1,11 +1,30 @@
- <div class="d-flex justify-content-between align-items-center">
-     <h1 class="font-weight-bold">
-         <i class="fas fa-calendar-day text-info mr-1"></i>
-         Schedule Details
-     </h1>
+<div class="doctor-show-header">
 
-     <a href="{{ route('doctor-schedules.index') }}" class="btn btn-sm btn-secondary">
-         <i class="fas fa-arrow-left"></i>
-         Back
-     </a>
- </div>
+    <div class="doctor-show-heading">
+
+        <div class="doctor-show-heading-icon">
+            <i class="fas fa-user-md"></i>
+        </div>
+
+        <div>
+            <h1>Doctor Schedule Details</h1>
+            <p>Manage doctor availability, schedule and patient appointments.</p>
+        </div>
+
+    </div>
+
+    <div class="doctor-show-actions">
+
+        <a href="{{ route('doctor-schedules.index') }}" class="doctor-action-btn doctor-back-btn">
+            <i class="fas fa-arrow-left"></i>
+            <span>Back to Schedules</span>
+        </a>
+
+        <a href="{{ route('doctor-schedules.edit', $schedule->id) }}" class="doctor-action-btn doctor-edit-btn">
+            <i class="fas fa-edit"></i>
+            <span>Edit Schedule</span>
+        </a>
+
+    </div>
+
+</div>

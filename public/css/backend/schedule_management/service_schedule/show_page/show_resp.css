@@ -1,0 +1,158 @@
+
+/* =========================================
+   SERVICE SCHEDULE SHOW - RESPONSIVE
+========================================= */
+
+@media (max-width: 1199px) {
+
+    .service-overview-content {
+        grid-template-columns: 145px minmax(0, 1fr);
+        gap: 22px;
+    }
+
+    .service-overview-image {
+        width: 145px;
+        height: 145px;
+    }
+
+    .service-overview-meta {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        padding: 20px 0 0;
+        border-top: 1px solid #edf1f6;
+        border-left: 0;
+    }
+
+    .appointment-customer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767px) {
+
+    .service-show-header {
+        align-items: flex-start;
+    }
+
+    .service-show-heading {
+        align-items: flex-start;
+    }
+
+    .service-show-heading h1 {
+        font-size: 19px;
+    }
+
+    .service-show-heading p {
+        max-width: 280px;
+        line-height: 1.6;
+    }
+
+    .service-show-actions {
+        width: 100%;
+    }
+
+    .service-action-btn {
+        flex: 1;
+        padding: 9px 10px;
+        font-size: 11px;
+    }
+
+    .service-overview-card {
+        padding: 18px;
+    }
+
+    .service-overview-content {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .service-overview-image {
+        width: 125px;
+        height: 125px;
+    }
+
+    .service-overview-main h2 {
+        font-size: 19px;
+    }
+
+    .service-overview-meta {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .appointment-information-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 18px;
+    }
+
+    .appointment-heading h3 {
+        font-size: 15px;
+    }
+
+    .appointment-record {
+        margin: 14px;
+        padding: 16px;
+    }
+
+    .appointment-customer-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .appointment-payment-section {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .schedule-information-card {
+        padding: 18px;
+    }
+
+    .schedule-information-body {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 420px) {
+
+    .service-show-heading-icon {
+        width: 43px;
+        height: 43px;
+        font-size: 18px;
+    }
+
+    .service-show-heading h1 {
+        font-size: 17px;
+    }
+
+    .service-show-actions {
+        flex-direction: column;
+    }
+
+    .service-action-btn {
+        width: 100%;
+    }
+
+    .service-overview-top {
+        flex-direction: column;
+    }
+
+    .appointment-record-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .schedule-info-row {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        gap: 7px;
+        padding: 12px 0;
+    }
+
+    .schedule-info-row strong {
+        text-align: left;
+    }
+}

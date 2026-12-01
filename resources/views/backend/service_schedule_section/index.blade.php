@@ -4,35 +4,19 @@
 
 @section('adminlte_css')
     <link rel="stylesheet"
-        href="{{ asset('css/backend/service_page/service_schedule/index_page/service_schedule_base.css') }}">
+        href="{{ asset('css/backend/schedule_management/service_schedule/index_page/service_schedule_base.css') }}">
     <link rel="stylesheet"
-        href="{{ asset('css/backend/service_page/service_schedule/index_page/service_schedule_header.css') }}">
+        href="{{ asset('css/backend/schedule_management/service_schedule/index_page/service_schedule_header.css') }}">
     <link rel="stylesheet"
-        href="{{ asset('css/backend/service_page/service_schedule/index_page/service_schedule_cards.css') }}">
+        href="{{ asset('css/backend/schedule_management/service_schedule/index_page/service_schedule_cards.css') }}">
     <link rel="stylesheet"
-        href="{{ asset('css/backend/service_page/service_schedule/index_page/service_schedule_actions.css') }}">
+        href="{{ asset('css/backend/schedule_management/service_schedule/index_page/service_schedule_actions.css') }}">
     <link rel="stylesheet"
-        href="{{ asset('css/backend/service_page/service_schedule/index_page/service_schedule_resp.css') }}">
+        href="{{ asset('css/backend/schedule_management/service_schedule/index_page/service_schedule_resp.css') }}">
 @stop
 
 @section('content_header')
-    <div class="d-flex justify-content-between align-items-center">
-        <div>
-            <h1 class="font-weight-bold mb-1">
-                <i class="fas fa-calendar-check text-primary"></i>
-                Service Schedules
-            </h1>
-
-            <p class="text-muted mb-0">
-                Manage all service schedules in grouped view
-            </p>
-        </div>
-
-        <a href="{{ route('service-schedules.create') }}" class="btn btn-primary shadow-sm">
-            <i class="fas fa-plus-circle"></i>
-            Add Schedule
-        </a>
-    </div>
+    @include('backend.service_schedule_section.partial_layout.index_page.header_part')
 @stop
 
 @section('content')
@@ -81,15 +65,11 @@
                     <div id="serviceSchedule{{ $serviceId }}" class="collapse show">
                         <div class="card-body">
                             <div class="row">
-
                                 @foreach ($serviceData['schedules'] as $schedule)
                                     <div class="col-xl-3 col-lg-4 col-md-6 mb-3">
-
                                         <div
                                             class="service-schedule-item {{ $schedule->is_booked ? 'is-booked' : 'is-available' }}">
-
                                             <div class="d-flex justify-content-between align-items-start">
-
                                                 <div>
                                                     <h6 class="service-schedule-date">
                                                         <i class="fas fa-calendar-day"></i>

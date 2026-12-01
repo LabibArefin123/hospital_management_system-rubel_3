@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Appointment;
 use App\Models\Doctor;
 use App\Models\DoctorSchedule;
 use Illuminate\Http\Request;
@@ -76,16 +77,39 @@ class DoctorScheduleController extends Controller
     /**
      * Show Schedule
      */
+
+    /**
+     * Show Doctor Schedule Details
+     */
     public function show($id)
     {
-        $schedule = DoctorSchedule::with('doctor')
-            ->findOrFail($id);
+        $schedule = DoctorSchedule::with([
+            'doctor.user'
+        ])->findOrFail($id);
+
+        $appointments = collect();
+
+        if ($schedule->is_booked) {
+            $scheduleDate = \Carbon\Carbon::parse($schedule->date)
+                ->format('Y-m-d');
+
+            $scheduleTime = \Carbon\Carbon::parse($schedule->time)
+                ->format('H:i:s');
+
+            $appointments = Appointment::with('user')
+                ->where('doctor_id', $schedule->doctor_id)
+                ->whereDate('appointment_date', $scheduleDate)
+                ->whereTime('appointment_time', $scheduleTime)
+                ->latest()
+                ->get();
+        }
 
         return view(
             'backend.doctor_schedule_section.show',
-            compact('schedule')
+            compact('schedule', 'appointments')
         );
     }
+
 
     /**
      * Edit Page

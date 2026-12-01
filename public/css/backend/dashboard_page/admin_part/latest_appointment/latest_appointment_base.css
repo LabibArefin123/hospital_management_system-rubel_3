@@ -1,0 +1,32 @@
+/* ==========================================
+   LATEST APPOINTMENT - BASE
+========================================== */
+
+.latest-appointment-card {
+    position: relative;
+    width: 100%;
+    margin-bottom: 28px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e8edf3;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.045);
+}
+
+.latest-appointment-card .card-body {
+    padding: 22px;
+    background: #ffffff;
+}
+
+.latest-appointment-card,
+.latest-appointment-card * {
+    box-sizing: border-box;
+}
+
+.latest-appointment-card .table-responsive {
+    border: 0;
+}
+
+.latest-appointment-muted {
+    color: #94a3b8;
+}

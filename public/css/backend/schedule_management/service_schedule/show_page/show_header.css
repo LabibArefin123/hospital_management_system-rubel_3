@@ -1,0 +1,88 @@
+/* =========================================
+   SERVICE SCHEDULE SHOW - HEADER
+========================================= */
+
+.service-show-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 10px 0 20px;
+}
+
+.service-show-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.service-show-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+    background: #eaf2ff;
+    color: #2563eb;
+    font-size: 22px;
+}
+
+.service-show-heading h1 {
+    margin: 0 0 5px;
+    color: #172033;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.service-show-heading p {
+    margin: 0;
+    color: #8792a5;
+    font-size: 13px;
+}
+
+.service-show-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.service-action-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 9px 16px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: all 0.25s ease;
+}
+
+.service-back-btn {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    color: #475569 !important;
+}
+
+.service-back-btn:hover {
+    background: #f1f5f9;
+    color: #172033 !important;
+}
+
+.service-edit-btn {
+    background: #2563eb;
+    color: #fff !important;
+    border: 1px solid #2563eb;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.16);
+}
+
+.service-edit-btn:hover {
+    background: #1d4ed8;
+    color: #fff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(37, 99, 235, 0.23);
+}

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Carbon\Carbon;
 use App\Models\Service;
+use App\Models\Appointment;
 use App\Models\ServiceSchedule;
 use Illuminate\Http\Request;
 
@@ -81,16 +82,35 @@ class ServiceScheduleController extends Controller
     /**
      * Show Schedule
      */
+
+    /**
+     * Show Schedule Details
+     */
     public function show($id)
     {
         $schedule = ServiceSchedule::with('service')
             ->findOrFail($id);
 
+        $appointments = collect();
+
+        if ($schedule->is_booked) {
+            $scheduleDate = Carbon::parse($schedule->date)->format('Y-m-d');
+            $scheduleTime = Carbon::parse($schedule->time)->format('H:i:s');
+
+            $appointments = Appointment::with('user')
+                ->where('service_id', $schedule->service_id)
+                ->whereDate('appointment_date', $scheduleDate)
+                ->whereTime('appointment_time', $scheduleTime)
+                ->latest()
+                ->get();
+        }
+
         return view(
             'backend.service_schedule_section.show',
-            compact('schedule')
+            compact('schedule', 'appointments')
         );
     }
+
 
     /**
      * Edit Page

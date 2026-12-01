@@ -22,12 +22,29 @@
                 <td>
                     <div class="doctor-profile-cell">
                         <div class="doctor-image-frame">
-                            @if ($doctor->image)
-                                <img src="{{ asset($doctor->image) }}" alt="{{ $doctor->name }}">
-                            @else
-                                <img src="https://ui-avatars.com/api/?name={{ urlencode($doctor->name) }}"
-                                    alt="{{ $doctor->name }}">
-                            @endif
+                            <button type="button" class="doctor-cell doctor-modal-trigger" data-bs-toggle="modal"
+                                data-bs-target="#doctorModal" data-name="{{ $doctor->doctor_modal_data['name'] ?? '' }}"
+                                data-email="{{ $doctor->doctor_modal_data['email'] ?? '' }}"
+                                data-speciality="{{ $doctor->doctor_modal_data['speciality'] ?? '' }}"
+                                data-image="{{ $doctor->doctor_modal_data['image'] ?? '' }}"
+                                data-default-image="{{ asset('uploads/images/default.jpg') }}"
+                                data-experience="{{ $doctor->doctor_modal_data['experience'] ?? 0 }}"
+                                data-patients="{{ $doctor->doctor_modal_data['patients'] ?? 0 }}"
+                                data-success-rate="{{ $doctor->doctor_modal_data['success_rate'] ?? 0 }}"
+                                data-fee="{{ $doctor->doctor_modal_data['fee'] ?? 0 }}"
+                                data-qualification="{{ $doctor->doctor_modal_data['qualification'] ?? '' }}"
+                                data-location="{{ $doctor->doctor_modal_data['location'] ?? '' }}"
+                                data-availability="{{ $doctor->doctor_modal_data['availability'] ?? '' }}"
+                                data-about="{{ $doctor->doctor_modal_data['about'] ?? '' }}"
+                                aria-label="View {{ $doctor->name }} details">
+
+                                {{-- Doctor Image --}}
+                                <div class="doctor-image">
+                                    <img src="{{ $doctor->doctor_image_url ?? asset('uploads/images/default.jpg') }}"
+                                        alt="{{ $doctor->name ?? 'Doctor' }}" loading="lazy"
+                                        onerror="this.onerror=null; this.src='{{ asset('uploads/images/default.jpg') }}';">
+                                </div>
+                            </button>
                         </div>
 
                         <div class="doctor-profile-info">

@@ -1,0 +1,89 @@
+
+/* ==========================================
+   DOCTOR SCHEDULE SHOW - HEADER
+========================================== */
+
+.doctor-show-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 10px 0 20px;
+}
+
+.doctor-show-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.doctor-show-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+    background: #eaf2ff;
+    color: #2563eb;
+    font-size: 22px;
+}
+
+.doctor-show-heading h1 {
+    margin: 0 0 5px;
+    color: #172033;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.doctor-show-heading p {
+    margin: 0;
+    color: #8792a5;
+    font-size: 13px;
+}
+
+.doctor-show-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.doctor-action-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 9px 16px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: all .25s ease;
+}
+
+.doctor-back-btn {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    color: #475569 !important;
+}
+
+.doctor-back-btn:hover {
+    background: #f1f5f9;
+    color: #172033 !important;
+}
+
+.doctor-edit-btn {
+    background: #2563eb;
+    border: 1px solid #2563eb;
+    color: #fff !important;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, .16);
+}
+
+.doctor-edit-btn:hover {
+    background: #1d4ed8;
+    color: #fff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(37, 99, 235, .23);
+}

@@ -16,14 +16,74 @@ class ServiceController extends Controller
      */
     public function index()
     {
+        // ==========================================
+        // SERVICE LIST
+        // ==========================================
+
         $services = Service::latest()->get();
+
+        // ==========================================
+        // SERVICE INFORMATION
+        // ==========================================
+
+        foreach ($services as $service) {
+
+            // Service name
+            $service->service_name = $service->title ?? 'N/A';
+
+            // Service image
+            $service->service_image = $service->image ?? null;
+
+            $service->service_image_url = !empty($service->service_image)
+                ? asset($service->service_image)
+                : asset('uploads/images/default.jpg');
+
+            // ==========================================
+            // SERVICE MODAL DATA
+            // ==========================================
+
+            $service->service_modal_data = [
+                'title' => $service->title ?? '',
+                'price' => number_format(
+                    (float) ($service->price ?? 0),
+                    2,
+                    '.',
+                    ''
+                ),
+                'image' => $service->service_image_url,
+                'description' => $service->description ?? '',
+
+                'instructions' => is_array($service->instructions)
+                    ? json_encode(
+                        $service->instructions,
+                        JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES
+                    )
+                    : ($service->instructions ?? ''),
+            ];
+
+            // ==========================================
+            // PROVIDER INFORMATION
+            // ==========================================
+
+            // Adjust these two source fields if your
+            // actual provider column names are different.
+
+            $service->provider_name = $service->provider_name ?? null;
+
+            $service->provider_image_url = !empty($service->provider_image)
+                ? asset($service->provider_image)
+                : asset('uploads/images/default.jpg');
+        }
+
+        // ==========================================
+        // RETURN VIEW
+        // ==========================================
 
         return view(
             'backend.service_page.index',
             compact('services')
         );
     }
-
     /**
      * Show create form
      */

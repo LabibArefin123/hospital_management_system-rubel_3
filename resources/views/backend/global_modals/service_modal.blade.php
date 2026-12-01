@@ -47,7 +47,7 @@
 
                         <div class="service-price">
                             <i class="fas fa-money-bill-wave"></i>
-                            <span>৳ <span id="serviceModalPrice">0.00</span></span>
+                            <span><span id="serviceModalPrice">0.00</span></span>
                         </div>
 
                     </div>

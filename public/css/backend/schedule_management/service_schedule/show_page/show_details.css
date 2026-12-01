@@ -1,0 +1,94 @@
+/* =========================================
+   SERVICE SCHEDULE SHOW - DETAILS
+========================================= */
+
+.schedule-information-card {
+    padding: 24px 25px;
+}
+
+.schedule-information-header {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #edf1f6;
+}
+
+.schedule-information-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #edf5ff;
+    color: #2563eb;
+    font-size: 18px;
+}
+
+.schedule-information-header h3 {
+    margin-bottom: 5px;
+    color: #172033;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.schedule-information-header p {
+    margin: 0;
+    color: #8792a5;
+    font-size: 11px;
+}
+
+.schedule-information-body {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 35px;
+}
+
+.schedule-info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    min-height: 57px;
+    border-bottom: 1px solid #f0f2f6;
+}
+
+.schedule-info-row span {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #778398;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.schedule-info-row span i {
+    width: 16px;
+    color: #7192c5;
+    text-align: center;
+}
+
+.schedule-info-row strong {
+    font-size: 12px;
+    font-weight: 750;
+    text-align: right;
+}
+
+.schedule-info-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 10px !important;
+}
+
+.schedule-info-status.booked {
+    background: #fff0f0;
+    color: #dc3545;
+}
+
+.schedule-info-status.available {
+    background: #e9f9f0;
+    color: #169b55;
+}

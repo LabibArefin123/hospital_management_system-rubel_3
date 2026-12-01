@@ -1,0 +1,57 @@
+/* ==========================================
+   DOCTOR SCHEDULE SHOW - BASE
+========================================== */
+
+.doctor-show-page {
+    --doctor-primary: #2563eb;
+    --doctor-primary-dark: #1d4ed8;
+    --doctor-text: #172033;
+    --doctor-muted: #7d899c;
+    --doctor-border: #e8edf4;
+
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-bottom: 30px;
+    color: var(--doctor-text);
+}
+
+.doctor-show-page *,
+.doctor-show-page *::before,
+.doctor-show-page *::after {
+    box-sizing: border-box;
+}
+
+.doctor-show-page h2,
+.doctor-show-page h3,
+.doctor-show-page h4,
+.doctor-show-page p {
+    margin-top: 0;
+}
+
+.doctor-overview-card,
+.doctor-appointment-card,
+.doctor-schedule-information-card {
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--doctor-border);
+    border-radius: 16px;
+    box-shadow: 0 5px 24px rgba(15, 23, 42, 0.045);
+}
+
+.doctor-section-eyebrow {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--doctor-primary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.doctor-show-page small {
+    color: var(--doctor-muted);
+}
+
+.doctor-show-page strong {
+    color: var(--doctor-text);
+}

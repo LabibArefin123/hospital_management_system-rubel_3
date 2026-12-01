@@ -1,0 +1,59 @@
+/* =========================================
+   SERVICE SCHEDULE SHOW - BASE
+========================================= */
+
+.service-show-page {
+    --schedule-primary: #2563eb;
+    --schedule-primary-dark: #1d4ed8;
+    --schedule-text: #172033;
+    --schedule-muted: #758197;
+    --schedule-border: #e8edf4;
+    --schedule-bg: #f8fafc;
+
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-bottom: 30px;
+    color: var(--schedule-text);
+    font-family: inherit;
+}
+
+.service-show-page *,
+.service-show-page *::before,
+.service-show-page *::after {
+    box-sizing: border-box;
+}
+
+.service-show-page h2,
+.service-show-page h3,
+.service-show-page h4,
+.service-show-page p {
+    margin-top: 0;
+}
+
+.service-overview-card,
+.appointment-information-card,
+.schedule-information-card {
+    background: #fff;
+    border: 1px solid var(--schedule-border);
+    border-radius: 16px;
+    box-shadow: 0 5px 24px rgba(15, 23, 42, 0.045);
+    overflow: hidden;
+}
+
+.service-section-eyebrow {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--schedule-primary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.service-show-page small {
+    color: var(--schedule-muted);
+}
+
+.service-show-page strong {
+    color: var(--schedule-text);
+}

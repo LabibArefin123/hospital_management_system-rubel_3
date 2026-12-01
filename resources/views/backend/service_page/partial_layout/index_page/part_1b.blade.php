@@ -5,8 +5,30 @@
                 {{ $loop->iteration }}
             </td>
             <td class="service-index-image-cell">
-                <img src="{{ $service->image ? asset($service->image) : asset('uploads/images/default.jpg') }}"
-                    alt="{{ $service->title }}" class="service-index-image">
+
+                {{-- Service Image --}}
+                {{-- <div class="service-index-image-frame">
+                    <img src="{{ $service->service_image_url }}" alt="{{ $service->service_name ?? 'Service' }}"
+                        class="service-index-image" loading="lazy"
+                        onerror="this.onerror=null; this.src='{{ asset('uploads/images/default.jpg') }}';">
+                </div> --}}
+
+                {{-- Provider Information --}}
+                <button type="button" class="provider-cell provider-modal-trigger" data-bs-toggle="modal"
+                    data-bs-target="#serviceModal" data-title="{{ $service->service_modal_data['title'] ?? '' }}"
+                    data-price="{{ $service->service_modal_data['price'] ?? '0.00' }}"
+                    data-image="{{ $service->service_modal_data['image'] ?? '' }}"
+                    data-default-image="{{ asset('uploads/images/default.jpg') }}"
+                    data-description="{{ $service->service_modal_data['description'] ?? '' }}"
+                    data-instructions="{{ $service->service_modal_data['instructions'] ?? '' }}"
+                    aria-label="View service details">
+
+                    <div class="service-index-image-frame">
+                        <img src="{{ $service->service_image_url }}" alt="{{ $service->service_name ?? 'Service' }}"
+                            class="service-index-image" loading="lazy"
+                            onerror="this.onerror=null; this.src='{{ asset('uploads/images/default.jpg') }}';">
+                    </div>
+                </button>
             </td>
             <td>
                 <span class="service-index-title">
