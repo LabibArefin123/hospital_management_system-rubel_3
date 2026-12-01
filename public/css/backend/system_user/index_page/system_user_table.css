@@ -1,0 +1,11 @@
+/* =========================================================
+   SYSTEM USER TABLE
+   Main CSS Entry Point
+========================================================= */
+
+@import url("./custom_table_part/system_user_table_base.css");
+@import url("./custom_table_part/system_user_table_toolbar.css");
+@import url("./custom_table_part/system_user_table_content.css");
+@import url("./custom_table_part/system_user_table_actions.css");
+@import url("./custom_table_part/system_user_table_pagination.css");
+@import url("./custom_table_part/system_user_table_resp.css");

@@ -1,0 +1,80 @@
+/* =========================================================
+   SYSTEM USER TABLE - CONTENT
+========================================================= */
+
+/* Profile Picture */
+
+.system-user-table .system-user-picture-cell {
+    width: 65px;
+    text-align: center;
+}
+
+.system-user-table-picture {
+    display: inline-block;
+
+    width: 40px;
+    height: 40px;
+
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    background: #f1f5f9;
+
+    box-shadow: 0 0 0 1px #e2e8f0;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.system-user-table tbody tr:hover .system-user-table-picture {
+    transform: scale(1.06);
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+/* Sortable Headers */
+
+.system-user-table thead th:not([data-sortable="false"]) {
+    cursor: pointer;
+    user-select: none;
+    padding-right: 25px !important;
+}
+
+.system-user-table thead th:not([data-sortable="false"]):hover {
+    color: var(--system-table-primary);
+    background: #f1f5f9;
+}
+
+.system-user-table thead th.system-user-sort-asc::after,
+.system-user-table thead th.system-user-sort-desc::after {
+    position: absolute;
+    right: 9px;
+    top: 50%;
+
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    font-size: 10px;
+
+    transform: translateY(-50%);
+}
+
+.system-user-table thead th.system-user-sort-asc::after {
+    content: "\f0de";
+    color: var(--system-table-primary);
+}
+
+.system-user-table thead th.system-user-sort-desc::after {
+    content: "\f0dd";
+    color: var(--system-table-primary);
+}
+
+/* Empty State */
+
+.system-user-table tbody tr td[colspan] {
+    padding: 35px 15px !important;
+
+    color: var(--system-table-muted);
+    text-align: center;
+}

@@ -1,0 +1,97 @@
+/* =========================================================
+   SYSTEM USER TABLE - ACTIONS
+========================================================= */
+
+.system-user-table .system-user-action-cell {
+    min-width: 250px;
+    white-space: normal;
+}
+
+.system-user-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.system-user-actions .custom-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    min-height: 29px;
+    padding: 5px 9px;
+
+    border: 0;
+    border-radius: 6px;
+
+    font-size: 10.5px;
+    font-weight: 700;
+
+    line-height: 1.2;
+    white-space: nowrap;
+
+    box-shadow: none;
+
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.system-user-actions .custom-action-btn i {
+    font-size: 11px;
+}
+
+.system-user-actions .custom-action-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12);
+}
+
+/* View */
+
+.system-user-actions .btn-info {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.system-user-actions .btn-info:hover {
+    background: #bae6fd;
+    color: #075985;
+}
+
+/* Edit */
+
+.system-user-actions .btn-warning {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.system-user-actions .btn-warning:hover {
+    background: #fde68a;
+    color: #78350f;
+}
+
+/* Change Password */
+
+.system-user-actions .btn-danger {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.system-user-actions .btn-danger:hover {
+    background: #fecaca;
+    color: #991b1b;
+}
+
+/* Delete */
+
+.system-user-actions .btn-secondary {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.system-user-actions .btn-secondary:hover {
+    background: #e2e8f0;
+    color: #334155;
+}

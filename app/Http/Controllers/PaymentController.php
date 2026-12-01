@@ -11,6 +11,7 @@ class PaymentController extends Controller
     /*  INDEX PAGE*/
     public function index(Request $request)
     {
+
         $payments = Payment::with([
             'user',
             'appointment',
@@ -32,8 +33,9 @@ class PaymentController extends Controller
                 $query->whereDate('created_at', $date);
             })
             ->latest()
-            ->paginate(10)
+            ->paginate(5)
             ->withQueryString();
+
 
         foreach ($payments as $payment) {
             $appointment = $payment->appointment;

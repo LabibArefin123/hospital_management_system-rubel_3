@@ -1,0 +1,71 @@
+/* =========================================================
+   SYSTEM USER TABLE - RESPONSIVE
+========================================================= */
+
+@media (max-width: 991.98px) {
+    .system-user-table-toolbar {
+        gap: 14px;
+    }
+
+    .system-user-table-search {
+        max-width: none;
+    }
+
+    .system-user-table thead th,
+    .system-user-table tbody td {
+        padding: 11px 10px !important;
+    }
+
+    .system-user-table .system-user-action-cell {
+        min-width: 230px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .system-user-table-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .system-user-table-search,
+    .system-user-table-length {
+        width: 100%;
+        max-width: none;
+    }
+
+    .system-user-table-length .form-control {
+        width: 100%;
+    }
+
+    .system-user-table-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .system-user-table-pagination {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+@media (max-width: 480px) {
+    .system-user-table-search .form-control,
+    .system-user-table-length .form-control {
+        height: 38px;
+        font-size: 12px;
+    }
+
+    .system-user-table-pagination .btn {
+        min-height: 32px;
+        padding: 5px 8px;
+        font-size: 10px;
+    }
+
+    .system-user-page-numbers {
+        font-size: 10px;
+    }
+
+    .system-user-actions {
+        gap: 5px;
+    }
+}

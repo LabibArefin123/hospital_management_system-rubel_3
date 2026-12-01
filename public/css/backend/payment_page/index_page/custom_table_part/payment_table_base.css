@@ -1,0 +1,104 @@
+/* ==========================================
+   PAYMENT TABLE - BASE
+========================================== */
+
+.payment-table-container {
+    width: 100%;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.payment-table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 #f1f5f9;
+}
+
+.payment-table-responsive::-webkit-scrollbar {
+    height: 7px;
+}
+
+.payment-table-responsive::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+.payment-table-responsive::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+.payment-table-responsive::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* ==========================================
+   TABLE STRUCTURE
+========================================== */
+
+.payment-table {
+    width: 100%;
+    min-width: 1500px;
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: auto;
+    background: #ffffff;
+}
+
+.payment-table thead th {
+    position: relative;
+    padding: 15px 14px;
+
+    background: #f8fafc;
+    border-top: 1px solid #edf0f4;
+    border-bottom: 1px solid #e8edf3;
+
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.55px;
+    line-height: 1.4;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.payment-table tbody td {
+    padding: 14px;
+    border-bottom: 1px solid #edf0f4;
+
+    color: #334155;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    vertical-align: middle;
+    background: #ffffff;
+}
+
+.payment-table tbody tr {
+    transition: background-color 0.18s ease;
+}
+
+.payment-table tbody tr:hover td {
+    background: #f8fbff;
+}
+
+.payment-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.payment-table td strong {
+    font-weight: 650;
+}
+
+/* ==========================================
+   SERIAL NUMBER
+========================================== */
+
+.payment-serial {
+    color: #94a3b8 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+}

@@ -1,0 +1,74 @@
+/* =========================================================
+   SYSTEM USER TABLE - PAGINATION
+========================================================= */
+
+.system-user-table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+
+    padding: 17px 0 2px;
+}
+
+.system-user-table-info {
+    color: var(--system-table-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Pagination */
+
+.system-user-table-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.system-user-table-pagination .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    min-height: 34px;
+    padding: 6px 11px;
+
+    border: 1px solid var(--system-table-border);
+    border-radius: 7px;
+
+    background: #ffffff;
+    color: #475569;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    box-shadow: none;
+    transition: var(--system-table-transition);
+}
+
+.system-user-table-pagination .btn:hover:not(:disabled) {
+    border-color: var(--system-table-primary);
+    background: #eff6ff;
+    color: var(--system-table-primary);
+}
+
+.system-user-table-pagination .btn:disabled {
+    background: #f8fafc;
+    color: #b0bac8;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.system-user-page-numbers {
+    min-width: 85px;
+    padding: 0 5px;
+
+    color: var(--system-table-text);
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+}

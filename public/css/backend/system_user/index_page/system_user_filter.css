@@ -1,135 +1,182 @@
+/* ==========================================
+   SYSTEM USER FILTER SECTION
+========================================== */
+
 .system-user-filter-section {
-    border-bottom: 1px solid #e9ecef;
     background: #f8fafc;
+    border-bottom: 1px solid #e8edf3;
     overflow: hidden;
-    transition: all 0.25s ease;
+    transition: background 0.2s ease;
 }
 
 .system-user-filter-content {
-    padding: 1rem 1.25rem;
+    padding: 18px 22px;
 }
+
+/* ==========================================
+   FILTER FIELDS
+========================================== */
 
 .system-user-filter-fields {
     display: flex;
     align-items: flex-end;
-    gap: 1rem;
+    gap: 16px;
 }
 
 .system-user-filter-item {
     flex: 1;
-}
-
-.system-user-search-field {
     min-width: 0;
 }
 
 .system-user-role-field {
-    max-width: 250px;
+    max-width: 320px;
 }
 
 .system-user-filter-item label {
     display: block;
-    margin-bottom: 0.4rem;
-    color: #495057;
-    font-size: 0.78rem;
+    margin-bottom: 7px;
+
+    color: #344054;
+    font-size: 12px;
     font-weight: 700;
 }
 
 .system-user-filter-item label i {
-    color: #6c757d;
+    color: #64748b;
 }
 
 .system-user-filter-item .form-control {
+    width: 100%;
     min-height: 42px;
-    border: 1px solid #ced4da;
-    border-radius: 7px;
-    font-size: 0.85rem;
+
+    padding: 8px 12px;
+
+    background-color: #ffffff;
+    border: 1px solid #dce3ec;
+    border-radius: 8px;
+
+    color: #344054;
+    font-size: 13px;
+    font-weight: 500;
+
     box-shadow: none;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.system-user-filter-item .form-control:hover {
+    border-color: #b8c5d6;
 }
 
 .system-user-filter-item .form-control:focus {
-    border-color: #80bdff;
-    box-shadow: 0 0 0 0.15rem rgba(0, 123, 255, 0.1);
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    outline: none;
 }
 
-.system-user-search-wrapper {
-    position: relative;
+/* ==========================================
+   FILTER HINT
+========================================== */
+
+.system-user-filter-hint {
+    display: block;
+    margin-top: 7px;
+
+    color: #8793a5;
+    font-size: 11px;
+    font-weight: 500;
 }
 
-.system-user-search-wrapper input {
-    padding-right: 2.5rem;
-}
-
-.system-user-search-clear {
-    position: absolute;
-    top: 50%;
-    right: 0.65rem;
-    width: 28px;
-    height: 28px;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: #6c757d;
-    transform: translateY(-50%);
-    cursor: pointer;
-}
-
-.system-user-search-clear:hover {
-    color: #dc3545;
-}
+/* ==========================================
+   FILTER ACTIONS
+========================================== */
 
 .system-user-filter-actions {
     display: flex;
+    align-items: center;
     justify-content: flex-end;
-    gap: 0.5rem;
-    margin-top: 1rem;
+    gap: 8px;
+
+    margin-top: 15px;
 }
 
 .system-user-filter-actions .btn {
-    min-width: 110px;
-    border-radius: 6px;
-    font-size: 0.8rem;
+    min-height: 36px;
+    padding: 7px 14px;
+
+    border: 1px solid #dce3ec;
+    border-radius: 7px;
+
+    font-size: 12px;
     font-weight: 600;
+
+    transition: all 0.2s ease;
 }
+
+.system-user-filter-actions .btn-light {
+    background: #ffffff;
+    color: #475467;
+}
+
+.system-user-filter-actions .btn-light:hover {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    color: #1e293b;
+}
+
+/* ==========================================
+   TABLE HEADER
+========================================== */
 
 .system-user-table-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    background: #fff;
-    border-bottom: 1px solid #e9ecef;
+
+    background: #ffffff;
+    border-bottom: 1px solid #e8edf3;
 }
 
 .system-user-table-header .btn {
     border-radius: 7px;
-    font-size: 0.8rem;
+    font-size: 12px;
     font-weight: 600;
     white-space: nowrap;
+
     transition: all 0.2s ease;
 }
 
 .system-user-table-header .btn-primary {
-    box-shadow: 0 2px 6px rgba(0, 123, 255, 0.15);
+    box-shadow: 0 2px 6px rgba(0, 123, 255, 0.12);
 }
 
+/* Active Role Filter */
+.system-user-table-header .btn.active {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+    box-shadow: 0 2px 7px rgba(37, 99, 235, 0.18);
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
 @media (max-width: 768px) {
+    .system-user-filter-content {
+        padding: 15px 16px;
+    }
+
     .system-user-filter-fields {
         flex-direction: column;
         align-items: stretch;
-        gap: 0.75rem;
+        gap: 12px;
     }
 
     .system-user-role-field {
         max-width: none;
-    }
-
-    .system-user-filter-actions {
-        justify-content: stretch;
-    }
-
-    .system-user-filter-actions .btn {
-        flex: 1;
     }
 }
 
@@ -144,11 +191,11 @@
     }
 
     .system-user-filter-content {
-        padding: 0.9rem;
+        padding: 14px;
     }
 
     .system-user-filter-actions {
-        flex-direction: column;
+        justify-content: stretch;
     }
 
     .system-user-filter-actions .btn {

@@ -1,0 +1,47 @@
+/* ==========================================
+   PAYMENT TABLE - STICKY ACTION COLUMN
+========================================== */
+
+.payment-table thead th.payment-col-action,
+.payment-table tbody td.payment-action-cell {
+    position: sticky;
+    right: 0;
+    z-index: 2;
+
+    width: 175px;
+    min-width: 175px;
+
+    text-align: right;
+    background: #ffffff;
+
+    box-shadow: -7px 0 12px -12px rgba(15, 23, 42, 0.55);
+}
+
+.payment-table thead th.payment-col-action {
+    z-index: 4;
+    background: #f8fafc;
+}
+
+.payment-table tbody tr:hover td.payment-action-cell {
+    background: #f8fbff;
+}
+
+/* ==========================================
+   ACTION BUTTON WRAPPER
+========================================== */
+
+.payment-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    width: 100%;
+    white-space: nowrap;
+}
+
+.payment-actions form {
+    display: flex;
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 0;
+}

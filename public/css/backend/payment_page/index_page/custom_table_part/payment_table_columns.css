@@ -1,0 +1,50 @@
+/* ==========================================
+   PAYMENT TABLE - COLUMN WIDTHS
+========================================== */
+
+.payment-col-serial {
+    width: 55px;
+    min-width: 55px;
+}
+
+.payment-col-patient {
+    min-width: 190px;
+}
+
+.payment-col-appointment {
+    min-width: 115px;
+}
+
+.payment-col-provider {
+    min-width: 205px;
+}
+
+.payment-col-transaction {
+    min-width: 155px;
+}
+
+.payment-col-reference {
+    min-width: 145px;
+}
+
+.payment-col-amount {
+    min-width: 120px;
+}
+
+.payment-col-method {
+    min-width: 105px;
+}
+
+.payment-col-status {
+    min-width: 105px;
+}
+
+.payment-col-date {
+    min-width: 135px;
+}
+
+.payment-col-action {
+    width: 175px;
+    min-width: 175px;
+    text-align: right !important;
+}
