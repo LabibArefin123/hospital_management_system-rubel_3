@@ -52,17 +52,14 @@
 
                     @forelse ($payments as $payment)
                         <tr>
-
-                            {{-- SERIAL NUMBER --}}
                             <td class="payment-serial">
                                 {{ $payments->firstItem() + $loop->index }}
                             </td>
 
-                            {{-- PATIENT / USER --}}
+                            {{-- PATIENT --}}
                             <td>
-
                                 @if (!empty($payment->user_modal_data))
-                                    {{-- CLICKABLE USER PROFILE --}}
+                                    {{-- REGISTERED USER --}}
                                     <button type="button" class="payment-patient-cell user-modal-trigger"
                                         data-bs-toggle="modal" data-bs-target="#userModal"
                                         data-name="{{ $payment->user_modal_data['name'] ?? '' }}"
@@ -72,16 +69,47 @@
                                         data-phone2="{{ $payment->user_modal_data['phone_2'] ?? '' }}"
                                         data-image="{{ $payment->user_modal_data['image'] ?? '' }}"
                                         data-default-image="{{ asset('uploads/images/default.jpg') }}"
-                                        aria-label="View patient profile">
+                                        aria-label="View registered patient profile">
 
                                         <img src="{{ $payment->patient_image_url }}" alt="{{ $payment->patient_name }}"
                                             class="payment-patient-image" loading="lazy">
 
                                         <div class="payment-patient-details">
 
-                                            <strong>
-                                                {{ $payment->patient_name }}
-                                            </strong>
+                                            <strong>{{ $payment->patient_name }}</strong>
+
+                                            @if ($payment->patient_phone)
+                                                <small>
+                                                    <i class="fas fa-phone-alt"></i>
+                                                    {{ $payment->patient_phone }}
+                                                </small>
+                                            @else
+                                                <small class="payment-muted-text">
+                                                    No phone number
+                                                </small>
+                                            @endif
+
+                                        </div>
+
+                                    </button>
+                                @elseif (!empty($payment->non_user_modal_data))
+                                    {{-- GUEST / NON-REGISTERED USER --}}
+                                    <button type="button" class="payment-patient-cell user-modal-trigger"
+                                        data-bs-toggle="modal" data-bs-target="#nonUserModal"
+                                        data-name="{{ $payment->non_user_modal_data['name'] ?? '' }}"
+                                        data-phone="{{ $payment->non_user_modal_data['phone'] ?? '' }}"
+                                        data-appointment="{{ $payment->non_user_modal_data['appointment'] ?? '' }}"
+                                        data-image="{{ $payment->non_user_modal_data['image'] ?? '' }}"
+                                        data-default-image="{{ asset('uploads/images/default.jpg') }}"
+                                        aria-label="View guest patient profile">
+
+                                        <img src="{{ $payment->patient_image_url }}"
+                                            alt="{{ $payment->patient_name }}" class="payment-patient-image"
+                                            loading="lazy">
+
+                                        <div class="payment-patient-details">
+
+                                            <strong>{{ $payment->patient_name }}</strong>
 
                                             @if ($payment->patient_phone)
                                                 <small>
@@ -98,7 +126,7 @@
 
                                     </button>
                                 @else
-                                    {{-- GUEST / UNREGISTERED PATIENT --}}
+                                    {{-- PATIENT WITHOUT ASSOCIATED USER OR APPOINTMENT --}}
                                     <div class="payment-patient-cell">
 
                                         <img src="{{ $payment->patient_image_url }}"
@@ -107,9 +135,7 @@
 
                                         <div class="payment-patient-details">
 
-                                            <strong>
-                                                {{ $payment->patient_name }}
-                                            </strong>
+                                            <strong>{{ $payment->patient_name }}</strong>
 
                                             @if ($payment->patient_phone)
                                                 <small>
@@ -126,7 +152,9 @@
 
                                     </div>
                                 @endif
+
                             </td>
+
 
                             {{-- APPOINTMENT --}}
                             <td>

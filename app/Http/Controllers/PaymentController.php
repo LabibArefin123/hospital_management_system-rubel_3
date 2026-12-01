@@ -86,6 +86,22 @@ class PaymentController extends Controller
             }
 
             // ==========================================
+            // NON-USER / GUEST PATIENT MODAL DATA
+            // ==========================================
+
+            $payment->non_user_modal_data = [];
+
+            if (!$user && $appointment) {
+
+                $payment->non_user_modal_data = [
+                    'name' => $appointment->name ?? 'Guest Patient',
+                    'phone' => $appointment->phone ?? '',
+                    'appointment' => '#' . $appointment->id,
+                    'image' => asset('uploads/images/default.jpg'),
+                ];
+            }
+
+            // ==========================================
             // PROVIDER INFORMATION
             // ==========================================
 
@@ -121,7 +137,7 @@ class PaymentController extends Controller
 
                 $payment->provider_modal_data = [
                     'name' => $doctor->name ?? '',
-                    'email' => $doctor->email ?? '',
+                    'email' => $doctor->user->email ?? '',
                     'speciality' => $doctor->speciality ?? '',
                     'image' => $payment->provider_image_url,
 

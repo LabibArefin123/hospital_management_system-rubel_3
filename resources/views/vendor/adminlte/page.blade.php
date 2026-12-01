@@ -65,6 +65,7 @@
 @section('body')
     <div class="wrapper">
         @include('backend.global_modals.validation_modal')
+        @include('backend.global_modals.non_user_modal')
         @include('backend.global_modals.user_modal')
         @include('backend.global_modals.doctor_modal')
         @include('backend.global_modals.service_modal')

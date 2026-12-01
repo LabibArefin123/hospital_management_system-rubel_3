@@ -56,7 +56,6 @@
 
 #doctorModal .doctor-email {
     margin-top: 7px;
-
     color: #94a3b8;
     font-size: 11px;
 }
@@ -67,18 +66,15 @@
 
 #doctorModal .doctor-stat-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 12px;
-
-    padding: 0 24px 22px;
+    padding: 0 18px 16px;
 }
 
 #doctorModal .doctor-stat-card {
-    padding: 14px;
-
+    padding: 8px;
     border: 1px solid #edf0f4;
     border-radius: 12px;
-
     background: #f8fafc;
 }
 
