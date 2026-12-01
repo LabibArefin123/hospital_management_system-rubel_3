@@ -1,0 +1,60 @@
+.user-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 22px 28px;
+    border-bottom: 1px solid #edf0f5;
+    background: #ffffff;
+}
+
+.user-modal-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.user-modal-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 18px;
+}
+
+.user-modal-heading h5 {
+    margin: 0 0 4px;
+    color: #172033;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.user-modal-heading p {
+    margin: 0;
+    color: #718096;
+    font-size: 12px;
+}
+
+.user-modal-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 9px;
+    background: #f1f5f9;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.user-modal-close:hover {
+    background: #fee2e2;
+    color: #dc2626;
+}

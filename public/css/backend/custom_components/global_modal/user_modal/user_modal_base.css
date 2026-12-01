@@ -1,0 +1,50 @@
+.user-profile-modal .modal-content {
+    border: 0;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.16);
+}
+
+.user-profile-modal .modal-dialog {
+    max-width: 760px;
+}
+
+.user-modal-body {
+    padding: 28px;
+}
+
+.user-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 16px 28px;
+    border-top: 1px solid #edf0f5;
+    background: #ffffff;
+}
+
+.user-modal-footer > span {
+    color: #718096;
+    font-size: 12px;
+}
+
+.user-modal-footer > span i {
+    margin-right: 6px;
+    color: #2563eb;
+}
+
+.user-modal-done-btn {
+    border: 0;
+    border-radius: 8px;
+    padding: 9px 22px;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.user-modal-done-btn:hover {
+    background: #1d4ed8;
+}

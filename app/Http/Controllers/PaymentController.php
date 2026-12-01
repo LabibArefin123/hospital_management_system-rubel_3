@@ -10,6 +10,7 @@ class PaymentController extends Controller
 {
     /*  INDEX PAGE*/
 
+
     public function index(Request $request)
     {
         $payments = Payment::with([
@@ -37,6 +38,7 @@ class PaymentController extends Controller
             ->withQueryString();
 
         foreach ($payments as $payment) {
+
             $appointment = $payment->appointment;
 
             $type = strtolower($appointment?->type ?? '');
@@ -59,11 +61,29 @@ class PaymentController extends Controller
                 : 'N/A';
 
             $payment->patient_image_url =
-                $user &&
-                in_array(strtolower($user->role ?? ''), ['user', 'admin']) &&
-                !empty($user->profile_picture)
+                $user && !empty($user->profile_picture)
                 ? asset($user->profile_picture)
                 : asset('uploads/images/default.jpg');
+
+            // ==========================================
+            // USER MODAL DATA
+            // ==========================================
+
+            $payment->user_modal_data = [];
+
+            if ($user) {
+                $payment->user_modal_data = [
+                    'name' => $user->name ?? '',
+                    'email' => $user->email ?? '',
+                    'username' => $user->username ?? '',
+                    'phone' => $user->phone ?? '',
+                    'phone_2' => $user->phone_2 ?? '',
+
+                    'image' => $user->profile_picture
+                        ? asset($user->profile_picture)
+                        : asset('uploads/images/default.jpg'),
+                ];
+            }
 
             // ==========================================
             // PROVIDER INFORMATION
@@ -98,6 +118,7 @@ class PaymentController extends Controller
             $payment->provider_modal_data = [];
 
             if ($type === 'doctor' && $doctor) {
+
                 $payment->provider_modal_data = [
                     'name' => $doctor->name ?? '',
                     'email' => $doctor->email ?? '',
@@ -115,12 +136,19 @@ class PaymentController extends Controller
                     'about' => $doctor->about ?? '',
                 ];
             } elseif ($type === 'service' && $service) {
+
                 $payment->provider_modal_data = [
                     'title' => $service->title ?? '',
-                    'price' => number_format((float) ($service->price ?? 0), 2, '.', ''),
+                    'price' => number_format(
+                        (float) ($service->price ?? 0),
+                        2,
+                        '.',
+                        ''
+                    ),
                     'image' => $payment->provider_image_url,
 
                     'description' => $service->description ?? '',
+
                     'instructions' => json_encode(
                         $service->instructions ?? [],
                         JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES
@@ -134,7 +162,11 @@ class PaymentController extends Controller
 
             $payment->transaction_display = $payment->transaction_id ?? 'N/A';
             $payment->reference_display = $payment->payment_reference ?? 'N/A';
-            $payment->formatted_amount = number_format((float) $payment->amount, 2);
+
+            $payment->formatted_amount = number_format(
+                (float) $payment->amount,
+                2
+            );
 
             // ==========================================
             // PAYMENT METHOD
@@ -176,11 +208,11 @@ class PaymentController extends Controller
 
             $payment->formatted_date = $payment->created_at?->format('d M Y') ?? 'N/A';
             $payment->formatted_time = $payment->created_at?->format('h:i A') ?? 'N/A';
-            
         }
 
         return view('backend.payment.index', compact('payments'));
     }
+
 
     /* =========================================================
         SHOW PAGE

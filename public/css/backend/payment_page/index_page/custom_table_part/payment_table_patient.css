@@ -140,3 +140,27 @@
     color: #94a3b8;
     font-size: 10px;
 }
+
+button.payment-patient-cell.user-modal-trigger {
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+button.payment-patient-cell.user-modal-trigger:hover {
+    background: #f8fafc;
+}
+
+button.payment-patient-cell.user-modal-trigger .payment-patient-details strong {
+    transition: color 0.2s ease;
+}
+
+button.payment-patient-cell.user-modal-trigger:hover .payment-patient-details strong {
+    color: #2563eb;
+}

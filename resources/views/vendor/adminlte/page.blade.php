@@ -53,8 +53,10 @@
 <link rel="stylesheet" href="{{ asset('css/backend/custom_components/appointment_status/status_modal_actions.css') }}">
 {{-- Appointment Status End  --}}
 {{-- Global Modal CSS Start --}}
+<link rel="stylesheet" href="{{ asset('css/backend/custom_components/global_modal/user_modal/user_modal.css') }}">
 <link rel="stylesheet" href="{{ asset('css/backend/custom_components/global_modal/doctor_modal/doctor_modal.css') }}">
-<link rel="stylesheet" href="{{ asset('css/backend/custom_components/global_modal/service_modal/service_modal.css') }}">
+<link rel="stylesheet"
+    href="{{ asset('css/backend/custom_components/global_modal/service_modal/service_modal.css') }}">
 {{-- Global Modal CSS End --}}
 @section('classes_body', $layoutHelper->makeBodyClasses())
 
@@ -63,6 +65,7 @@
 @section('body')
     <div class="wrapper">
         @include('backend.global_modals.validation_modal')
+        @include('backend.global_modals.user_modal')
         @include('backend.global_modals.doctor_modal')
         @include('backend.global_modals.service_modal')
         {{-- PRELOADER --}}

@@ -58,37 +58,75 @@
                                 {{ $payments->firstItem() + $loop->index }}
                             </td>
 
-
-                            {{-- PATIENT --}}
+                            {{-- PATIENT / USER --}}
                             <td>
-                                <div class="payment-patient-cell">
 
-                                    <img src="{{ $payment->patient_image_url ?: asset('uploads/images/default.jpg') }}"
-                                        alt="{{ $payment->patient_name ?: 'Patient' }}" class="payment-patient-image"
-                                        loading="lazy">
+                                @if (!empty($payment->user_modal_data))
+                                    {{-- CLICKABLE USER PROFILE --}}
+                                    <button type="button" class="payment-patient-cell user-modal-trigger"
+                                        data-bs-toggle="modal" data-bs-target="#userModal"
+                                        data-name="{{ $payment->user_modal_data['name'] ?? '' }}"
+                                        data-email="{{ $payment->user_modal_data['email'] ?? '' }}"
+                                        data-username="{{ $payment->user_modal_data['username'] ?? '' }}"
+                                        data-phone="{{ $payment->user_modal_data['phone'] ?? '' }}"
+                                        data-phone2="{{ $payment->user_modal_data['phone_2'] ?? '' }}"
+                                        data-image="{{ $payment->user_modal_data['image'] ?? '' }}"
+                                        data-default-image="{{ asset('uploads/images/default.jpg') }}"
+                                        aria-label="View patient profile">
 
-                                    <div class="payment-patient-details">
+                                        <img src="{{ $payment->patient_image_url }}" alt="{{ $payment->patient_name }}"
+                                            class="payment-patient-image" loading="lazy">
 
-                                        <strong>
-                                            {{ $payment->patient_name ?: 'Guest User' }}
-                                        </strong>
+                                        <div class="payment-patient-details">
 
-                                        @if ($payment->patient_phone)
-                                            <small>
-                                                <i class="fas fa-phone-alt"></i>
-                                                {{ $payment->patient_phone }}
-                                            </small>
-                                        @else
-                                            <small class="payment-muted-text">
-                                                No phone number
-                                            </small>
-                                        @endif
+                                            <strong>
+                                                {{ $payment->patient_name }}
+                                            </strong>
+
+                                            @if ($payment->patient_phone)
+                                                <small>
+                                                    <i class="fas fa-phone-alt"></i>
+                                                    {{ $payment->patient_phone }}
+                                                </small>
+                                            @else
+                                                <small class="payment-muted-text">
+                                                    No phone number
+                                                </small>
+                                            @endif
+
+                                        </div>
+
+                                    </button>
+                                @else
+                                    {{-- GUEST / UNREGISTERED PATIENT --}}
+                                    <div class="payment-patient-cell">
+
+                                        <img src="{{ $payment->patient_image_url }}"
+                                            alt="{{ $payment->patient_name }}" class="payment-patient-image"
+                                            loading="lazy">
+
+                                        <div class="payment-patient-details">
+
+                                            <strong>
+                                                {{ $payment->patient_name }}
+                                            </strong>
+
+                                            @if ($payment->patient_phone)
+                                                <small>
+                                                    <i class="fas fa-phone-alt"></i>
+                                                    {{ $payment->patient_phone }}
+                                                </small>
+                                            @else
+                                                <small class="payment-muted-text">
+                                                    No phone number
+                                                </small>
+                                            @endif
+
+                                        </div>
 
                                     </div>
-
-                                </div>
+                                @endif
                             </td>
-
 
                             {{-- APPOINTMENT --}}
                             <td>

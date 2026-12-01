@@ -15,6 +15,7 @@
   {{-- Bootstrap 5 --}}
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
   {{-- CUSTOM JS --}}
+  <script src="{{ asset('js/custom_backend/global_modal/user_modal.js') }}"></script>
   <script src="{{ asset('js/custom_backend/global_modal/doctor_modal.js') }}"></script>
   <script src="{{ asset('js/custom_backend/global_modal/service_modal.js') }}"></script>
   <script src="{{ asset('js/custom_backend/logout.js') }}"></script>
