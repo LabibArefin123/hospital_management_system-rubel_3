@@ -47,4 +47,28 @@
 @section('js')
     <script src="{{ asset('js/custom_backend/appointment_menu/edit_page/appointment_edit.js') }}"></script>
     {{-- <script src="{{ asset('js/custom_backend/appointment_menu/edit_page/appointment_patient_select.js') }}"></script> --}}
+    {{-- Patient Selector: Elements --}}
+    <script src="{{ asset('js/custom_backend/appointment_menu/edit_page/patient_select/patient_select_elements.js') }}">
+    </script>
+    {{-- Patient Selector: Configuration --}}
+    <script src="{{ asset('js/custom_backend/appointment_menu/edit_page/patient_select/patient_select_config.js') }}">
+    </script>
+    {{-- Patient Selector: Methods --}}
+    <script src="{{ asset('js/custom_backend/appointment_menu/edit_page/patient_select/patient_select_methods.js') }}">
+    </script>
+    {{-- Patient Selector: Initialization --}}
+    <script src="{{ asset('js/custom_backend/appointment_menu/edit_page/patient_select/patient_select_init.js') }}">
+    </script>
+    {{-- Patient Selector: Dropdown --}}
+    <script src="{{ asset('js/custom_backend/appointment_menu/edit_page/patient_select/patient_select_dropdown.js') }}">
+    </script>
+    {{-- Patient Selector: Display --}}
+    <script src="{{ asset('js/custom_backend/appointment_menu/edit_page/patient_select/patient_select_display.js') }}">
+    </script>
+    {{-- Patient Selector: Options --}}
+    <script src="{{ asset('js/custom_backend/appointment_menu/edit_page/patient_select/patient_select_options.js') }}">
+    </script>
+    {{-- Patient Selector: Events --}}
+    <script src="{{ asset('js/custom_backend/appointment_menu/edit_page/patient_select/patient_select_events.js') }}">
+    </script>
 @stop

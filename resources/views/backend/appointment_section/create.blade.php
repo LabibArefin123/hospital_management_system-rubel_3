@@ -16,16 +16,7 @@
 @stop
 
 @section('content')
-
     <div class="appointment-create-container">
-
-        @if (session('error'))
-            <div class="alert alert-danger appointment-create-alert">
-                <i class="fas fa-exclamation-circle"></i>
-                {{ session('error') }}
-            </div>
-        @endif
-
         @if ($errors->any())
             <div class="alert alert-danger appointment-create-alert">
                 <strong>Please check the form information.</strong>
@@ -38,9 +29,7 @@
         @endif
 
         <form action="{{ route('appointments.store') }}" method="POST" id="appointmentCreateForm">
-
             @csrf
-
             <div class="row">
                 <div class="col-xl-8 col-lg-8">
                     @include('backend.appointment_section.create_page.patient_part')
@@ -73,4 +62,9 @@
 @section('js')
     <script src="{{ asset('js/custom_backend/appointment_menu/create_page/appointment_create.js') }}"></script>
     {{-- <script src="{{ asset('js/custom_backend/appointment_menu/create_page/appointment_patient_select.js') }}"></script> --}}
+    <script src="{{ asset('js/custom_backend/appointment_menu/create_page/patient_select/patient_select_init.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/appointment_menu/create_page/patient_select/patient_select_dropdown.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/appointment_menu/create_page/patient_select/patient_select_display.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/appointment_menu/create_page/patient_select/patient_select_options.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/appointment_menu/create_page/patient_select/patient_select_events.js') }}"></script>
 @stop
