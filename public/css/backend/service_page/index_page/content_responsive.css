@@ -1,75 +1,73 @@
+@media (max-width: 1200px) {
+    .service-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+@media (max-width: 992px) {
+    .service-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .service-grid-image {
+        height: 175px;
+    }
+}
 @media (max-width: 768px) {
     .service-index-header {
         align-items: flex-start;
     }
-    .service-index-header h1 {
-        font-size: 1.2rem;
+    .service-index-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
     }
-    .service-index-header p {
-        font-size: 0.7rem;
+    .service-index-toolbar-right {
+        width: 100%;
+        justify-content: space-between;
     }
-    .service-index-add-btn {
-        min-width: 110px;
-        height: 36px;
-        padding: 0 0.8rem;
-        font-size: 0.7rem;
+    .service-index-search {
+        flex: 1;
+        width: auto;
     }
-    .service-index-table thead th,
-    .service-index-table tbody td {
-        padding: 0.65rem 0.75rem;
+    .service-index-summary {
+        padding: 13px 15px;
     }
 }
-
 @media (max-width: 576px) {
     .service-index-header {
         flex-direction: column;
         align-items: stretch;
-        gap: 0.75rem;
-    }
-    .service-index-header h1 {
-        font-size: 1.05rem;
-    }
-    .service-index-header h1 i {
-        font-size: 0.95rem;
-    }
-    .service-index-header p {
-        font-size: 0.68rem;
+        gap: 12px;
     }
     .service-index-add-btn {
         width: 100%;
     }
-    .service-index-card {
-        border-radius: 8px;
+    .service-index-toolbar {
+        padding: 14px;
     }
-    .service-index-table {
-        min-width: 650px;
+    .service-index-toolbar-right {
+        align-items: stretch;
+        flex-direction: column;
     }
-    .service-index-table thead th {
-        height: 44px;
-        font-size: 0.65rem;
+    .service-index-search {
+        width: 100%;
     }
-    .service-index-table tbody td {
-        height: 74px;
-        font-size: 0.7rem;
+    .service-index-view-toggle {
+        width: 100%;
     }
-    .service-index-image {
-        width: 48px;
-        height: 48px;
+    .service-view-btn {
+        flex: 1;
     }
-    .service-index-actions .btn {
-        width: 30px;
-        height: 30px;
+    .service-grid {
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+        gap: 14px;
     }
-}
-
-@media (max-width: 450px) {
-    .service-index-header h1 {
-        font-size: 1rem;
+    .service-grid-image {
+        height: 190px;
     }
-    .service-index-header p {
-        line-height: 1.4;
+    .service-grid-content {
+        padding: 15px;
     }
-    .service-index-table {
-        min-width: 620px;
+    .service-index-summary strong {
+        font-size: 20px;
     }
 }
