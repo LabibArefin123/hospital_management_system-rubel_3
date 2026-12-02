@@ -1,0 +1,103 @@
+/* DOCTOR INDEX TOOLBAR */
+.doctor-index-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 18px 20px;
+    margin-bottom: 17px;
+    background: #fff;
+    border: 1px solid #e9edf2;
+    border-radius: 11px;
+}
+
+.doctor-index-toolbar-info h3 {
+    margin: 0;
+    color: #293647;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.doctor-index-toolbar-info h3 i {
+    margin-right: 7px;
+    color: #0875dc;
+}
+
+.doctor-index-toolbar-info p {
+    margin: 5px 0 0;
+    color: #8994a1;
+    font-size: 11px;
+}
+
+.doctor-index-toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* SEARCH */
+.doctor-index-search {
+    position: relative;
+    width: 225px;
+}
+
+.doctor-index-search > i {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    color: #929daa;
+    font-size: 11px;
+    transform: translateY(-50%);
+}
+
+.doctor-index-search input {
+    width: 100%;
+    height: 37px;
+    padding: 0 12px 0 33px;
+    border: 1px solid #e4e9ef;
+    border-radius: 7px;
+    outline: none;
+    color: #344054;
+    font-size: 11px;
+}
+
+.doctor-index-search input:focus {
+    border-color: #80b8ef;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.08);
+}
+
+/* VIEW TOGGLE */
+.doctor-index-view-toggle {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    background: #f0f3f7;
+    border-radius: 8px;
+}
+
+.doctor-view-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 11px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #788493;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.doctor-view-btn:hover {
+    color: #0875dc;
+}
+
+.doctor-view-btn.active {
+    background: #fff;
+    color: #0875dc;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}

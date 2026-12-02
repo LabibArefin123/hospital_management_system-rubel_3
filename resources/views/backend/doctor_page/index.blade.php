@@ -5,7 +5,12 @@
 @section('adminlte_css')
     <link rel="stylesheet" href="{{ asset('css/backend/doctor_page/index_page/doctor_header.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/doctor_page/index_page/doctor_profile.css') }}">
+    {{-- Main Layout --}}
     <link rel="stylesheet" href="{{ asset('css/backend/doctor_page/index_page/doctor_index.css') }}">
+    {{-- Toolbar and View Controls --}}
+    <link rel="stylesheet" href="{{ asset('css/backend/doctor_page/index_page/doctor_toolbar.css') }}">
+    {{-- Empty State and Table Header --}}
+    <link rel="stylesheet" href="{{ asset('css/backend/doctor_page/index_page/doctor_empty_state.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/doctor_page/index_page/doctor_table.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/doctor_page/index_page/doctor_actions.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/doctor_page/index_page/doctor_grid.css') }}">
