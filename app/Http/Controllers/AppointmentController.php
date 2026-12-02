@@ -349,28 +349,95 @@ class AppointmentController extends Controller
      * Show appointment edit page.
      * Only admin users can edit appointments.
      */
+
+
     public function edit($id)
     {
-        abort_unless(auth()->user()->hasRole('admin'), 403);
-
         $appointment = Appointment::with([
             'user',
             'doctor',
             'service',
         ])->findOrFail($id);
 
-        // Include the current patient even if their role has changed.
-        $patients = User::whereHas('roles', function ($query) {
-            $query->where('name', 'user');
-        })
-            ->orWhere('id', $appointment->user_id)
-            ->orderBy('name')
-            ->get();
+        $selectedPatient = old(
+            'patient_id',
+            $appointment->user_id
+                ? 'user:' . $appointment->user_id
+                : 'appointment:' . $appointment->id
+        );
 
+        $defaultPatientImage = asset('uploads/images/default.jpg');
+
+        /*Registered Patients / System Users
+        (Include every registered user regardless of role. Latest registered users appear first.) */
+        $patients = User::query()
+            ->with('roles')
+            ->orderByDesc('created_at')
+            ->orderByDesc('id')
+            ->get()
+            ->each(function ($patient) {
+                $patient->patient_sort_timestamp =
+                    $patient->created_at?->timestamp ?? 0;
+            });
+
+        /* Guest Patients - Include guest appointments without an associated user account. */
+        $guestPatients = Appointment::query()
+            ->whereNull('user_id')
+            ->where(function ($query) {
+                $query->whereNotNull('phone')
+                    ->orWhereNotNull('email');
+            })
+            ->get()
+            ->filter(function ($guest) use ($appointment) {
+
+                // Always retain the current guest appointment.
+                if (
+                    !$appointment->user_id &&
+                    $guest->id === $appointment->id
+                ) {
+                    return true;
+                }
+
+                $phone = trim((string) $guest->phone);
+                $email = trim((string) $guest->email);
+
+                $userQuery = User::query();
+
+                if ($phone !== '' && $email !== '') {
+                    $userQuery->where(function ($query) use ($phone, $email) {
+                        $query->where('phone', $phone)
+                            ->orWhere('email', $email);
+                    });
+                } elseif ($phone !== '') {
+                    $userQuery->where('phone', $phone);
+                } elseif ($email !== '') {
+                    $userQuery->where('email', $email);
+                }
+
+                return !$userQuery->exists();
+            })
+            ->each(function ($guest) {
+
+                $date = $guest->appointment_date
+                    ? \Carbon\Carbon::parse($guest->appointment_date)->format('Y-m-d')
+                    : null;
+
+                $time = $guest->appointment_time
+                    ? \Carbon\Carbon::parse($guest->appointment_time)->format('H:i:s')
+                    : '00:00:00';
+
+                $guest->patient_sort_timestamp = $date
+                    ? \Carbon\Carbon::parse("$date $time")->timestamp
+                    : 0;
+            })
+            ->sortByDesc('patient_sort_timestamp')
+            ->values();
+
+        /* Doctors and Services  */
         $doctors = Doctor::orderBy('name')->get();
         $services = Service::orderBy('title')->get();
 
-        // Include available slots and the appointment's currently booked slot.
+        /*Doctor Schedules - Available future schedules + currently booked schedule. */
         $doctorSchedules = DoctorSchedule::with('doctor')
             ->where(function ($query) use ($appointment) {
                 $query->where(function ($available) {
@@ -390,6 +457,7 @@ class AppointmentController extends Controller
             ->orderBy('time')
             ->get();
 
+        /*Service Schedules  */
         $serviceSchedules = ServiceSchedule::with('service')
             ->where(function ($query) use ($appointment) {
                 $query->where(function ($available) {
@@ -409,14 +477,20 @@ class AppointmentController extends Controller
             ->orderBy('time')
             ->get();
 
-        return view('backend.appointment_section.edit', compact(
-            'appointment',
-            'patients',
-            'doctors',
-            'services',
-            'doctorSchedules',
-            'serviceSchedules'
-        ));
+        return view(
+            'backend.appointment_section.edit',
+            compact(
+                'appointment',
+                'patients',
+                'guestPatients',
+                'doctors',
+                'services',
+                'doctorSchedules',
+                'serviceSchedules',
+                'selectedPatient',
+                'defaultPatientImage'
+            )
+        );
     }
 
     /**
@@ -425,10 +499,13 @@ class AppointmentController extends Controller
      */
     public function update(Request $request, $id)
     {
-        abort_unless(auth()->user()->hasRole('admin'), 403);
-
         $validated = $request->validate([
-            'patient_id' => 'required|exists:users,id',
+            'patient_id' => [
+                'required',
+                'string',
+                'regex:/^(user|appointment):\d+$/',
+            ],
+
             'type' => 'required|in:doctor,service',
 
             'doctor_id' => [
@@ -452,26 +529,74 @@ class AppointmentController extends Controller
             'email' => 'nullable|email|max:255',
         ]);
 
-        // Only registered patient-role accounts may be selected.
-        $patient = User::whereHas('roles', function ($query) {
-            $query->where('name', 'user');
-        })->find($validated['patient_id']);
+        /* Validate Patient Selection */
+        $patientSelection = $validated['patient_id'];
+        $patientId = null;
+        $patientName = null;
+        $patientEmail = null;
+        $patientPhone = null;
 
-        if (!$patient) {
+        if (preg_match('/^user:(\d+)$/', $patientSelection, $matches)) {
+
+            // Registered user account.
+            $patient = User::find($matches[1]);
+
+            if (!$patient) {
+                return back()
+                    ->withInput()
+                    ->withErrors([
+                        'patient_id' => 'The selected patient account does not exist.',
+                    ]);
+            }
+
+            $patientId = $patient->id;
+            $patientName = $patient->name;
+            $patientEmail = $patient->email;
+            $patientPhone = $patient->phone;
+        } elseif (preg_match('/^appointment:(\d+)$/', $patientSelection, $matches)) {
+
+            // Guest patient from an appointment without a user account.
+            $guestPatient = Appointment::query()
+                ->whereNull('user_id')
+                ->find($matches[1]);
+
+            if (!$guestPatient) {
+                return back()
+                    ->withInput()
+                    ->withErrors([
+                        'patient_id' => 'The selected guest patient does not exist.',
+                    ]);
+            }
+
+            $patientId = null;
+            $patientName = $guestPatient->name;
+            $patientEmail = $guestPatient->email;
+            $patientPhone = $guestPatient->phone;
+        } else {
             return back()
                 ->withInput()
                 ->withErrors([
-                    'patient_id' => 'Please select a valid patient account.',
+                    'patient_id' => 'Please select a valid patient.',
                 ]);
         }
 
+        /*Update Appointment   */
         try {
-            DB::transaction(function () use ($validated, $id) {
+            DB::transaction(function () use (
+                $validated,
+                $id,
+                $patientId,
+                $patientName,
+                $patientEmail,
+                $patientPhone
+            ) {
                 $appointment = Appointment::whereKey($id)
                     ->lockForUpdate()
                     ->firstOrFail();
 
+                /* Old Schedule Information  */
                 $oldType = $appointment->type;
+
                 $oldProviderId = $oldType === 'doctor'
                     ? $appointment->doctor_id
                     : $appointment->service_id;
@@ -482,12 +607,14 @@ class AppointmentController extends Controller
                 $oldSchedule = null;
 
                 if ($oldType === 'doctor') {
+
                     $oldSchedule = DoctorSchedule::where('doctor_id', $oldProviderId)
                         ->whereDate('date', $oldDate)
                         ->whereTime('time', $oldTime)
                         ->lockForUpdate()
                         ->first();
                 } else {
+
                     $oldSchedule = ServiceSchedule::where('service_id', $oldProviderId)
                         ->whereDate('date', $oldDate)
                         ->whereTime('time', $oldTime)
@@ -495,19 +622,22 @@ class AppointmentController extends Controller
                         ->first();
                 }
 
+                /*Find New Provider and Schedule */
                 $doctor = null;
                 $service = null;
                 $newSchedule = null;
                 $amount = 0;
 
                 if ($validated['type'] === 'doctor') {
+
                     $doctor = Doctor::findOrFail($validated['doctor_id']);
 
-                    $newSchedule = DoctorSchedule::whereKey($validated['schedule_id'])
+                    $newSchedule = DoctorSchedule::whereKey(
+                        $validated['schedule_id']
+                    )
                         ->where('doctor_id', $doctor->id)
                         ->where(function ($query) use ($oldSchedule, $oldType) {
                             $query->where('is_booked', false);
-
                             if ($oldType === 'doctor' && $oldSchedule) {
                                 $query->orWhere('id', $oldSchedule->id);
                             }
@@ -517,11 +647,15 @@ class AppointmentController extends Controller
 
                     $amount = $doctor->consultation_fee;
                 } else {
+
                     $service = Service::findOrFail($validated['service_id']);
 
-                    $newSchedule = ServiceSchedule::whereKey($validated['schedule_id'])
+                    $newSchedule = ServiceSchedule::whereKey(
+                        $validated['schedule_id']
+                    )
                         ->where('service_id', $service->id)
                         ->where(function ($query) use ($oldSchedule, $oldType) {
+
                             $query->where('is_booked', false);
 
                             if ($oldType === 'service' && $oldSchedule) {
@@ -534,41 +668,57 @@ class AppointmentController extends Controller
                     $amount = $service->price;
                 }
 
+                /* Check Schedule Availability*/
                 if (!$newSchedule) {
                     throw ValidationException::withMessages([
                         'schedule_id' => 'This appointment slot is no longer available. Please select another slot.',
                     ]);
                 }
 
-                // Release the old slot only when the appointment moves to another slot.
+                /*Update Schedule Booking Status */
                 $sameSchedule = $oldSchedule
                     && $oldType === $validated['type']
                     && (int) $oldSchedule->id === (int) $newSchedule->id;
 
                 if (!$sameSchedule) {
+
+                    // Release previous schedule.
                     if ($oldSchedule) {
-                        $oldSchedule->update(['is_booked' => false]);
+                        $oldSchedule->update([
+                            'is_booked' => false,
+                        ]);
                     }
 
-                    $newSchedule->update(['is_booked' => true]);
+                    // Book new schedule.
+                    $newSchedule->update([
+                        'is_booked' => true,
+                    ]);
                 }
 
+                /*Update Appointment Information */
                 $appointment->update([
-                    'user_id' => $validated['patient_id'],
+                    // Registered user ID or null for guest patient.
+                    'user_id' => $patientId,
+
                     'type' => $validated['type'],
+
                     'doctor_id' => $doctor?->id,
                     'service_id' => $service?->id,
 
-                    'name' => $validated['name'],
-                    'age' => $validated['age'],
-                    'phone' => $validated['phone'],
-                    'gender' => $validated['gender'],
-                    'email' => $validated['email'] ?? null,
+                    // Selected patient information.
+                    'name' => $patientName,
+                    'email' => $patientEmail,
+                    'phone' => $patientPhone,
 
+                    // Additional appointment information.
+                    'age' => $validated['age'],
+                    'gender' => $validated['gender'],
+
+                    // New schedule.
                     'appointment_date' => $newSchedule->date,
                     'appointment_time' => $newSchedule->time,
 
-                    // Keep the original payment method and appointment status.
+                    // Updated provider amount.
                     'amount' => $amount,
                 ]);
             });
@@ -577,8 +727,10 @@ class AppointmentController extends Controller
                 ->route('appointments.index')
                 ->with('success', 'Appointment updated successfully.');
         } catch (ValidationException $e) {
+
             throw $e;
         } catch (\Throwable $e) {
+
             report($e);
 
             return back()

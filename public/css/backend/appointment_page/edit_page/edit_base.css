@@ -1,54 +1,42 @@
-.appointment-create-container {
+.appointment-edit-container {
     width: 100%;
     padding-bottom: 25px;
 }
-
-.appointment-create-alert {
-    margin-bottom: 20px;
-    border: 0;
-    border-radius: 10px;
-    font-size: 12px;
+#appointmentEditForm {
+    width: 100%;
 }
-
-.appointment-create-alert ul {
-    padding-left: 20px;
-}
-
-.appointment-create-card {
-    margin-bottom: 20px;
+.appointment-edit-card {
     overflow: hidden;
+    margin-bottom: 20px;
     background: #fff;
-    border: 1px solid #e9edf3;
+    border: 1px solid #e8edf3;
     border-radius: 13px;
-    box-shadow: 0 3px 14px rgba(28, 43, 61, 0.035);
+    box-shadow: 0 4px 16px rgba(28, 43, 61, 0.035);
 }
-
-.appointment-create-card-header {
+.appointment-edit-card-header {
     display: flex;
     align-items: center;
     gap: 13px;
     padding: 19px 21px;
     border-bottom: 1px solid #edf0f4;
 }
-
-.appointment-create-card-header h3 {
+.appointment-edit-card-heading {
+    flex: 1;
+    min-width: 0;
+}
+.appointment-edit-card-header h3 {
     margin: 0;
     color: #263448;
     font-size: 14px;
     font-weight: 750;
 }
-
-.appointment-create-card-header p {
+.appointment-edit-card-header p {
     margin: 5px 0 0;
     color: #929dab;
     font-size: 10px;
+    line-height: 1.5;
 }
-
-.appointment-create-card-body {
-    padding: 22px;
-}
-
-.appointment-create-section-icon {
+.appointment-edit-section-icon {
     display: flex;
     flex: 0 0 42px;
     align-items: center;
@@ -58,29 +46,27 @@
     border-radius: 11px;
     font-size: 16px;
 }
-
 .patient-icon {
     color: #0875dc;
     background: #eaf3ff;
 }
-
 .appointment-icon {
     color: #16866c;
     background: #e8f8f2;
 }
-
 .details-icon {
     color: #7954c7;
     background: #f1ebff;
 }
-
 .schedule-icon {
     color: #c17b18;
     background: #fff5e5;
 }
-
+.appointment-edit-card-body {
+    padding: 22px;
+}
 .appointment-required-badge {
-    margin-left: auto;
+    flex-shrink: 0;
     padding: 5px 9px;
     border-radius: 20px;
     color: #dc3545;
@@ -89,7 +75,17 @@
     font-weight: 700;
     text-transform: uppercase;
 }
-
+.appointment-edit-alert {
+    margin-bottom: 20px;
+    padding: 13px 16px;
+    border: 1px solid #f5d5d8;
+    border-radius: 9px;
+    font-size: 11px;
+}
+.appointment-edit-alert ul {
+    margin: 5px 0 0;
+    padding-left: 20px;
+}
 .appointment-no-patients {
     margin-top: 15px;
     padding: 12px;
@@ -98,7 +94,6 @@
     color: #9b6b13;
     font-size: 11px;
 }
-
 .appointment-no-patients i {
     margin-right: 5px;
 }

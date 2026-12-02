@@ -3,71 +3,100 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (!form) return;
 
+    const patientSelect = document.getElementById("patient_id");
+
+    const nameInput = document.getElementById("name");
+    const emailInput = document.getElementById("email");
+    const phoneInput = document.getElementById("phone");
+
+    const summaryPatient = document.getElementById("summaryPatient");
+
     const typeInputs = document.querySelectorAll('input[name="type"]');
+
     const doctorSelect = document.getElementById("doctor_id");
     const serviceSelect = document.getElementById("service_id");
     const scheduleSelect = document.getElementById("schedule_id");
+
     const doctorWrapper = document.getElementById("doctorSelectWrapper");
     const serviceWrapper = document.getElementById("serviceSelectWrapper");
-    const patientSelect = document.getElementById("patient_id");
 
-    const summaryPatient = document.getElementById("summaryPatient");
     const summaryType = document.getElementById("summaryType");
     const summaryProvider = document.getElementById("summaryProvider");
     const summarySchedule = document.getElementById("summarySchedule");
     const summaryAmount = document.getElementById("summaryAmount");
 
+    if (!patientSelect || !doctorSelect || !serviceSelect || !scheduleSelect) {
+        console.error("Appointment edit elements are missing.");
+        return;
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Patient Selection
+    |--------------------------------------------------------------------------
+    */
+    function updatePatient() {
+        const option = patientSelect.selectedOptions[0];
+
+        if (!option || !option.value) {
+            updatePatientSummary();
+            return;
+        }
+
+        const patientType = option.dataset.patientType;
+
+        if (patientType === "guest" || patientType === "user") {
+            if (nameInput) {
+                nameInput.value = option.dataset.name || "";
+            }
+
+            if (emailInput) {
+                emailInput.value = option.dataset.email || "";
+            }
+
+            if (phoneInput) {
+                phoneInput.value = option.dataset.phone || "";
+            }
+        }
+
+        updatePatientSummary();
+    }
+
+    function updatePatientSummary() {
+        if (!summaryPatient) return;
+
+        summaryPatient.textContent = nameInput?.value?.trim() || "Not selected";
+    }
+
+    patientSelect.addEventListener("change", updatePatient);
+
+    nameInput?.addEventListener("input", updatePatientSummary);
+
+    /*
+    |--------------------------------------------------------------------------
+    | Appointment Type
+    |--------------------------------------------------------------------------
+    */
     function getType() {
         return (
             document.querySelector('input[name="type"]:checked')?.value || ""
         );
     }
 
-    function getProviderSelect() {
+    function getProvider() {
         return getType() === "doctor" ? doctorSelect : serviceSelect;
-    }
-
-    function filterSchedules() {
-        const type = getType();
-        const provider = getProviderSelect();
-        const providerId = provider?.value || "";
-        const previousValue = scheduleSelect.value;
-
-        Array.from(scheduleSelect.options).forEach(function (option, index) {
-            if (index === 0) {
-                option.hidden = false;
-                return;
-            }
-
-            const matchesType = option.dataset.type === type;
-            const matchesProvider = option.dataset.itemId === providerId;
-
-            option.hidden = !(matchesType && matchesProvider);
-        });
-
-        const selectedOption =
-            scheduleSelect.options[scheduleSelect.selectedIndex];
-
-        if (selectedOption && selectedOption.value && selectedOption.hidden) {
-            scheduleSelect.value = "";
-        } else if (previousValue) {
-            const previousOption = Array.from(scheduleSelect.options).find(
-                (option) => option.value === previousValue && !option.hidden,
-            );
-
-            if (previousOption) {
-                scheduleSelect.value = previousValue;
-            }
-        }
-
-        updateSummary();
     }
 
     function updateProviderFields() {
         const type = getType();
 
-        doctorWrapper.style.display = type === "doctor" ? "" : "none";
-        serviceWrapper.style.display = type === "service" ? "" : "none";
+        if (doctorWrapper) {
+            doctorWrapper.style.display = type === "doctor" ? "" : "none";
+        }
+
+        if (serviceWrapper) {
+            serviceWrapper.style.display = type === "service" ? "" : "none";
+        }
 
         doctorSelect.disabled = type !== "doctor";
         serviceSelect.disabled = type !== "service";
@@ -78,86 +107,173 @@ document.addEventListener("DOMContentLoaded", function () {
         filterSchedules();
     }
 
-    function updateSummary() {
+    /*
+    |--------------------------------------------------------------------------
+    | Schedule Filtering
+    |--------------------------------------------------------------------------
+    */
+    function filterSchedules() {
         const type = getType();
-        const provider = getProviderSelect();
-        const providerOption = provider?.options[provider.selectedIndex];
-        const scheduleOption =
-            scheduleSelect.options[scheduleSelect.selectedIndex];
+        const provider = getProvider();
+        const providerId = provider?.value || "";
 
-        summaryType.textContent = type
-            ? type === "doctor"
-                ? "Doctor Consultation"
-                : "Healthcare Service"
-            : "Not selected";
+        Array.from(scheduleSelect.options).forEach(function (option, index) {
+            if (index === 0) {
+                option.hidden = false;
+                option.disabled = false;
+                return;
+            }
 
-        summaryProvider.textContent =
-            providerOption && providerOption.value
-                ? providerOption.textContent.trim()
-                : "Not selected";
+            const visible =
+                option.dataset.type === type &&
+                option.dataset.itemId === providerId;
 
-        if (scheduleOption && scheduleOption.value) {
-            const date = scheduleOption.dataset.date || "";
-            const time = scheduleOption.dataset.time || "";
+            option.hidden = !visible;
+            option.disabled = !visible;
+        });
 
-            summarySchedule.textContent = date + " · " + time;
-        } else {
-            summarySchedule.textContent = "Not selected";
+        const selected = scheduleSelect.selectedOptions[0];
+
+        if (
+            selected &&
+            selected.value &&
+            (selected.hidden || selected.disabled)
+        ) {
+            scheduleSelect.value = "";
         }
 
-        const fee = parseFloat(providerOption?.dataset.fee || 0);
-
-        summaryAmount.textContent =
-            "৳ " +
-            fee.toLocaleString("en-BD", {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2,
-            });
+        updateSummary();
     }
 
-    patientSelect.addEventListener("change", function () {
-        const option = patientSelect.options[patientSelect.selectedIndex];
+    /*
+    |--------------------------------------------------------------------------
+    | Summary
+    |--------------------------------------------------------------------------
+    */
+    function formatDate(value) {
+        if (!value) return "";
 
-        if (!option || !option.value) return;
+        const date = new Date(value + "T00:00:00");
 
-        const nameInput = document.getElementById("name");
-        const emailInput = document.getElementById("email");
+        if (Number.isNaN(date.getTime())) return value;
 
-        if (nameInput) {
-            nameInput.value = option.dataset.name || "";
+        return new Intl.DateTimeFormat("en-GB", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+        }).format(date);
+    }
+
+    function formatTime(value) {
+        if (!value) return "";
+
+        const [hour, minute] = value.split(":");
+
+        let hours = parseInt(hour, 10);
+
+        if (Number.isNaN(hours)) return value;
+
+        const period = hours >= 12 ? "PM" : "AM";
+
+        hours = hours % 12 || 12;
+
+        return `${String(hours).padStart(2, "0")}:${minute} ${period}`;
+    }
+
+    function updateSummary() {
+        const type = getType();
+        const provider = getProvider();
+        const providerOption = provider?.selectedOptions[0];
+
+        if (summaryType) {
+            summaryType.textContent =
+                type === "doctor"
+                    ? "Doctor Consultation"
+                    : type === "service"
+                      ? "Healthcare Service"
+                      : "Not selected";
         }
 
-        if (emailInput) {
-            emailInput.value = option.dataset.email || "";
+        if (summaryProvider) {
+            summaryProvider.textContent = providerOption?.value
+                ? providerOption.textContent.trim()
+                : "Not selected";
         }
 
-        summaryPatient.textContent = option.dataset.name || "Not selected";
-    });
+        if (summarySchedule) {
+            const option = scheduleSelect.selectedOptions[0];
 
+            if (option?.value) {
+                const date = formatDate(option.dataset.date);
+                const time = formatTime(option.dataset.time);
+
+                summarySchedule.textContent =
+                    [date, time].filter(Boolean).join(" · ") || "Not selected";
+            } else {
+                summarySchedule.textContent = "Not selected";
+            }
+        }
+
+        if (summaryAmount) {
+            const fee = parseFloat(providerOption?.dataset.fee || 0);
+
+            summaryAmount.textContent =
+                "৳ " +
+                fee.toLocaleString("en-BD", {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2,
+                });
+        }
+
+        updatePatientSummary();
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Event Listeners
+    |--------------------------------------------------------------------------
+    */
     typeInputs.forEach(function (input) {
         input.addEventListener("change", updateProviderFields);
     });
 
     doctorSelect.addEventListener("change", filterSchedules);
+
     serviceSelect.addEventListener("change", filterSchedules);
+
     scheduleSelect.addEventListener("change", updateSummary);
 
-    document.getElementById("name").addEventListener("input", function () {
-        summaryPatient.textContent = this.value || "Not selected";
-    });
-
+    /*
+    |--------------------------------------------------------------------------
+    | Form Validation
+    |--------------------------------------------------------------------------
+    */
     form.addEventListener("submit", function (event) {
-        const type = getType();
-        const provider = getProviderSelect();
+        const patientValue = patientSelect.value;
 
-        if (!type || !provider.value || !scheduleSelect.value) {
+        const provider = getProvider();
+
+        if (
+            !patientValue ||
+            !/^(user|appointment):\d+$/.test(patientValue) ||
+            !getType() ||
+            !provider?.value ||
+            !scheduleSelect.value
+        ) {
             event.preventDefault();
+
             alert(
-                "Please select the appointment type, provider and available schedule.",
+                "Please select a valid patient, appointment type, provider and schedule.",
             );
         }
     });
 
+    /*
+    |--------------------------------------------------------------------------
+    | Initial Setup
+    |--------------------------------------------------------------------------
+    */
+    updatePatient();
     updateProviderFields();
     updateSummary();
 });

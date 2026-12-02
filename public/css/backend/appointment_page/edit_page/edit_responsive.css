@@ -1,139 +1,123 @@
-@media (max-width: 1199px) {
-    .appointment-create-summary {
+
+@media (max-width:1199px) {
+    .appointment-edit-summary-card {
         position: static;
     }
 }
-
-@media (max-width: 991px) {
-    .appointment-create-header {
-        align-items: flex-start;
-    }
-
-    .appointment-create-summary {
-        margin-bottom: 20px;
+@media (max-width:991px) {
+    .appointment-edit-header {
+        gap: 14px;
     }
 }
-
-@media (max-width: 767px) {
-    .appointment-create-header {
+@media (max-width:767px) {
+    .appointment-edit-header {
+        align-items: flex-start;
         flex-direction: column;
-        align-items: stretch;
         padding: 17px;
     }
-
-    .appointment-header-back {
+    .appointment-edit-back-btn {
         width: 100%;
     }
-
-    .appointment-create-heading h1 {
+    .appointment-edit-heading h1 {
         font-size: 18px;
     }
-
-    .appointment-create-card-header {
+    .appointment-edit-card-header {
         padding: 16px;
     }
-
-    .appointment-create-card-body {
+    .appointment-edit-card-body {
         padding: 17px;
     }
-
     .appointment-create-actions {
         flex-direction: column-reverse;
         align-items: stretch;
+        padding: 15px;
     }
-
-    .appointment-cancel-btn,
-    .appointment-submit-btn {
+    .appointment-create-cancel-btn,
+    .appointment-create-submit-btn {
         width: 100%;
     }
 }
-
-@media (max-width: 576px) {
-    .appointment-create-container {
-        padding-left: 3px;
+@media (max-width:576px) {
+    .appointment-edit-container {
         padding-right: 3px;
+        padding-left: 3px;
     }
-
-    .appointment-create-heading {
+    .appointment-edit-heading {
         align-items: flex-start;
+        gap: 11px;
     }
-
-    .appointment-create-heading-icon {
+    .appointment-edit-heading-icon {
         width: 41px;
         height: 41px;
         flex-basis: 41px;
         font-size: 16px;
     }
-
-    .appointment-create-heading h1 {
+    .appointment-edit-heading h1 {
         font-size: 16px;
     }
-
-    .appointment-create-heading p {
+    .appointment-edit-heading p {
         font-size: 9px;
-        line-height: 1.6;
     }
-
-    .appointment-create-card-header {
+    .appointment-edit-eyebrow {
+        font-size: 8px;
+    }
+    .appointment-edit-card-header {
         gap: 10px;
+        padding: 14px;
     }
-
-    .appointment-create-section-icon {
+    .appointment-edit-section-icon {
         width: 36px;
         height: 36px;
         flex-basis: 36px;
         font-size: 14px;
     }
-
-    .appointment-create-card-header h3 {
+    .appointment-edit-card-header h3 {
         font-size: 12px;
     }
-
-    .appointment-create-card-header p {
+    .appointment-edit-card-header p {
         font-size: 9px;
-        line-height: 1.5;
     }
-
+    .appointment-edit-card-body {
+        padding: 14px;
+    }
+    .appointment-edit-type-options {
+        grid-template-columns: minmax(0,1fr);
+        gap: 9px;
+    }
+    .appointment-edit-type-option > span {
+        min-height: 55px;
+    }
     .appointment-form-grid {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: minmax(0,1fr);
     }
-
     .appointment-field-full {
         grid-column: auto;
     }
-
-    .appointment-type-selection {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .appointment-type-option-content {
-        min-height: 80px;
-    }
-
     .appointment-required-badge {
-        font-size: 8px;
+        padding: 4px 7px;
+        font-size: 7px;
     }
-
-    .appointment-summary-fee strong {
-        font-size: 17px;
+    .appointment-edit-summary-body {
+        padding: 16px;
     }
-}
-
-@media (max-width: 380px) {
-    .appointment-create-card-body {
-        padding: 14px;
-    }
-
-    .appointment-create-card-header {
-        padding: 14px;
-    }
-
-    .appointment-create-heading h1 {
+    .appointment-edit-summary-total strong {
         font-size: 15px;
     }
-
-    .appointment-input-wrapper input,
-    .appointment-input-wrapper select {
+}
+@media (max-width:380px) {
+    .appointment-edit-header {
+        padding: 14px;
+    }
+    .appointment-edit-heading h1 {
+        font-size: 15px;
+    }
+    .appointment-edit-heading p {
+        font-size: 8px;
+    }
+    .appointment-edit-control {
         font-size: 10px;
+    }
+    .appointment-edit-card-body {
+        padding: 12px;
     }
 }

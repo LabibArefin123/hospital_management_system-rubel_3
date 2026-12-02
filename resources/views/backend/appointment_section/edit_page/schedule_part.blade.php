@@ -1,15 +1,15 @@
-<div class="appointment-create-card">
-    <div class="appointment-create-card-header">
+<div class="appointment-edit-card">
+    <div class="appointment-edit-card-header">
         <div>
             <h3><i class="fas fa-calendar-alt"></i> Appointment Schedule</h3>
             <p>Select an available date and time.</p>
         </div>
     </div>
 
-    <div class="appointment-create-card-body">
+    <div class="appointment-edit-card-body">
         <div class="form-group">
             <label for="schedule_id">Available Schedule <span class="text-danger">*</span></label>
-            <select name="schedule_id" id="schedule_id" class="form-control appointment-create-control">
+            <select name="schedule_id" id="schedule_id" class="form-control appointment-edit-control">
                 <option value="">Select Schedule</option>
 
                 @foreach ($doctorSchedules as $schedule)
@@ -57,7 +57,7 @@
             @enderror
         </div>
 
-        <div class="appointment-create-payment-notice">
+        <div class="appointment-edit-payment-notice">
             <i class="fas fa-info-circle"></i>
             Payment method and appointment status will remain unchanged.
         </div>
