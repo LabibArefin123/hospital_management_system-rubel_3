@@ -24,7 +24,7 @@
             <div class="appointment-input-wrapper">
                 <i class="fas fa-user-circle"></i>
 
-                <select name="patient_id" id="patient_id" ></select>
+                <select name="patient_id" id="patient_id">
                     <option value="">Choose a patient account</option>
 
                     @foreach ($patients as $patient)

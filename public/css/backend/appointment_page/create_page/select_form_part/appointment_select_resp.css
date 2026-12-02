@@ -1,0 +1,36 @@
+/* ==========================================
+   RESPONSIVE PATIENT SELECTOR
+========================================== */
+
+@media (max-width: 768px) {
+    .appointment-patient-dropdown {
+        max-height: 370px;
+    }
+
+    .appointment-patient-options {
+        max-height: 300px;
+    }
+}
+
+@media (max-width: 576px) {
+    .appointment-patient-dropdown {
+        max-height: 350px;
+    }
+
+    .appointment-patient-options {
+        max-height: 275px;
+    }
+
+    .appointment-patient-trigger {
+        min-height: 49px;
+    }
+
+    .appointment-patient-option {
+        padding: 8px;
+    }
+
+    .appointment-patient-option-type {
+        padding: 4px 6px;
+        font-size: 8px;
+    }
+}

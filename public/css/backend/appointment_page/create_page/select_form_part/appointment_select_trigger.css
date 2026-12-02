@@ -1,0 +1,84 @@
+/* ==========================================
+   SELECTED PATIENT TRIGGER
+========================================== */
+
+.appointment-patient-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 54px;
+    padding: 8px 13px;
+    border: 1px solid #e2e8ef;
+    border-radius: 9px;
+    background: #fff;
+    color: #344054;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+.appointment-patient-trigger:hover,
+.appointment-patient-select.is-open .appointment-patient-trigger {
+    border-color: #80b7ee;
+}
+
+.appointment-patient-select.is-open .appointment-patient-trigger {
+    box-shadow: 0 0 0 3px rgba(8, 117, 220, 0.08);
+}
+
+.appointment-patient-trigger-content {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+}
+
+.appointment-patient-avatar {
+    display: block;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    overflow: hidden;
+    border: 1px solid #e8edf3;
+    border-radius: 50%;
+    background: #f1f4f8;
+    object-fit: cover;
+}
+
+.appointment-patient-trigger-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 4px;
+}
+
+.appointment-patient-trigger-name {
+    overflow: hidden;
+    color: #344054;
+    font-size: 11px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.appointment-patient-trigger-contact {
+    overflow: hidden;
+    color: #929dab;
+    font-size: 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.appointment-patient-trigger-arrow {
+    flex: 0 0 auto;
+    margin-left: 10px;
+    color: #8492a3;
+    font-size: 11px;
+    transition: transform 0.2s ease;
+}
+
+.appointment-patient-select.is-open .appointment-patient-trigger-arrow {
+    transform: rotate(180deg);
+}

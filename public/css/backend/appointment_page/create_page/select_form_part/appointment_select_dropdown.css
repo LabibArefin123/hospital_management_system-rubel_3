@@ -1,0 +1,24 @@
+/* ==========================================
+   PATIENT DROPDOWN
+========================================== */
+
+.appointment-patient-dropdown {
+    position: absolute;
+    top: calc(100% + 7px);
+    left: 0;
+    z-index: 1100;
+    display: none;
+    width: 100%;
+    min-width: 0;
+    max-height: 390px;
+    border: 1px solid #e4eaf1;
+    border-radius: 11px;
+    background: #fff;
+    box-shadow: 0 14px 35px rgba(25, 40, 60, 0.14);
+    box-sizing: border-box;
+}
+
+.appointment-patient-select.is-open .appointment-patient-dropdown {
+    display: flex;
+    flex-direction: column;
+}

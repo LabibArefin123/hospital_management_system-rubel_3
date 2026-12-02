@@ -100,7 +100,6 @@ class AppointmentController extends Controller
     {
         abort_unless(auth()->user()->hasRole('admin'), 403);
 
-        // Only patient accounts are selectable.
         $patients = User::whereHas('roles', function ($query) {
             $query->where('name', 'user');
         })
@@ -111,7 +110,6 @@ class AppointmentController extends Controller
 
         $services = Service::orderBy('title')->get();
 
-        // Only future, unbooked schedules are available.
         $doctorSchedules = DoctorSchedule::with('doctor')
             ->where('is_booked', false)
             ->whereDate('date', '>=', now()->toDateString())
@@ -126,17 +124,14 @@ class AppointmentController extends Controller
             ->orderBy('time')
             ->get();
 
-        return view(
-            'backend.appointment_section.create',
-            compact(
-                'patients',
-                'doctors',
-                'services',
-                'doctorSchedules',
-                'serviceSchedules'
-            )
-        );
-    }
+        return view('backend.appointment_section.create', compact(
+            'patients',
+            'doctors',
+            'services',
+            'doctorSchedules',
+            'serviceSchedules'
+        ));
+    }   
 
 
     /**

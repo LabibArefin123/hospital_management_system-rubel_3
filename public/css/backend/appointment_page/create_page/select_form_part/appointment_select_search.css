@@ -1,0 +1,48 @@
+/* ==========================================
+   PATIENT SEARCH BOX
+========================================== */
+
+.appointment-patient-search {
+    position: relative;
+    flex: 0 0 auto;
+    width: 100%;
+    padding: 12px;
+    border-bottom: 1px solid #edf0f4;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+.appointment-patient-search i {
+    position: absolute;
+    top: 50%;
+    left: 25px;
+    color: #98a5b4;
+    font-size: 12px;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.appointment-patient-search input {
+    display: block;
+    width: 100%;
+    height: 40px;
+    padding: 0 12px 0 35px;
+    border: 1px solid #e3e9f0;
+    border-radius: 8px;
+    outline: none;
+    background: #f9fafc;
+    color: #344054;
+    font-size: 11px;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+}
+
+.appointment-patient-search input::placeholder {
+    color: #a0aab7;
+}
+
+.appointment-patient-search input:focus {
+    border-color: #80b7ee;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(8, 117, 220, 0.07);
+}

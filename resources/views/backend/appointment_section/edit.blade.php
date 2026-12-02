@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="{{ asset('css/backend/appointment_page/edit_page/edit_form.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/appointment_page/edit_page/edit_summary.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/appointment_page/edit_page/edit_responsive.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/appointment_page/edit_page/appointment_select_form.css') }}">
+    {{-- <link rel="stylesheet" href="{{ asset('css/backend/appointment_page/edit_page/appointment_select_form.css') }}"> --}}
 @stop
 
 @section('content_header')
@@ -46,5 +46,5 @@
 
 @section('js')
     <script src="{{ asset('js/custom_backend/appointment_menu/edit_page/appointment_edit.js') }}"></script>
-    <script src="{{ asset('js/custom_backend/appointment_menu/edit_page/appointment_patient_select.js') }}"></script>
+    {{-- <script src="{{ asset('js/custom_backend/appointment_menu/edit_page/appointment_patient_select.js') }}"></script> --}}
 @stop
