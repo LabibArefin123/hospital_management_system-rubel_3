@@ -5,7 +5,7 @@
 
         <div class="service-grid-image">
             <img src="{{ $service->service_image_url ?? asset('uploads/images/default.jpg') }}"
-                alt="{{ $service->title }}" loading="lazy"
+                alt="{{ $service->title }}"
                 onerror="this.onerror=null;this.src='{{ asset('uploads/images/default.jpg') }}';">
 
             <span class="service-grid-number">

@@ -1,0 +1,234 @@
+.appointment-field {
+    min-width: 0;
+    margin-bottom: 19px;
+}
+
+.appointment-field:last-child {
+    margin-bottom: 0;
+}
+
+.appointment-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #475467;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.appointment-field label span {
+    color: #dc3545;
+}
+
+.appointment-input-wrapper {
+    position: relative;
+}
+
+.appointment-input-wrapper > i {
+    position: absolute;
+    top: 50%;
+    left: 13px;
+    z-index: 1;
+    color: #9aa5b2;
+    font-size: 12px;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.appointment-input-wrapper input,
+.appointment-input-wrapper select {
+    display: block;
+    width: 100%;
+    height: 43px;
+    padding: 0 13px 0 37px;
+    border: 1px solid #e2e8ef;
+    border-radius: 8px;
+    outline: none;
+    background: #fff;
+    color: #344054;
+    font-size: 11px;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.appointment-input-wrapper input::placeholder {
+    color: #aab3bf;
+}
+
+.appointment-input-wrapper input:focus,
+.appointment-input-wrapper select:focus {
+    border-color: #80b7ee;
+    box-shadow: 0 0 0 3px rgba(8, 117, 220, 0.08);
+}
+
+.appointment-field-help {
+    display: block;
+    margin-top: 7px;
+    color: #98a2b0;
+    font-size: 9px;
+}
+
+.appointment-field-error {
+    display: block;
+    margin-top: 6px;
+    color: #dc3545;
+    font-size: 10px;
+}
+
+.appointment-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 17px;
+}
+
+.appointment-field-full {
+    grid-column: 1 / -1;
+}
+
+.appointment-type-selection {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.appointment-type-option {
+    position: relative;
+    display: block;
+    margin: 0;
+    cursor: pointer;
+}
+
+.appointment-type-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.appointment-type-option-content {
+    display: flex;
+    min-height: 91px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 5px;
+    padding: 13px 15px;
+    border: 1px solid #e5eaf0;
+    border-radius: 9px;
+    background: #fff;
+    transition: all 0.2s ease;
+}
+
+.appointment-type-option-content i {
+    margin-bottom: 3px;
+    color: #8d9aaa;
+    font-size: 17px;
+}
+
+.appointment-type-option-content strong {
+    color: #344054;
+    font-size: 11px;
+}
+
+.appointment-type-option-content small {
+    color: #929dab;
+    font-size: 9px;
+    font-weight: 400;
+}
+
+.appointment-type-option input:checked + .appointment-type-option-content {
+    border-color: #78afe8;
+    background: #f3f8ff;
+    box-shadow: 0 0 0 2px rgba(8, 117, 220, 0.06);
+}
+
+.appointment-type-option input:checked + .appointment-type-option-content i {
+    color: #0875dc;
+}
+
+.appointment-provider-field {
+    margin-top: 19px;
+}
+
+.appointment-cash-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 14px;
+    border: 1px solid #dcefe6;
+    border-radius: 9px;
+    background: #f1faf5;
+}
+
+.appointment-cash-notice-icon {
+    display: flex;
+    flex: 0 0 34px;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: #dcf3e7;
+    color: #168451;
+}
+
+.appointment-cash-notice strong {
+    color: #286b4a;
+    font-size: 11px;
+}
+
+.appointment-cash-notice p {
+    margin: 5px 0 0;
+    color: #6e9480;
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+.appointment-create-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 5px;
+}
+
+.appointment-cancel-btn,
+.appointment-submit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 17px;
+    border: 0;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.appointment-cancel-btn {
+    border: 1px solid #e3e8ee;
+    color: #667085;
+    background: #fff;
+}
+
+.appointment-cancel-btn:hover {
+    color: #344054;
+    background: #f7f9fc;
+}
+
+.appointment-submit-btn {
+    color: #fff;
+    background: #0875dc;
+    box-shadow: 0 4px 10px rgba(8, 117, 220, 0.16);
+}
+
+.appointment-submit-btn:hover {
+    color: #fff;
+    background: #0564bd;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 13px rgba(8, 117, 220, 0.2);
+}

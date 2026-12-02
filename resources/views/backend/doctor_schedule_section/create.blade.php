@@ -27,5 +27,5 @@
 @stop
 
 @section('js')
-    <script src="{{ asset('js/custom_backend/doctor_schedule_section/create_page/doctor-preview.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/schedule_section/create_page/doctor-preview.js') }}"></script>
 @stop

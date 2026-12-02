@@ -56,3 +56,43 @@
     margin-right: 6px;
     color: #00a0d6;
 }
+
+.appointment-header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.appointment-create-index-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 0 15px;
+    border-radius: 7px;
+    background: #0875dc;
+    color: #fff !important;
+    font-size: 10px;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: all 0.2s ease;
+}
+
+.appointment-create-index-btn:hover {
+    background: #0564bd;
+    transform: translateY(-1px);
+}
+
+@media (max-width: 767px) {
+    .appointment-header-actions {
+        width: 100%;
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .appointment-create-index-btn {
+        width: 100%;
+    }
+}

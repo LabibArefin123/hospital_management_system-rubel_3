@@ -84,6 +84,13 @@
                                     <span>Delete</span>
                                 </button>
                             </form>
+                            @if (auth()->user()->hasRole('admin'))
+                                <a href="{{ route('appointments.edit', $appointment->id) }}"
+                                    class="btn btn-warning btn-sm appointment-action-btn">
+                                    <i class="fas fa-edit"></i>
+                                    <span>Edit</span>
+                                </a>
+                            @endif
                         </div>
                     </div>
                 </div>
