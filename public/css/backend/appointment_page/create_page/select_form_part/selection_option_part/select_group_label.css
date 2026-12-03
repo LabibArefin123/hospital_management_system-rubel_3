@@ -1,0 +1,12 @@
+/* =========================================================
+   PATIENT GROUP LABEL
+========================================================= */
+
+.appointment-patient-group-label {
+    padding: 10px 9px 7px;
+    color: #8492a3;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.55px;
+    text-transform: uppercase;
+}

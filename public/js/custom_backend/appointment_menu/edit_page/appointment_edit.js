@@ -1,3 +1,7 @@
+/* =========================================================
+   APPOINTMENT EDIT - MAIN LOADER
+========================================================= */
+
 document.addEventListener("DOMContentLoaded", function () {
     "use strict";
 
@@ -6,7 +10,6 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!form) return;
 
     const patientSelect = document.getElementById("patient_id");
-
     const nameInput = document.getElementById("name");
     const emailInput = document.getElementById("email");
     const phoneInput = document.getElementById("phone");
@@ -39,225 +42,60 @@ document.addEventListener("DOMContentLoaded", function () {
 
     /*
     |--------------------------------------------------------------------------
-    | Patient Selection
+    | Shared Appointment Elements
     |--------------------------------------------------------------------------
     */
 
-    function updatePatient() {
-        const option = patientSelect.selectedOptions[0];
-
-        if (!option || !option.value) {
-            updatePatientSummary();
-            return;
-        }
-
-        if (
-            option.dataset.patientType === "user" ||
-            option.dataset.patientType === "guest"
-        ) {
-            nameInput.value = option.dataset.name || "";
-
-            if (emailInput) {
-                emailInput.value = option.dataset.email || "";
-            }
-
-            if (phoneInput) {
-                phoneInput.value = option.dataset.phone || "";
-            }
-        }
-
-        updatePatientSummary();
-    }
-
-    function updatePatientSummary() {
-        if (summaryPatient) {
-            summaryPatient.textContent =
-                nameInput.value.trim() || "Not selected";
-        }
-    }
-
-    patientSelect.addEventListener("change", updatePatient);
-    nameInput.addEventListener("input", updatePatientSummary);
+    const appointment = {
+        form,
+        patientSelect,
+        nameInput,
+        emailInput,
+        phoneInput,
+        typeInputs,
+        doctorSelect,
+        serviceSelect,
+        scheduleSelect,
+        doctorWrapper,
+        serviceWrapper,
+        summaryPatient,
+        summaryType,
+        summaryProvider,
+        summarySchedule,
+        summaryAmount,
+    };
 
     /*
     |--------------------------------------------------------------------------
-    | Appointment Type
+    | Initialize Modules
     |--------------------------------------------------------------------------
     */
 
-    function getType() {
-        return (
-            document.querySelector('input[name="type"]:checked')?.value || ""
-        );
-    }
+    const patientModule = initAppointmentPatient(appointment);
 
-    function getProvider() {
-        return getType() === "doctor" ? doctorSelect : serviceSelect;
-    }
+    const providerModule = initAppointmentProvider(appointment);
 
-    function updateProviderFields() {
-        const type = getType();
+    const scheduleModule = initAppointmentSchedule(appointment, providerModule);
 
-        if (doctorWrapper) {
-            doctorWrapper.style.display = type === "doctor" ? "" : "none";
-        }
-
-        if (serviceWrapper) {
-            serviceWrapper.style.display = type === "service" ? "" : "none";
-        }
-
-        doctorSelect.disabled = type !== "doctor";
-        serviceSelect.disabled = type !== "service";
-
-        doctorSelect.required = type === "doctor";
-        serviceSelect.required = type === "service";
-
-        filterSchedules();
-    }
+    const summaryModule = initAppointmentSummary(appointment, providerModule);
 
     /*
     |--------------------------------------------------------------------------
-    | Schedule Filtering
+    | Connect Modules
     |--------------------------------------------------------------------------
     */
 
-    function filterSchedules() {
-        const type = getType();
-        const provider = getProvider();
-        const providerId = provider?.value || "";
+    providerModule.setFilterSchedules(scheduleModule.filterSchedules);
 
-        Array.from(scheduleSelect.options).forEach(function (option, index) {
-            if (index === 0) {
-                option.hidden = false;
-                option.disabled = false;
-                return;
-            }
+    scheduleModule.setUpdateSummary(summaryModule.updateSummary);
 
-            const isAvailable =
-                option.dataset.type === type &&
-                option.dataset.itemId === providerId;
+    patientModule.init();
 
-            option.hidden = !isAvailable;
-            option.disabled = !isAvailable;
-        });
+    providerModule.init();
 
-        const selectedOption = scheduleSelect.selectedOptions[0];
+    scheduleModule.init();
 
-        if (
-            selectedOption &&
-            selectedOption.value &&
-            (selectedOption.hidden || selectedOption.disabled)
-        ) {
-            scheduleSelect.value = "";
-        }
-
-        updateSummary();
-    }
-
-    /*
-    |--------------------------------------------------------------------------
-    | Date / Time Formatting
-    |--------------------------------------------------------------------------
-    */
-
-    function formatDate(value) {
-        if (!value) return "";
-
-        const date = new Date(value + "T00:00:00");
-
-        if (Number.isNaN(date.getTime())) {
-            return value;
-        }
-
-        return new Intl.DateTimeFormat("en-GB", {
-            day: "2-digit",
-            month: "short",
-            year: "numeric",
-        }).format(date);
-    }
-
-    function formatTime(value) {
-        if (!value) return "";
-
-        const [hour, minute] = value.split(":");
-        let hours = parseInt(hour, 10);
-
-        if (Number.isNaN(hours)) return value;
-
-        const period = hours >= 12 ? "PM" : "AM";
-
-        hours = hours % 12 || 12;
-
-        return `${String(hours).padStart(2, "0")}:${minute} ${period}`;
-    }
-
-    /*
-    |--------------------------------------------------------------------------
-    | Appointment Summary
-    |--------------------------------------------------------------------------
-    */
-
-    function updateSummary() {
-        const type = getType();
-        const provider = getProvider();
-        const providerOption = provider?.selectedOptions[0];
-
-        if (summaryType) {
-            summaryType.textContent =
-                type === "doctor"
-                    ? "Doctor Consultation"
-                    : type === "service"
-                      ? "Healthcare Service"
-                      : "Not selected";
-        }
-
-        if (summaryProvider) {
-            summaryProvider.textContent = providerOption?.value
-                ? providerOption.textContent.trim()
-                : "Not selected";
-        }
-
-        if (summarySchedule) {
-            const option = scheduleSelect.selectedOptions[0];
-
-            if (option?.value) {
-                const date = formatDate(option.dataset.date);
-                const time = formatTime(option.dataset.time);
-
-                summarySchedule.textContent =
-                    [date, time].filter(Boolean).join(" · ") || "Not selected";
-            } else {
-                summarySchedule.textContent = "Not selected";
-            }
-        }
-
-        if (summaryAmount) {
-            const fee = parseFloat(providerOption?.dataset.fee || 0);
-
-            summaryAmount.textContent =
-                "৳ " +
-                fee.toLocaleString("en-BD", {
-                    minimumFractionDigits: 2,
-                    maximumFractionDigits: 2,
-                });
-        }
-
-        updatePatientSummary();
-    }
-
-    /*
-    |--------------------------------------------------------------------------
-    | Event Listeners
-    |--------------------------------------------------------------------------
-    */
-
-    typeInputs.forEach(function (input) {
-        input.addEventListener("change", updateProviderFields);
-    });
-
-    doctorSelect.addEventListener("change", filterSchedules);
-    serviceSelect.addEventListener("change", filterSchedules);
-    scheduleSelect.addEventListener("change", updateSummary);
+    summaryModule.init();
 
     /*
     |--------------------------------------------------------------------------
@@ -267,7 +105,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     form.addEventListener("submit", function (event) {
         const patientValue = patientSelect.value;
-        const provider = getProvider();
+        const provider = providerModule.getProvider();
 
         const validPatient = /^(user|appointment):\d+$/.test(patientValue);
 
@@ -277,7 +115,7 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        if (!getType()) {
+        if (!providerModule.getType()) {
             event.preventDefault();
             alert("Please select an appointment type.");
             return;
@@ -302,7 +140,9 @@ document.addEventListener("DOMContentLoaded", function () {
     |--------------------------------------------------------------------------
     */
 
-    updatePatient();
-    updateProviderFields();
-    updateSummary();
+    patientModule.updatePatient();
+
+    providerModule.updateProviderFields();
+
+    summaryModule.updateSummary();
 });

@@ -1,21 +1,35 @@
-/* ==========================================
-   PATIENT SELECTOR BASE
-========================================== */
+/* =========================================================
+   APPOINTMENT PATIENT SELECTOR - BASE
+========================================================= */
 
 .appointment-patient-select {
+    --patient-primary: #2563eb;
+    --patient-primary-dark: #1d4ed8;
+    --patient-primary-soft: #eff6ff;
+    --patient-text: #172033;
+    --patient-muted: #8491a5;
+    --patient-border: #e5eaf2;
+    --patient-surface: #ffffff;
+    --patient-shadow: 0 16px 42px rgba(15, 23, 42, 0.12);
+
     position: relative;
-    z-index: 20;
+    z-index: 30;
     width: 100%;
     min-width: 0;
+    font-family: inherit;
+    isolation: isolate;
 }
 
+/* Native select remains available for form submission */
 .appointment-patient-native {
-    display: none !important;
-}
-
-.appointment-patient-native-error {
-    display: block;
-    margin-top: 6px;
-    color: #dc3545;
-    font-size: 10px;
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
 }

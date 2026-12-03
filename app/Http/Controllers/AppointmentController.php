@@ -106,6 +106,41 @@ class AppointmentController extends Controller
             ->orderBy('name')
             ->get();
 
+        $guestPatients = Appointment::query()
+            ->whereNull('user_id')
+            ->where(function ($query) {
+                $query->whereNotNull('phone')
+                    ->orWhereNotNull('email');
+            })
+            ->latest('id')
+            ->get()
+            ->filter(function ($guest) {
+                $phone = trim((string) $guest->phone);
+                $email = trim((string) $guest->email);
+
+                if ($phone === '' && $email === '') {
+                    return false;
+                }
+
+                return !User::query()
+                    ->where(function ($query) use ($phone, $email) {
+                        if ($phone !== '') {
+                            $query->orWhere('phone', $phone);
+                        }
+
+                        if ($email !== '') {
+                            $query->orWhere('email', $email);
+                        }
+                    })
+                    ->exists();
+            })
+            ->unique(function ($guest) {
+                return trim((string) $guest->phone) ?: trim((string) $guest->email);
+            })
+            ->values();
+
+        $defaultPatientImage = asset('uploads/images/default.jpg');
+
         $doctors = Doctor::orderBy('name')->get();
 
         $services = Service::orderBy('title')->get();
@@ -126,6 +161,8 @@ class AppointmentController extends Controller
 
         return view('backend.appointment_section.create', compact(
             'patients',
+            'guestPatients',
+            'defaultPatientImage',
             'doctors',
             'services',
             'doctorSchedules',

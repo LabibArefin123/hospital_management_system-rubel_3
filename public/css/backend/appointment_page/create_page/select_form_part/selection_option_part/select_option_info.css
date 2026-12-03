@@ -1,0 +1,53 @@
+/* =========================================================
+   PATIENT OPTION INFORMATION
+========================================================= */
+
+.appointment-patient-option-info {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    gap: 11px;
+}
+
+/* Patient Avatar */
+
+.appointment-patient-option .appointment-patient-avatar {
+    flex: 0 0 35px;
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+}
+
+/* Patient Details */
+
+.appointment-patient-option-info .appointment-patient-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    gap: 4px;
+}
+
+/* Patient Name */
+
+.appointment-patient-option-name {
+    display: block;
+    overflow: hidden;
+    color: #344054;
+    font-size: 11px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Patient Contact */
+
+.appointment-patient-option-contact {
+    display: block;
+    overflow: hidden;
+    color: #929dab;
+    font-size: 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

@@ -1,0 +1,59 @@
+/* =========================================================
+   PATIENT OPTION STATES & INDICATORS
+========================================================= */
+
+/* Selected Patient Name */
+
+.appointment-patient-option.is-selected .appointment-patient-option-name {
+    color: #0875dc;
+}
+
+/* Patient Type */
+
+.appointment-patient-option-type {
+    flex: 0 0 auto;
+    padding: 5px 8px;
+    border-radius: 20px;
+    background: #eaf3ff;
+    color: #0875dc;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.appointment-patient-option-type.guest {
+    background: #fff5e5;
+    color: #a66b12;
+}
+
+/* Selected Check Icon */
+
+.appointment-patient-option-check {
+    flex: 0 0 auto;
+    color: #0875dc;
+    font-size: 11px;
+    opacity: 0;
+}
+
+.appointment-patient-option.is-selected .appointment-patient-option-check {
+    opacity: 1;
+}
+
+/* Empty State */
+
+.appointment-patient-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    min-height: 115px;
+    gap: 8px;
+    padding: 20px;
+    color: #929dab;
+    font-size: 11px;
+    text-align: center;
+}
+
+.appointment-patient-empty i {
+    color: #b5c0cc;
+    font-size: 22px;
+}

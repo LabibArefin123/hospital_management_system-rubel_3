@@ -1,0 +1,48 @@
+/* =========================================================
+   APPOINTMENT PATIENT SELECTOR - LAYOUT & VALIDATION
+========================================================= */
+
+/* Card overflow and stacking */
+.appointment-patient-card {
+    position: relative;
+    z-index: 25;
+    overflow: visible !important;
+}
+
+.appointment-patient-card .appointment-create-card-body,
+.appointment-patient-card .appointment-field {
+    overflow: visible !important;
+}
+
+.appointment-create-card:has(.appointment-patient-select) {
+    overflow: visible;
+}
+
+.appointment-patient-card:has(.appointment-patient-select.is-open) {
+    z-index: 100;
+}
+
+/* Validation */
+.appointment-patient-native-error {
+    display: block;
+    margin-top: 7px;
+    padding-left: 2px;
+    color: #dc3545;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.appointment-patient-select.is-invalid .appointment-patient-trigger {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.075);
+}
+
+/* Helper text */
+.appointment-patient-card .appointment-field-help {
+    display: block;
+    margin-top: 8px;
+    color: #8b97a8;
+    font-size: 10px;
+    font-weight: 450;
+    line-height: 1.6;
+}

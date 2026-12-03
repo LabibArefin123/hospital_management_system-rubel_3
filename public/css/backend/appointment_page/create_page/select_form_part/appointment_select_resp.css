@@ -1,36 +1,49 @@
-/* ==========================================
-   RESPONSIVE PATIENT SELECTOR
-========================================== */
+/* =========================================================
+   APPOINTMENT PATIENT SELECTOR - RESPONSIVE
+========================================================= */
 
-@media (max-width: 768px) {
-    .appointment-patient-dropdown {
-        max-height: 370px;
+@media (max-width: 575.98px) {
+    .appointment-patient-trigger {
+        min-height: 68px;
+        padding: 11px 12px;
+        gap: 9px;
+        border-radius: 11px;
     }
 
-    .appointment-patient-options {
-        max-height: 300px;
+    .appointment-patient-trigger-content {
+        gap: 10px;
+    }
+
+    .appointment-patient-select .appointment-patient-avatar {
+        flex-basis: 39px;
+        width: 39px;
+        height: 39px;
+        border-radius: 10px;
+    }
+
+    .appointment-patient-name {
+        font-size: 11px;
+    }
+
+    .appointment-patient-contact {
+        font-size: 9px;
+    }
+
+    .appointment-patient-dropdown {
+        max-height: 340px;
+        border-radius: 12px;
+    }
+
+    .appointment-patient-search {
+        margin: 9px 9px 3px;
     }
 }
 
-@media (max-width: 576px) {
-    .appointment-patient-dropdown {
-        max-height: 350px;
-    }
-
-    .appointment-patient-options {
-        max-height: 275px;
-    }
-
-    .appointment-patient-trigger {
-        min-height: 49px;
-    }
-
-    .appointment-patient-option {
-        padding: 8px;
-    }
-
-    .appointment-patient-option-type {
-        padding: 4px 6px;
-        font-size: 8px;
+@media (prefers-reduced-motion: reduce) {
+    .appointment-patient-trigger,
+    .appointment-patient-arrow,
+    .appointment-patient-dropdown,
+    .appointment-patient-search {
+        transition: none !important;
     }
 }
