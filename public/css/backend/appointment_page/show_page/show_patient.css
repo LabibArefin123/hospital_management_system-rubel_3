@@ -1,0 +1,48 @@
+/* ==========================================
+   PATIENT INFORMATION
+========================================== */
+
+.appointment-patient-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 25px;
+}
+
+.appointment-patient-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+}
+
+.appointment-patient-icon {
+    display: flex;
+    flex: 0 0 35px;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 9px;
+    background: #f1f6fc;
+    color: #6483a8;
+    font-size: 13px;
+}
+
+.appointment-patient-content {
+    min-width: 0;
+}
+
+.appointment-patient-content .show-label {
+    margin-bottom: 5px;
+}
+
+.appointment-patient-content .show-value {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 575.98px) {
+    .appointment-patient-grid {
+        grid-template-columns: 1fr;
+        gap: 19px;
+    }
+}

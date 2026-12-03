@@ -1,128 +1,122 @@
-<div class="card shadow-sm border-0 mb-4">
-    <div class="card-header bg-white border-0">
-        <h4 class="font-weight-bold mb-0"><i class="fas fa-file-invoice-dollar text-success mr-2"></i>Appointment &
-            Payment Information</h4>
+<div class="card mb-4">
+    <div class="card-header">
+        <h4 class="show-section-title">
+            <i class="fas fa-file-invoice-dollar"></i>
+            Appointment & Payment Information
+        </h4>
     </div>
+
     <div class="card-body">
-        <div class="row">
-            <div class="col-md-4 mb-4">
-                <div class="p-3 bg-light rounded h-100">
-                    <small class="text-muted d-block mb-1">Appointment Date</small>
-                    <strong><i
-                            class="fas fa-calendar text-primary mr-1"></i>{{ \Carbon\Carbon::parse($appointment->appointment_date)->format('d M Y') }}</strong>
-                </div>
-            </div>
-            <div class="col-md-4 mb-4">
-                <div class="p-3 bg-light rounded h-100">
-                    <small class="text-muted d-block mb-1">Appointment Time</small>
-                    <strong><i
-                            class="fas fa-clock text-info mr-1"></i>{{ \Carbon\Carbon::parse($appointment->appointment_time)->format('h:i A') }}</strong>
-                </div>
-            </div>
-            <div class="col-md-4 mb-4">
-                <div class="p-3 bg-light rounded h-100">
-                    <small class="text-muted d-block mb-1">Appointment Type</small>
-                    @if ($appointment->type === 'doctor')
-                        <strong><i class="fas fa-user-md text-primary mr-1"></i>Doctor Consultation</strong>
-                    @else
-                        <strong><i class="fas fa-notes-medical text-info mr-1"></i>Service</strong>
-                    @endif
-                </div>
-            </div>
-            <div class="col-md-4 mb-3">
-                <small class="text-muted d-block">
-                    Payment Method
-                </small>
+        {{-- PAYMENT SUMMARY --}}
+        <div class="appointment-payment-summary">
+            <div class="appointment-payment-summary-item">
+                <span class="show-label">Appointment Date</span>
+                <strong class="show-value">
+                    <i class="far fa-calendar-alt text-primary mr-1"></i>
 
-                @if ($payment)
-                    <strong>
-                        {{ ucfirst($payment->payment_method) }}
-                    </strong>
-                @elseif ($appointment->payment_method)
-                    <strong>
-                        {{ ucfirst($appointment->payment_method) }}
-                    </strong>
-                @else
-                    <strong>
-                        N/A
-                    </strong>
-                @endif
-            </div>
-
-            <div class="col-md-4 mb-3">
-                <small class="text-muted d-block">
-                    Amount
-                </small>
-
-                <strong class="text-success">
-                    ৳ {{ number_format($appointment->amount ?? 0, 2) }}
+                    {{ $appointment->appointment_date
+                        ? \Carbon\Carbon::parse($appointment->appointment_date)->format('d M Y')
+                        : 'N/A' }}
                 </strong>
             </div>
 
-            <div class="col-md-4 mb-3">
-                <small class="text-muted d-block">
-                    Status
-                </small>
+            <div class="appointment-payment-summary-item">
+                <span class="show-label">Appointment Time</span>
+                <strong class="show-value">
+                    <i class="far fa-clock text-info mr-1"></i>
 
-                @if ($appointment->status === 'confirmed')
-                    <span class="badge badge-success px-3 py-2">
-                        Confirmed
-                    </span>
-                @elseif($appointment->status === 'cancelled')
-                    <span class="badge badge-danger px-3 py-2">
-                        Cancelled
-                    </span>
-                @elseif($appointment->status === 'completed')
-                    <span class="badge badge-primary px-3 py-2">
-                        Completed
-                    </span>
-                @else
-                    <span class="badge badge-warning px-3 py-2">
-                        Pending
-                    </span>
-                @endif
+                    {{ $appointment->appointment_time
+                        ? \Carbon\Carbon::parse($appointment->appointment_time)->format('h:i A')
+                        : 'N/A' }}
+                </strong>
+            </div>
+
+            <div class="appointment-payment-summary-item amount-summary">
+                <span class="show-label">Total Amount</span>
+                <strong class="show-value"> ৳ {{ number_format($appointment->amount ?? 0, 2) }}</strong>
+            </div>
+
+        </div>
+
+        <div class="show-divider"></div>
+
+        {{-- PAYMENT DETAILS --}}
+        <div class="appointment-payment-details">
+            <div>
+                <span class="show-label">Appointment Type</span>
+                <strong class="show-value">
+                    @if ($appointment->type === 'doctor')
+                        <span class="appointment-payment-method">
+                            <i class="fas fa-user-md"></i>
+                            Doctor Consultation
+                        </span>
+                    @else
+                        <span class="appointment-payment-method">
+                            <i class="fas fa-notes-medical"></i>
+                            Service
+                        </span>
+                    @endif
+                </strong>
+            </div>
+
+            <div>
+                <span class="show-label">Payment Method</span>
+                <strong class="show-value">
+                    {{ $payment?->payment_method
+                        ? ucfirst($payment->payment_method)
+                        : ($appointment->payment_method
+                            ? ucfirst($appointment->payment_method)
+                            : 'N/A') }}
+                </strong>
+            </div>
+
+            <div>
+                <span class="show-label">Appointment Status</span>
+                @php
+                    $paymentStatusClasses = [
+                        'confirmed' => 'status-confirmed',
+                        'completed' => 'status-completed',
+                        'cancelled' => 'status-cancelled',
+                        'pending' => 'status-pending',
+                    ];
+
+                    $paymentStatusClass = $paymentStatusClasses[$appointment->status] ?? 'status-pending';
+                @endphp
+
+                <span class="appointment-show-badge {{ $paymentStatusClass }}">
+                    {{ ucfirst($appointment->status ?? 'Pending') }}
+                </span>
             </div>
 
             @if ($appointment->status === 'confirmed')
-
-                <div class="col-md-4 mb-3">
-                    <small class="text-muted d-block">
-                        Transaction ID
-                    </small>
-
-                    <strong>
-                        {{ $payment->transaction_id ?? 'N/A' }}
+                <div>
+                    <span class="show-label">Transaction ID</span>
+                    <strong class="show-value appointment-payment-transaction">
+                        {{ $payment?->transaction_id ?? 'N/A' }}
                     </strong>
                 </div>
 
-                <div class="col-md-4 mb-3">
-                    <small class="text-muted d-block">
-                        Reference ID
-                    </small>
-
-                    <strong>
-                        {{ $payment->payment_reference ?? 'N/A' }}
+                <div>
+                    <span class="show-label">Reference ID</span>
+                    <strong class="show-value appointment-payment-transaction">
+                        {{ $payment?->payment_reference ?? 'N/A' }}
                     </strong>
                 </div>
 
-                <div class="col-md-4 mb-3">
-                    <small class="text-muted d-block">
-                        Payment Type
-                    </small>
-
+                <div>
+                    <span class="show-label">Payment Type</span>
                     @if ($payment)
-                        <strong class="text-success">
-                            <i class="fas fa-mobile-alt mr-1"></i>
-                            {{ ucfirst($payment->payment_method) }}
+                        <strong class="show-value appointment-payment-method">
+                            <i class="fas fa-mobile-alt"></i>
+                            {{ ucfirst($payment->payment_method ?? 'Online Payment') }}
                         </strong>
                     @else
-                        <strong class="text-primary">
+                        <strong class="show-value appointment-payment-cash">
                             <i class="fas fa-money-bill-wave mr-1"></i>
                             Cash Received
                         </strong>
                     @endif
                 </div>
-
             @endif
         </div>
     </div>

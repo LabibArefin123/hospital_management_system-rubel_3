@@ -1,0 +1,123 @@
+/* =========================================================
+   02. SUMMARY DETAILS & PAYMENT
+========================================================= */
+
+/* Summary Body */
+
+.appointment-summary-body {
+    padding: 19px;
+}
+
+/* Summary Information Row */
+
+.appointment-summary-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    margin-bottom: 17px;
+}
+
+/* Row Labels & Fee Label */
+
+.appointment-summary-row span,
+.appointment-summary-fee > span {
+    color: #929dab;
+
+    font-size: 9px;
+    font-weight: 600;
+
+    text-transform: uppercase;
+    letter-spacing: 0.35px;
+}
+
+/* Row Values */
+
+.appointment-summary-row strong {
+    overflow-wrap: anywhere;
+
+    color: #344054;
+
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+/* Divider */
+
+.appointment-summary-divider {
+    height: 1px;
+
+    margin: 18px 0;
+
+    background: #edf0f4;
+}
+
+/* Consultation Fee */
+
+.appointment-summary-fee {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.appointment-summary-fee strong {
+    color: #168451;
+
+    font-size: 19px;
+    font-weight: 800;
+
+    white-space: nowrap;
+}
+
+/* Appointment Status */
+
+.appointment-summary-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    margin-top: 20px;
+    padding: 7px 11px;
+
+    border-radius: 20px;
+
+    background: #fff5df;
+    color: #a66d0c;
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* Status Indicator */
+
+.appointment-summary-status-dot {
+    width: 7px;
+    height: 7px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #e2a12c;
+}
+
+/* Payment Information */
+
+.appointment-summary-payment {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: 12px;
+
+    color: #64748b;
+
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.appointment-summary-payment i {
+    color: #168451;
+}

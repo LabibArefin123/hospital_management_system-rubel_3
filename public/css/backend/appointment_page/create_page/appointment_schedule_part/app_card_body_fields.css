@@ -1,0 +1,49 @@
+
+/* =========================================================
+   02. APPOINTMENT CARD BODY & FIELDS
+========================================================= */
+
+.appointment-create-card-body {
+    padding: 24px;
+}
+
+/* Field Wrapper */
+
+.appointment-field {
+    position: relative;
+    min-width: 0;
+    margin-bottom: 22px;
+}
+
+.appointment-field:last-child {
+    margin-bottom: 0;
+}
+
+/* Field Label */
+
+.appointment-field > label {
+    display: block;
+
+    margin-bottom: 9px;
+
+    color: #344054;
+
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+/* Required Indicator */
+
+.appointment-field > label span {
+    color: #e5484d;
+
+    font-size: 13px;
+    font-weight: 800;
+}
+
+/* Provider Field */
+
+.appointment-provider-field {
+    min-width: 0;
+}

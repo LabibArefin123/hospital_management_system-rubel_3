@@ -1,0 +1,134 @@
+/* ==========================================
+   DOCTOR / SERVICE INFORMATION
+========================================== */
+
+.appointment-provider-profile {
+    display: flex;
+    align-items: flex-start;
+    gap: 23px;
+}
+
+.appointment-provider-image {
+    flex: 0 0 145px;
+    width: 145px;
+    height: 145px;
+    overflow: hidden;
+    border: 4px solid #f1f5fa;
+    border-radius: 13px;
+    background: #f4f7fb;
+}
+
+.appointment-provider-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.appointment-provider-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.appointment-provider-name {
+    margin: 0 0 9px;
+    color: #26364a;
+    font-size: 19px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.appointment-provider-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 11px;
+    border-radius: 6px;
+    background: #eaf3ff;
+    color: #0875dc;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.appointment-provider-tag.service-tag {
+    background: #e9f8fc;
+    color: #13849d;
+}
+
+.appointment-provider-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 22px;
+    margin-top: 22px;
+}
+
+.appointment-provider-description {
+    margin-top: 20px;
+    padding: 15px;
+    border: 1px solid #edf0f4;
+    border-radius: 9px;
+    background: #fafbfd;
+}
+
+.appointment-provider-description p {
+    margin: 7px 0 0;
+    color: #667085;
+    font-size: 11px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.appointment-provider-instructions {
+    margin-top: 17px;
+}
+
+.appointment-provider-instructions ul {
+    margin: 9px 0 0;
+    padding-left: 19px;
+    color: #667085;
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+.appointment-provider-fee {
+    color: #168451;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.appointment-provider-empty {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid #f2dfb0;
+    border-radius: 9px;
+    background: #fffaf0;
+    color: #946b18;
+    font-size: 11px;
+}
+
+.appointment-provider-empty i {
+    font-size: 17px;
+}
+
+@media (max-width: 575.98px) {
+    .appointment-provider-profile {
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .appointment-provider-details {
+        width: 100%;
+    }
+
+    .appointment-provider-info-grid {
+        text-align: left;
+    }
+}
+
+@media (max-width: 380px) {
+    .appointment-provider-info-grid {
+        grid-template-columns: 1fr;
+    }
+}

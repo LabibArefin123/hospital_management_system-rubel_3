@@ -1,0 +1,154 @@
+/* ==========================================
+   APPOINTMENT OVERVIEW
+========================================== */
+
+.appointment-overview-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(120deg, #fff 0%, #f8fbff 100%);
+}
+
+.appointment-overview-card::after {
+    position: absolute;
+    top: -65px;
+    right: -45px;
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background: rgba(8, 117, 220, 0.035);
+    content: "";
+    pointer-events: none;
+}
+
+.appointment-overview-card .card-body {
+    position: relative;
+    z-index: 1;
+    padding: 25px;
+}
+
+.appointment-overview-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.appointment-overview-patient {
+    min-width: 0;
+}
+
+.appointment-overview-id {
+    display: inline-block;
+    margin-bottom: 9px;
+    color: #98a2b3;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+.appointment-overview-patient h2 {
+    margin: 0 0 13px;
+    color: #26364a;
+    font-size: 23px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.appointment-overview-badges {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.appointment-show-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 11px;
+    border-radius: 6px;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.appointment-show-badge.type-doctor {
+    background: #eaf3ff;
+    color: #0875dc;
+}
+
+.appointment-show-badge.type-service {
+    background: #e9f8fc;
+    color: #13849d;
+}
+
+.appointment-show-badge.status-confirmed {
+    background: #e8f7ef;
+    color: #168451;
+}
+
+.appointment-show-badge.status-completed {
+    background: #eaf0ff;
+    color: #465fba;
+}
+
+.appointment-show-badge.status-cancelled {
+    background: #fff0f0;
+    color: #dc3545;
+}
+
+.appointment-show-badge.status-pending {
+    background: #fff7e5;
+    color: #b7791f;
+}
+
+.appointment-overview-schedule {
+    min-width: 190px;
+    padding: 16px 19px;
+    border: 1px solid #e7edf5;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.85);
+}
+
+.appointment-overview-schedule-label {
+    display: block;
+    margin-bottom: 7px;
+    color: #98a2b3;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.appointment-overview-date {
+    display: block;
+    color: #26364a;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.appointment-overview-time {
+    display: block;
+    margin-top: 7px;
+    color: #0875dc;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+@media (max-width: 767.98px) {
+    .appointment-overview-main {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .appointment-overview-schedule {
+        min-width: 0;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .appointment-overview-card .card-body {
+        padding: 19px;
+    }
+
+    .appointment-overview-patient h2 {
+        font-size: 20px;
+    }
+}

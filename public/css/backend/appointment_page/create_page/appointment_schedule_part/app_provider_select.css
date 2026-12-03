@@ -1,0 +1,99 @@
+
+/* =========================================================
+   04. PROVIDER INPUT & SELECT
+========================================================= */
+
+/* Input Wrapper */
+
+.appointment-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+}
+
+/* Input Icon */
+
+.appointment-input-wrapper > i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+
+    z-index: 2;
+
+    color: #8b98a9;
+
+    font-size: 13px;
+
+    pointer-events: none;
+    transform: translateY(-50%);
+}
+
+/* Select Input */
+
+.appointment-input-wrapper select {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    height: 46px;
+
+    padding: 0 38px 0 42px;
+
+    color: #344054;
+    background-color: #ffffff;
+
+    border: 1px solid #dfe5ed;
+    border-radius: 9px;
+
+    outline: none;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 550;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+/* Hover */
+
+.appointment-input-wrapper select:hover {
+    border-color: #b8c8da;
+}
+
+/* Focus */
+
+.appointment-input-wrapper select:focus {
+    border-color: #3787dc;
+
+    box-shadow: 0 0 0 3px rgba(55, 135, 220, 0.11);
+
+    background-color: #ffffff;
+}
+
+/* Disabled */
+
+.appointment-input-wrapper select:disabled {
+    color: #98a2b3;
+    background: #f4f6f9;
+
+    cursor: not-allowed;
+}
+
+/* Native Options */
+
+.appointment-input-wrapper select option {
+    padding: 10px;
+
+    color: #344054;
+    background: #ffffff;
+
+    font-size: 12px;
+}

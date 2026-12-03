@@ -1,0 +1,71 @@
+/* =========================================================
+   01. SUMMARY CARD & HEADER
+========================================================= */
+
+/* Main Card */
+
+.appointment-create-summary {
+    position: sticky;
+    top: 20px;
+    overflow: hidden;
+
+    border: 1px solid #e8edf3;
+    border-radius: 13px;
+
+    background: #ffffff;
+
+    box-shadow: 0 3px 14px rgba(28, 43, 61, 0.045);
+}
+
+/* Summary Header */
+
+.appointment-summary-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 19px;
+
+    border-bottom: 1px solid #edf0f4;
+}
+
+/* Header Icon */
+
+.appointment-summary-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 41px;
+    height: 41px;
+
+    border-radius: 10px;
+
+    background: #eaf3ff;
+    color: #0875dc;
+
+    font-size: 16px;
+}
+
+/* Header Title */
+
+.appointment-summary-header h3 {
+    margin: 0;
+
+    color: #263448;
+
+    font-size: 13px;
+    font-weight: 750;
+}
+
+/* Header Description */
+
+.appointment-summary-header p {
+    margin: 4px 0 0;
+
+    color: #929dab;
+
+    font-size: 9px;
+}

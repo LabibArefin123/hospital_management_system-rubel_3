@@ -1,0 +1,102 @@
+/* ==========================================
+   APPOINTMENT TYPE SELECTION
+========================================== */
+
+.appointment-type-selection {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.appointment-type-option {
+    position: relative;
+    display: block;
+    margin: 0;
+    cursor: pointer;
+}
+
+/* Hide Default Radio */
+
+.appointment-type-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Option Content */
+
+.appointment-type-option-content {
+    display: flex;
+    min-height: 91px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 5px;
+    padding: 13px 15px;
+    border: 1px solid #e5eaf0;
+    border-radius: 9px;
+    background: #fff;
+    transition: all 0.2s ease;
+}
+
+/* Icon */
+
+.appointment-type-option-content i {
+    margin-bottom: 3px;
+    color: #8d9aaa;
+    font-size: 17px;
+}
+
+/* Title */
+
+.appointment-type-option-content strong {
+    color: #344054;
+    font-size: 11px;
+}
+
+/* Description */
+
+.appointment-type-option-content small {
+    color: #929dab;
+    font-size: 9px;
+    font-weight: 400;
+}
+
+/* Selected State */
+
+.appointment-type-option input:checked + .appointment-type-option-content {
+    border-color: #78afe8;
+    background: #f3f8ff;
+    box-shadow: 0 0 0 2px rgba(8, 117, 220, 0.06);
+}
+
+.appointment-type-option input:checked + .appointment-type-option-content i {
+    color: #0875dc;
+}
+
+/* Keyboard Accessibility */
+
+.appointment-type-option
+    input:focus-visible
+    + .appointment-type-option-content {
+    outline: 3px solid rgba(8, 117, 220, 0.15);
+    outline-offset: 2px;
+}
+
+/* Hover */
+
+.appointment-type-option:hover .appointment-type-option-content {
+    border-color: #b7d4f3;
+}
+
+/* Responsive */
+
+@media (max-width: 575.98px) {
+    .appointment-type-selection {
+        grid-template-columns: 1fr;
+    }
+
+    .appointment-type-option-content {
+        min-height: 78px;
+    }
+}

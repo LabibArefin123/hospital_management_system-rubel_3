@@ -1,0 +1,52 @@
+/* ==========================================
+   APPOINTMENT PROVIDER FIELD
+========================================== */
+
+.appointment-provider-field {
+    margin-top: 19px;
+}
+
+/* ==========================================
+   CASH PAYMENT NOTICE
+========================================== */
+
+.appointment-cash-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 14px;
+    border: 1px solid #dcefe6;
+    border-radius: 9px;
+    background: #f1faf5;
+}
+
+/* Notice Icon */
+
+.appointment-cash-notice-icon {
+    display: flex;
+    flex: 0 0 34px;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: #dcf3e7;
+    color: #168451;
+}
+
+/* Notice Title */
+
+.appointment-cash-notice strong {
+    color: #286b4a;
+    font-size: 11px;
+}
+
+/* Notice Description */
+
+.appointment-cash-notice p {
+    margin: 5px 0 0;
+    color: #6e9480;
+    font-size: 9px;
+    line-height: 1.6;
+}

@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="{{ asset('css/backend/appointment_page/create_page/create_form.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/appointment_page/create_page/create_summary.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/appointment_page/create_page/create_responsive.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/appointment_page/create_page/create_appointment_section.css') }}">
     {{-- <link rel="stylesheet" href="{{ asset('css/backend/appointment_page/create_page/appointment_select_form.css') }}"> --}}
 @stop
 

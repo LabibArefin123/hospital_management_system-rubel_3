@@ -1,0 +1,22 @@
+/* ==========================================
+   APPOINTMENT PAYMENT NOTICE
+========================================== */
+
+.appointment-edit-payment-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 19px;
+    padding: 13px 14px;
+    border: 1px solid #dcefe6;
+    border-radius: 9px;
+    background: #f1faf5;
+    color: #548169;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.appointment-edit-payment-notice i {
+    margin-top: 2px;
+    color: #168451;
+}

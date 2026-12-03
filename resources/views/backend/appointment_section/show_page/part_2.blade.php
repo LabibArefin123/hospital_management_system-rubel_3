@@ -1,29 +1,82 @@
-<div class="card shadow-sm border-0 mb-4">
-    <div class="card-header bg-white border-0">
-        <h4 class="font-weight-bold mb-0"><i class="fas fa-user text-primary mr-2"></i>Patient Information</h4>
+<div class="card mb-4">
+
+    <div class="card-header">
+        <h4 class="show-section-title">
+            <i class="fas fa-user"></i>
+            Patient Information
+        </h4>
     </div>
+
     <div class="card-body">
-        <div class="row">
-            <div class="col-md-6 mb-3">
-                <small class="text-muted d-block">Full Name</small>
-                <strong>{{ $appointment->name ?? 'N/A' }}</strong>
+
+        <div class="appointment-patient-grid">
+
+            <div class="appointment-patient-item">
+                <div class="appointment-patient-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+
+                <div class="appointment-patient-content">
+                    <span class="show-label">Full Name</span>
+                    <strong class="show-value">
+                        {{ $appointment->name ?? 'N/A' }}
+                    </strong>
+                </div>
             </div>
-            <div class="col-md-3 mb-3">
-                <small class="text-muted d-block">Age</small>
-                <strong>{{ $appointment->age ?? 'N/A' }} Years</strong>
+
+            <div class="appointment-patient-item">
+                <div class="appointment-patient-icon">
+                    <i class="fas fa-birthday-cake"></i>
+                </div>
+
+                <div class="appointment-patient-content">
+                    <span class="show-label">Age</span>
+                    <strong class="show-value">
+                        {{ $appointment->age !== null ? $appointment->age . ' Years' : 'N/A' }}
+                    </strong>
+                </div>
             </div>
-            <div class="col-md-3 mb-3">
-                <small class="text-muted d-block">Gender</small>
-                <strong>{{ $appointment->gender ?? 'N/A' }}</strong>
+
+            <div class="appointment-patient-item">
+                <div class="appointment-patient-icon">
+                    <i class="fas fa-venus-mars"></i>
+                </div>
+
+                <div class="appointment-patient-content">
+                    <span class="show-label">Gender</span>
+                    <strong class="show-value">
+                        {{ $appointment->gender ?? 'N/A' }}
+                    </strong>
+                </div>
             </div>
-            <div class="col-md-6 mb-3">
-                <small class="text-muted d-block">Mobile Number</small>
-                <strong><i class="fas fa-phone-alt text-success mr-1"></i>{{ $appointment->phone ?? 'N/A' }}</strong>
+
+            <div class="appointment-patient-item">
+                <div class="appointment-patient-icon">
+                    <i class="fas fa-phone-alt"></i>
+                </div>
+
+                <div class="appointment-patient-content">
+                    <span class="show-label">Mobile Number</span>
+                    <strong class="show-value">
+                        {{ $appointment->phone ?? 'N/A' }}
+                    </strong>
+                </div>
             </div>
-            <div class="col-md-6 mb-3">
-                <small class="text-muted d-block">Email</small>
-                <strong><i class="fas fa-envelope text-info mr-1"></i>{{ $appointment->email ?? 'No Email' }}</strong>
+
+            <div class="appointment-patient-item">
+                <div class="appointment-patient-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+
+                <div class="appointment-patient-content">
+                    <span class="show-label">Email Address</span>
+                    <strong class="show-value">
+                        {{ $appointment->email ?? 'No Email' }}
+                    </strong>
+                </div>
             </div>
+
         </div>
+
     </div>
 </div>

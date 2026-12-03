@@ -1,0 +1,23 @@
+/* =========================================================
+   03. SUMMARY FOOTER
+========================================================= */
+
+.appointment-summary-footer {
+    padding: 13px 17px;
+
+    border-top: 1px solid #edf0f4;
+
+    background: #f8fafc;
+    color: #8793a1;
+
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+/* Footer Icon */
+
+.appointment-summary-footer i {
+    margin-right: 5px;
+
+    color: #168451;
+}

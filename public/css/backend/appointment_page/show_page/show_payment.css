@@ -1,0 +1,78 @@
+/* ==========================================
+   APPOINTMENT PAYMENT INFORMATION
+========================================== */
+
+.appointment-payment-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+    margin-bottom: 23px;
+}
+
+.appointment-payment-summary-item {
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid #e9edf3;
+    border-radius: 9px;
+    background: #fafbfd;
+}
+
+.appointment-payment-summary-item .show-label {
+    margin-bottom: 8px;
+}
+
+.appointment-payment-summary-item .show-value {
+    font-size: 12px;
+}
+
+.appointment-payment-summary-item.amount-summary {
+    border-color: #dcefe6;
+    background: #f1faf5;
+}
+
+.appointment-payment-summary-item.amount-summary .show-value {
+    color: #168451;
+    font-size: 17px;
+}
+
+.appointment-payment-details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 21px 20px;
+}
+
+.appointment-payment-method {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.appointment-payment-method i {
+    color: #0875dc;
+}
+
+.appointment-payment-cash {
+    color: #168451;
+}
+
+.appointment-payment-transaction {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+@media (max-width: 767.98px) {
+    .appointment-payment-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .appointment-payment-details {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 420px) {
+    .appointment-payment-summary,
+    .appointment-payment-details {
+        grid-template-columns: 1fr;
+    }
+}

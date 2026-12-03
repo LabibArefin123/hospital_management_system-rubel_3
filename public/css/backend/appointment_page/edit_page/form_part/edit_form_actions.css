@@ -1,0 +1,71 @@
+/* ==========================================
+   APPOINTMENT FORM ACTIONS
+========================================== */
+
+.appointment-create-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 25px;
+    padding: 17px 20px;
+    border: 1px solid #e8edf3;
+    border-radius: 11px;
+    background: #fff;
+}
+
+.appointment-create-cancel-btn,
+.appointment-create-submit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 18px;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.appointment-create-cancel-btn {
+    border: 1px solid #e2e8ef;
+    color: #667085;
+    background: #fff;
+}
+
+.appointment-create-cancel-btn:hover {
+    color: #344054;
+    background: #f7f9fc;
+}
+
+.appointment-create-submit-btn {
+    border: 0;
+    color: #fff;
+    background: #0875dc;
+    box-shadow: 0 4px 10px rgba(8, 117, 220, 0.16);
+}
+
+.appointment-create-submit-btn:hover {
+    color: #fff;
+    background: #0564bd;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 13px rgba(8, 117, 220, 0.2);
+}
+
+/* Responsive */
+
+@media (max-width: 575.98px) {
+    .appointment-create-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        padding: 14px;
+    }
+
+    .appointment-create-cancel-btn,
+    .appointment-create-submit-btn {
+        width: 100%;
+    }
+}

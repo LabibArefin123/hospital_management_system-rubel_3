@@ -1,0 +1,27 @@
+/* ==========================================
+   APPOINTMENT FORM GRID
+========================================== */
+
+.appointment-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 17px;
+}
+
+/* Full Width Field */
+
+.appointment-field-full {
+    grid-column: 1 / -1;
+}
+
+/* Responsive */
+
+@media (max-width: 575.98px) {
+    .appointment-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .appointment-field-full {
+        grid-column: auto;
+    }
+}

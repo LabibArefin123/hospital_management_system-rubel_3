@@ -1,0 +1,72 @@
+/* ==========================================
+   APPOINTMENT CREATE FORM ACTIONS
+========================================== */
+
+.appointment-create-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 5px;
+}
+
+/* Shared Button Styles */
+
+.appointment-cancel-btn,
+.appointment-submit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 17px;
+    border: 0;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Cancel Button */
+
+.appointment-cancel-btn {
+    border: 1px solid #e3e8ee;
+    color: #667085;
+    background: #fff;
+}
+
+.appointment-cancel-btn:hover {
+    color: #344054;
+    background: #f7f9fc;
+}
+
+/* Submit Button */
+
+.appointment-submit-btn {
+    color: #fff;
+    background: #0875dc;
+    box-shadow: 0 4px 10px rgba(8, 117, 220, 0.16);
+}
+
+.appointment-submit-btn:hover {
+    color: #fff;
+    background: #0564bd;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 13px rgba(8, 117, 220, 0.2);
+}
+
+/* Responsive */
+
+@media (max-width: 575.98px) {
+    .appointment-create-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .appointment-cancel-btn,
+    .appointment-submit-btn {
+        width: 100%;
+    }
+}

@@ -1,0 +1,72 @@
+/* ==========================================
+   APPOINTMENT TYPE OPTIONS
+========================================== */
+
+.appointment-edit-type-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.appointment-edit-type-option {
+    position: relative;
+    display: block;
+    margin: 0;
+    cursor: pointer;
+}
+
+.appointment-edit-type-option input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.appointment-edit-type-option > span {
+    display: flex;
+    min-height: 62px;
+    align-items: center;
+    gap: 11px;
+    padding: 13px 15px;
+    border: 1px solid #e5eaf0;
+    border-radius: 9px;
+    background: #fff;
+    color: #526174;
+    font-size: 11px;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.appointment-edit-type-option > span i {
+    color: #91a0b1;
+    font-size: 17px;
+}
+
+.appointment-edit-type-option:hover > span {
+    border-color: #b7d4f3;
+    background: #f8fbff;
+}
+
+.appointment-edit-type-option input:checked + span {
+    border-color: #78afe8;
+    background: #f1f7ff;
+    color: #0875dc;
+    box-shadow: 0 0 0 2px rgba(8, 117, 220, 0.06);
+}
+
+.appointment-edit-type-option input:checked + span i {
+    color: #0875dc;
+}
+
+.appointment-edit-type-option input:focus-visible + span {
+    outline: 3px solid rgba(8, 117, 220, 0.15);
+}
+
+/* Responsive */
+
+@media (max-width: 575.98px) {
+    .appointment-edit-type-options {
+        grid-template-columns: 1fr;
+    }
+}

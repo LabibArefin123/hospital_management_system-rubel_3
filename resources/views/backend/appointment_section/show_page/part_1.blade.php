@@ -1,35 +1,67 @@
-<div class="card shadow-sm border-0 mb-4">
+<div class="card appointment-overview-card mb-4">
     <div class="card-body">
-        <div class="d-flex justify-content-between align-items-center flex-wrap">
-            <div>
-                <small class="text-muted d-block mb-1">Appointment #{{ $appointment->id }}</small>
-                <h3 class="font-weight-bold mb-2">{{ $appointment->name }}</h3>
-                <div class="d-flex flex-wrap align-items-center">
+        <div class="appointment-overview-main">
+
+            <div class="appointment-overview-patient">
+                <span class="appointment-overview-id">
+                    APPOINTMENT #{{ $appointment->id }}
+                </span>
+
+                <h2>{{ $appointment->name ?? 'Unknown Patient' }}</h2>
+
+                <div class="appointment-overview-badges">
+
                     @if ($appointment->type === 'doctor')
-                        <span class="badge badge-primary px-3 py-2 mr-2"><i class="fas fa-user-md mr-1"></i>Doctor
-                            Consultation</span>
+                        <span class="appointment-show-badge type-doctor">
+                            <i class="fas fa-user-md"></i>
+                            Doctor Consultation
+                        </span>
                     @else
-                        <span class="badge badge-info px-3 py-2 mr-2"><i class="fas fa-notes-medical mr-1"></i>Service
-                            Appointment</span>
+                        <span class="appointment-show-badge type-service">
+                            <i class="fas fa-notes-medical"></i>
+                            Service Appointment
+                        </span>
                     @endif
-                    @if ($appointment->status === 'confirmed')
-                        <span class="badge badge-success px-3 py-2">Confirmed</span>
-                    @elseif($appointment->status === 'cancelled')
-                        <span class="badge badge-danger px-3 py-2">Cancelled</span>
-                    @elseif($appointment->status === 'completed')
-                        <span class="badge badge-success px-3 py-2">Completed</span>
-                    @else
-                        <span class="badge badge-warning px-3 py-2">Pending</span>
-                    @endif
+
+                    @php
+                        $statusClasses = [
+                            'confirmed' => 'status-confirmed',
+                            'completed' => 'status-completed',
+                            'cancelled' => 'status-cancelled',
+                            'pending' => 'status-pending',
+                        ];
+
+                        $statusClass = $statusClasses[$appointment->status] ?? 'status-pending';
+                    @endphp
+
+                    <span class="appointment-show-badge {{ $statusClass }}">
+                        <i class="fas fa-circle" style="font-size: 6px;"></i>
+                        {{ ucfirst($appointment->status ?? 'Pending') }}
+                    </span>
+
                 </div>
             </div>
-            <div class="text-md-right mt-3 mt-md-0">
-                <small class="text-muted d-block">Appointment Date</small>
-                <h5 class="font-weight-bold mb-1">
-                    {{ \Carbon\Carbon::parse($appointment->appointment_date)->format('d M Y') }}</h5>
-                <span class="text-muted"><i
-                        class="fas fa-clock mr-1"></i>{{ \Carbon\Carbon::parse($appointment->appointment_time)->format('h:i A') }}</span>
+
+            <div class="appointment-overview-schedule">
+                <span class="appointment-overview-schedule-label">
+                    <i class="far fa-calendar-alt mr-1"></i>
+                    Scheduled Appointment
+                </span>
+
+                <strong class="appointment-overview-date">
+                    {{ $appointment->appointment_date
+                        ? \Carbon\Carbon::parse($appointment->appointment_date)->format('d M Y')
+                        : 'N/A' }}
+                </strong>
+
+                <span class="appointment-overview-time">
+                    <i class="far fa-clock mr-1"></i>
+                    {{ $appointment->appointment_time
+                        ? \Carbon\Carbon::parse($appointment->appointment_time)->format('h:i A')
+                        : 'N/A' }}
+                </span>
             </div>
+
         </div>
     </div>
 </div>

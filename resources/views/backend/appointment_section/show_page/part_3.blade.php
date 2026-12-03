@@ -1,100 +1,118 @@
-<div class="card shadow-sm border-0 mb-4">
-    <div class="card-header bg-white border-0">
-        @if ($appointment->type === 'doctor')
-            <h4 class="font-weight-bold mb-0">
-                <i class="fas fa-user-md text-primary mr-2"></i>
+<div class="card mb-4">
+    <div class="card-header">
+        <h4 class="show-section-title">
+            @if ($appointment->type === 'doctor')
+                <i class="fas fa-user-md"></i>
                 Doctor Information
-            </h4>
-        @else
-            <h4 class="font-weight-bold mb-0">
-                <i class="fas fa-notes-medical text-info mr-2"></i>
+            @else
+                <i class="fas fa-notes-medical"></i>
                 Service Information
-            </h4>
-        @endif
+            @endif
+        </h4>
     </div>
 
     <div class="card-body">
+        {{-- DOCTOR INFORMATION --}}
         @if ($appointment->type === 'doctor')
             @if ($doctor)
-                <div class="row align-items-center">
-                    <div class="col-md-3 text-center mb-3 mb-md-0">
-                        <img src="{{ asset($doctor->image ?: 'uploads/images/default.jpg') }}" alt="{{ $doctor->name }}"
-                            class="rounded-circle shadow-sm" style="width:140px;height:140px;object-fit:cover;">
+                <div class="appointment-provider-profile">
+                    <div class="appointment-provider-image">
+                        <img src="{{ asset($doctor->image ?: 'uploads/images/default.jpg') }}" alt="{{ $doctor->name }}">
                     </div>
-                    <div class="col-md-9">
-                        <h3 class="font-weight-bold text-primary mb-1">
-                            {{ $doctor->name }}
-                        </h3>
-                        <span class="badge badge-info px-3 py-2 mb-3">
-                            {{ $doctor->speciality ?? 'No Speciality' }}
+
+                    <div class="appointment-provider-details">
+                        <h3 class="appointment-provider-name">    {{ $doctor->name }} </h3>
+
+                        <span class="appointment-provider-tag">
+                            <i class="fas fa-stethoscope mr-1"></i>
+                            {{ $doctor->speciality ?? 'General Practitioner' }}
                         </span>
-                        <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <small class="text-muted d-block">Qualification</small>
-                                <strong>{{ $doctor->qualification ?? 'N/A' }}</strong>
+
+                        <div class="appointment-provider-info-grid">
+
+                            <div>
+                                <span class="show-label">Qualification</span>
+                                <strong class="show-value"> {{ $doctor->qualification ?? 'N/A' }}</strong>
                             </div>
 
-                            <div class="col-md-6 mb-3">
-                                <small class="text-muted d-block">Experience</small>
-                                <strong>{{ $doctor->experience_years ?? 0 }} Years</strong>
+                            <div>
+                                <span class="show-label">Experience</span>
+                                <strong class="show-value">  {{ $doctor->experience_years ?? 0 }} Years </strong>
                             </div>
 
-                            <div class="col-md-6 mb-3">
-                                <small class="text-muted d-block">Location</small>
-                                <strong>{{ $doctor->location ?? 'N/A' }}</strong>
+                            <div>
+                                <span class="show-label">Location</span>
+                                <strong class="show-value">  {{ $doctor->location ?? 'N/A' }} </strong>
                             </div>
 
-                            <div class="col-md-6 mb-3">
-                                <small class="text-muted d-block">Consultation Fee</small>
-                                <strong class="text-success">৳
-                                    {{ number_format($doctor->consultation_fee ?? 0, 2) }}</strong>
+                            <div>
+                                <span class="show-label">Consultation Fee</span>
+                                <strong class="appointment-provider-fee">  ৳ {{ number_format($doctor->consultation_fee ?? 0, 2) }}</strong>
                             </div>
                         </div>
                     </div>
                 </div>
             @else
-                <div class="alert alert-warning mb-0">
-                    <i class="fas fa-exclamation-triangle mr-2"></i>
-                    Doctor information is no longer available.
+                <div class="appointment-provider-empty">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Doctor information is no longer available.</span>
                 </div>
             @endif
+            {{-- SERVICE INFORMATION --}}
         @else
             @if ($service)
-                <div class="row align-items-center">
-                    <div class="col-md-3 text-center mb-3 mb-md-0">
+                <div class="appointment-provider-profile">
+                    <div class="appointment-provider-image">
                         <img src="{{ asset($service->image ?: 'uploads/images/default.jpg') }}"
-                            alt="{{ $service->title }}" class="rounded shadow-sm"
-                            style="width:180px;height:140px;object-fit:cover;">
+                            alt="{{ $service->title }}">
                     </div>
-                    <div class="col-md-9">
-                        <h3 class="font-weight-bold text-info mb-2">{{ $service->title }}</h3>
-                        <div class="mb-3">
-                            <span class="badge badge-success px-3 py-2">
-                                ৳ {{ number_format($service->price ?? 0, 2) }}
-                            </span>
-                        </div>
 
-                        <div class="mb-3">
-                            <small class="text-muted d-block">Description</small>
-                            <p class="mb-0">{{ $service->description ?? 'No description available.' }}</p>
-                        </div>
+                    <div class="appointment-provider-details">
+                        <h3 class="appointment-provider-name"> {{ $service->title }} </h3>
 
-                        @if (!empty($instructions))
+                        <span class="appointment-provider-tag service-tag">
+                            <i class="fas fa-notes-medical mr-1"></i>
+                            Hospital Service
+                        </span>
+
+                        <div class="appointment-provider-info-grid">
+
                             <div>
-                                <small class="text-muted d-block mb-2">Instructions</small>
-                                <ul class="mb-0 pl-3">
-                                    @foreach ($instructions as $instruction)
-                                        <li>{{ $instruction }}</li>
-                                    @endforeach
-                                </ul>
+                                <span class="show-label">Service Price</span>
+                                <strong class="appointment-provider-fee">৳ {{ number_format($service->price ?? 0, 2) }}</strong>
                             </div>
-                        @endif
+
+                            <div>
+                                <span class="show-label">Service Category</span>
+                                <strong class="show-value">Medical Service</strong>
+                            </div>
+                        </div>
                     </div>
                 </div>
+
+                <div class="appointment-provider-description">
+                    <span class="show-label">Service Description</span>
+                    <p>{{ $service->description ?: 'No description available.' }}  </p>
+                </div>
+
+                @if (!empty($instructions))
+                    <div class="appointment-provider-instructions">
+                        <span class="show-label">
+                            <i class="fas fa-clipboard-list mr-1"></i>
+                            Patient Instructions
+                        </span>
+
+                        <ul>
+                            @foreach ($instructions as $instruction)
+                                <li>{{ $instruction }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
             @else
-                <div class="alert alert-warning mb-0">
-                    <i class="fas fa-exclamation-triangle mr-2"></i>
-                    Service information is no longer available.
+                <div class="appointment-provider-empty">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Service information is no longer available.</span>
                 </div>
             @endif
         @endif
