@@ -82,15 +82,13 @@
             item.setAttribute("aria-selected", isSelected ? "true" : "false");
 
             if (isSelected) {
-                item.classList.add("active");
+                item.classList.add("is-selected");
             }
 
-            const info = document.createElement("span");
-            info.className = "appointment-patient-option-info";
-
+            // Patient avatar
             const image = document.createElement("img");
 
-            image.className = "appointment-patient-avatar";
+            image.className = "appointment-patient-option-avatar";
             image.src = option.dataset.avatar || defaultAvatar;
             image.alt = "";
 
@@ -99,13 +97,14 @@
                 image.src = defaultAvatar;
             };
 
+            // Patient information
             const details = document.createElement("span");
-            details.className = "appointment-patient-info";
+
+            details.className = "appointment-patient-option-info";
 
             const name = document.createElement("span");
 
             name.className = "appointment-patient-option-name";
-
             name.textContent = option.dataset.name || option.textContent.trim();
 
             const contact = document.createElement("span");
@@ -120,23 +119,23 @@
             details.appendChild(name);
             details.appendChild(contact);
 
-            info.appendChild(image);
-            info.appendChild(details);
-
+            // Selected indicator
             const check = document.createElement("i");
 
             check.className = "fas fa-check appointment-patient-option-check";
 
-            item.appendChild(info);
+            item.appendChild(image);
+            item.appendChild(details);
             item.appendChild(check);
 
+            // Select patient
             item.addEventListener("click", function () {
                 select.value = option.value;
 
                 select.dispatchEvent(new Event("change", { bubbles: true }));
 
-                updateSelectedPatient();
                 closeDropdown();
+                trigger.focus();
             });
 
             return item;

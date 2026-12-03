@@ -1,11 +1,13 @@
 (function () {
+    "use strict";
+
     function getElements() {
         const wrapper = document.getElementById("appointmentPatientSelect");
 
         if (!wrapper) return null;
 
         const elements = {
-            wrapper,
+            wrapper: wrapper,
             select: document.getElementById("patient_id"),
             trigger: document.getElementById("appointmentPatientTrigger"),
             dropdown: document.getElementById("appointmentPatientDropdown"),
@@ -20,9 +22,10 @@
             selectedAvatar: document.getElementById("appointmentPatientAvatar"),
         };
 
-        const requiredElements = Object.values(elements);
-
-        if (requiredElements.some((element) => !element)) {
+        if (Object.values(elements).some((element) => !element)) {
+            console.error(
+                "Appointment patient selector: Missing Blade elements.",
+            );
             return null;
         }
 

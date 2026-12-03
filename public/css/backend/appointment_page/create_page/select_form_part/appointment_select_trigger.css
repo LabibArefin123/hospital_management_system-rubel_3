@@ -24,6 +24,47 @@
     border-color: #80b7ee;
 }
 
+.appointment-patient-trigger-info,
+.appointment-patient-trigger-content > span {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    gap: 4px;
+}
+
+.appointment-patient-trigger-name {
+    display: block;
+    overflow: hidden;
+    color: #344054;
+    font-size: 11px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.appointment-patient-trigger-contact {
+    display: block;
+    overflow: hidden;
+    color: #929dab;
+    font-size: 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.appointment-patient-trigger-arrow {
+    flex: 0 0 auto;
+    margin-left: 10px;
+    color: #8492a3;
+    font-size: 11px;
+    transition: transform 0.2s ease;
+}
+
+.appointment-patient-select.is-open
+.appointment-patient-trigger-arrow {
+    transform: rotate(180deg);
+}
+
 .appointment-patient-select.is-open .appointment-patient-trigger {
     box-shadow: 0 0 0 3px rgba(8, 117, 220, 0.08);
 }

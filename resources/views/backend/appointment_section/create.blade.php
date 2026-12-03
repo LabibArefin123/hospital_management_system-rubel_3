@@ -61,11 +61,57 @@
 @stop
 
 @section('js')
-    <script src="{{ asset('js/custom_backend/appointment_menu/create_page/appointment_create.js') }}"></script>
-    {{-- <script src="{{ asset('js/custom_backend/appointment_menu/create_page/appointment_patient_select.js') }}"></script> --}}
-    <script src="{{ asset('js/custom_backend/appointment_menu/create_page/patient_select/patient_select_init.js') }}"></script>
-    <script src="{{ asset('js/custom_backend/appointment_menu/create_page/patient_select/patient_select_dropdown.js') }}"></script>
-    <script src="{{ asset('js/custom_backend/appointment_menu/create_page/patient_select/patient_select_display.js') }}"></script>
-    <script src="{{ asset('js/custom_backend/appointment_menu/create_page/patient_select/patient_select_options.js') }}"></script>
-    <script src="{{ asset('js/custom_backend/appointment_menu/create_page/patient_select/patient_select_events.js') }}"></script>
+    {{-- ==========================================
+    PATIENT SELECT - DEPENDENCIES
+========================================== --}}
+
+    <script src="{{ asset('js/custom_backend/appointment_menu/create_page/patient_select/patient_select_config.js') }}">
+    </script>
+
+    <script src="{{ asset('js/custom_backend/appointment_menu/create_page/patient_select/patient_select_elements.js') }}">
+    </script>
+
+    <script src="{{ asset('js/custom_backend/appointment_menu/create_page/patient_select/patient_select_methods.js') }}">
+    </script>
+
+
+    {{-- ==========================================
+    PATIENT SELECT - EVENT MODULES
+========================================== --}}
+
+    <script src="{{ asset('js/custom_backend/appointment_menu/create_page/patient_select/patient_select_dropdown.js') }}">
+    </script>
+
+    <script src="{{ asset('js/custom_backend/appointment_menu/create_page/patient_select/patient_select_display.js') }}">
+    </script>
+
+    <script src="{{ asset('js/custom_backend/appointment_menu/create_page/patient_select/patient_select_options.js') }}">
+    </script>
+
+    <script src="{{ asset('js/custom_backend/appointment_menu/create_page/patient_select/patient_select_events.js') }}">
+    </script>
+
+
+    {{-- ==========================================
+    PATIENT SELECT - INITIALIZER
+========================================== --}}
+
+    <script src="{{ asset('js/custom_backend/appointment_menu/create_page/patient_select/patient_select_init.js') }}">
+    </script>
+
+
+    {{-- ==========================================
+    APPOINTMENT CREATE
+========================================== --}}
+
+    <script
+        src="{{ asset('js/custom_backend/appointment_menu/create_page/appointment_create/appointment_create_schedule.js') }}">
+    </script>
+
+    <script
+        src="{{ asset('js/custom_backend/appointment_menu/create_page/appointment_create/appointment_create_summary.js') }}">
+    </script>
+
+    <script src="{{ asset('js/custom_backend/appointment_menu/create_page/appointment_create/appointment_create.js') }}">
+    </script>
 @stop

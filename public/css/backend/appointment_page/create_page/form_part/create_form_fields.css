@@ -64,6 +64,34 @@
 .appointment-input-wrapper input::placeholder {
     color: #aab3bf;
 }
+appointment-input-wrapper select#schedule_id {
+    width: 100%;
+    min-width: 0;
+    height: 46px;
+    padding: 0 38px 0 37px;
+    border: 1px solid #e2e8ef;
+    border-radius: 8px;
+    background-color: #fff;
+    color: #344054;
+    font-size: 11px;
+    cursor: pointer;
+    appearance: auto;
+    -webkit-appearance: auto;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.appointment-input-wrapper select#schedule_id:focus {
+    border-color: #80b7ee;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(8,117,220,.08);
+}
+
+.appointment-input-wrapper select#schedule_id:disabled {
+    background-color: #f5f7fa;
+    color: #98a2b3;
+    cursor: not-allowed;
+    opacity: 1;
+}
 
 .appointment-input-wrapper input:focus,
 .appointment-input-wrapper select:focus {

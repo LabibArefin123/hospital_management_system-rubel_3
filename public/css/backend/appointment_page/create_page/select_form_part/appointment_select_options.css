@@ -68,6 +68,19 @@
 
 .appointment-patient-option.is-selected {
     background: #edf5ff;
+    border: 1px solid #d5e8ff;
+}
+
+.appointment-patient-option .appointment-patient-option-info {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    gap: 10px;
+}
+
+.appointment-patient-option.is-selected .appointment-patient-option-name {
+    color: #0875dc;
 }
 
 .appointment-patient-option .appointment-patient-avatar {

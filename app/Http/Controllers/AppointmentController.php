@@ -131,7 +131,7 @@ class AppointmentController extends Controller
             'doctorSchedules',
             'serviceSchedules'
         ));
-    }   
+    }
 
 
     /**
@@ -376,6 +376,7 @@ class AppointmentController extends Controller
             });
 
         /* Guest Patients - Include guest appointments without an associated user account. */
+
         $guestPatients = Appointment::query()
             ->whereNull('user_id')
             ->where(function ($query) {
@@ -396,20 +397,22 @@ class AppointmentController extends Controller
                 $phone = trim((string) $guest->phone);
                 $email = trim((string) $guest->email);
 
-                $userQuery = User::query();
-
-                if ($phone !== '' && $email !== '') {
-                    $userQuery->where(function ($query) use ($phone, $email) {
-                        $query->where('phone', $phone)
-                            ->orWhere('email', $email);
-                    });
-                } elseif ($phone !== '') {
-                    $userQuery->where('phone', $phone);
-                } elseif ($email !== '') {
-                    $userQuery->where('email', $email);
+                // Ignore records with no usable contact information.
+                if ($phone === '' && $email === '') {
+                    return false;
                 }
 
-                return !$userQuery->exists();
+                return !User::query()
+                    ->where(function ($query) use ($phone, $email) {
+                        if ($phone !== '') {
+                            $query->orWhere('phone', $phone);
+                        }
+
+                        if ($email !== '') {
+                            $query->orWhere('email', $email);
+                        }
+                    })
+                    ->exists();
             })
             ->each(function ($guest) {
 
@@ -427,6 +430,7 @@ class AppointmentController extends Controller
             })
             ->sortByDesc('patient_sort_timestamp')
             ->values();
+
 
         /* Doctors and Services  */
         $doctors = Doctor::orderBy('name')->get();

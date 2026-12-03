@@ -1,10 +1,11 @@
 document.addEventListener("appointmentPatientEditSelectReady", function () {
+    "use strict";
+
     const selector = window.appointmentPatientEditSelect;
 
     if (!selector) return;
 
     const { config, state } = selector;
-
     const { wrapper, select, trigger, search } = config;
 
     trigger.addEventListener("click", function () {

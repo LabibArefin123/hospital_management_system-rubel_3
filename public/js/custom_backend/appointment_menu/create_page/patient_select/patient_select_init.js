@@ -1,7 +1,23 @@
 document.addEventListener("DOMContentLoaded", function () {
+    "use strict";
+
+    if (
+        !window.appointmentPatientElements ||
+        !window.appointmentPatientConfig ||
+        !window.appointmentPatientMethods
+    ) {
+        console.error("Patient Select: Required JS dependencies are missing.");
+        return;
+    }
+
     const elements = window.appointmentPatientElements.get();
 
-    if (!elements) return;
+    if (!elements) {
+        console.error(
+            "Patient Select: Required Blade elements were not found.",
+        );
+        return;
+    }
 
     const config = window.appointmentPatientConfig.create(elements);
 
@@ -17,5 +33,6 @@ document.addEventListener("DOMContentLoaded", function () {
     methods.updateSelectedPatient();
     methods.renderOptions();
 
+    // Notify dropdown, display, options and event modules.
     document.dispatchEvent(new CustomEvent("appointmentPatientSelectReady"));
 });

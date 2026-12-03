@@ -1,14 +1,12 @@
 (function () {
+    "use strict";
+
     function createConfig(elements) {
         return {
             ...elements,
-
-            defaultImage: "{{ asset('uploads/images/default.jpg') }}",
-
+            defaultImage: elements.wrapper.dataset.defaultImage || "",
             placeholderName: "Select a patient",
-
             placeholderContact: "Search by name, email or phone",
-
             patientLimit: 6,
         };
     }
@@ -29,6 +27,6 @@
 
     window.appointmentPatientEditConfig = {
         create: createConfig,
-        createState,
+        createState: createState,
     };
 })();

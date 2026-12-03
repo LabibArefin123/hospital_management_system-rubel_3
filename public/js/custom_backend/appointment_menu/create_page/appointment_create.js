@@ -19,6 +19,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const typeInputs = document.querySelectorAll('input[name="type"]');
 
+    if (!patientSelect || !doctorSelect || !serviceSelect || !scheduleSelect)
+        return;
+
+    const scheduleOptions = Array.from(scheduleSelect.options)
+        .filter((option) => option.value !== "")
+        .map((option) => option.cloneNode(true));
+
+    const placeholder = scheduleSelect.options[0];
+
     function getType() {
         return (
             document.querySelector('input[name="type"]:checked')?.value ||
@@ -30,10 +39,15 @@ document.addEventListener("DOMContentLoaded", function () {
         return getType() === "doctor" ? doctorSelect : serviceSelect;
     }
 
+    function getSelectedProvider() {
+        return getProviderSelect().value;
+    }
+
     function updateType() {
         const type = getType();
 
         doctorWrapper.style.display = type === "doctor" ? "block" : "none";
+
         serviceWrapper.style.display = type === "service" ? "block" : "none";
 
         doctorSelect.required = type === "doctor";
@@ -42,50 +56,69 @@ document.addEventListener("DOMContentLoaded", function () {
         doctorSelect.disabled = type !== "doctor";
         serviceSelect.disabled = type !== "service";
 
-        doctorSelect.value = type === "doctor" ? doctorSelect.value : "";
-        serviceSelect.value = type === "service" ? serviceSelect.value : "";
+        if (type === "doctor") {
+            serviceSelect.value = "";
+        } else {
+            doctorSelect.value = "";
+        }
 
         filterSchedules();
+
         updateSummary();
     }
 
     function filterSchedules() {
         const type = getType();
-        const provider = getProviderSelect();
-        const providerId = provider.value;
+        const providerId = getSelectedProvider();
 
-        let availableCount = 0;
+        const previousSchedule = scheduleSelect.value;
 
-        Array.from(scheduleSelect.options).forEach(function (option, index) {
-            if (index === 0) {
-                option.hidden = false;
-                return;
-            }
+        scheduleSelect.innerHTML = "";
 
-            const matches =
+        const firstOption = document.createElement("option");
+
+        firstOption.value = "";
+if (!patientSelect.value) {
+    event.preventDefault();
+
+    document.getElementById("appointmentPatientTrigger")?.focus();
+
+    alert("Please select a patient account.");
+
+    return;
+}
+        let matchingSchedules = scheduleOptions.filter((option) => {
+            return (
                 option.dataset.type === type &&
                 option.dataset.itemId === providerId &&
-                providerId !== "";
-
-            option.hidden = !matches;
-
-            if (matches) availableCount++;
+                providerId !== ""
+            );
         });
 
-        const selectedOption = scheduleSelect.selectedOptions[0];
-
-        if (selectedOption && selectedOption.value && selectedOption.hidden) {
-            scheduleSelect.value = "";
+        if (!providerId) {
+            firstOption.textContent = "Select a provider first";
+        } else if (matchingSchedules.length === 0) {
+            firstOption.textContent = "No available schedules";
+        } else {
+            firstOption.textContent = "Choose an available schedule";
         }
 
-        scheduleSelect.disabled = !providerId;
+        scheduleSelect.appendChild(firstOption);
 
-        if (!providerId) {
-            scheduleSelect.options[0].text = "Select a provider first";
-        } else if (availableCount === 0) {
-            scheduleSelect.options[0].text = "No available schedules";
-        } else {
-            scheduleSelect.options[0].text = "Choose an available schedule";
+        matchingSchedules.forEach((option) => {
+            scheduleSelect.appendChild(option.cloneNode(true));
+        });
+
+        scheduleSelect.disabled = !providerId || matchingSchedules.length === 0;
+
+        if (previousSchedule && !scheduleSelect.disabled) {
+            const existingSchedule = Array.from(scheduleSelect.options).find(
+                (option) => option.value === previousSchedule,
+            );
+
+            if (existingSchedule) {
+                scheduleSelect.value = previousSchedule;
+            }
         }
 
         updateSummary();
@@ -93,66 +126,97 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function updateSummary() {
         const type = getType();
+
         const provider = getProviderSelect();
         const providerOption = provider.selectedOptions[0];
 
         const patientOption = patientSelect.selectedOptions[0];
         const scheduleOption = scheduleSelect.selectedOptions[0];
 
-        summaryPatient.textContent = patientOption?.value
-            ? patientOption.text
-            : "Not selected";
-
-        summaryType.textContent =
-            type === "doctor" ? "Doctor Consultation" : "Healthcare Service";
-
-        summaryProvider.textContent = providerOption?.value
-            ? providerOption.text
-            : "Not selected";
-
-        summarySchedule.textContent =
-            scheduleOption?.value && !scheduleOption.hidden
-                ? scheduleOption.text
+        if (summaryPatient) {
+            summaryPatient.textContent = patientOption?.value
+                ? patientOption.dataset.name || patientOption.textContent.trim()
                 : "Not selected";
+        }
 
-        const fee = providerOption?.dataset.fee || 0;
+        if (summaryType) {
+            summaryType.textContent =
+                type === "doctor"
+                    ? "Doctor Consultation"
+                    : "Healthcare Service";
+        }
 
-        summaryFee.textContent = Number(fee).toLocaleString("en-BD", {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2,
-        });
+        if (summaryProvider) {
+            summaryProvider.textContent = providerOption?.value
+                ? providerOption.textContent.trim()
+                : "Not selected";
+        }
+
+        if (summarySchedule) {
+            summarySchedule.textContent = scheduleOption?.value
+                ? scheduleOption.textContent.trim()
+                : "Not selected";
+        }
+
+        if (summaryFee) {
+            const fee = Number(providerOption?.dataset.fee || 0);
+
+            summaryFee.textContent = fee.toLocaleString("en-BD", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+            });
+        }
     }
 
-    typeInputs.forEach(function (input) {
+    typeInputs.forEach((input) => {
         input.addEventListener("change", updateType);
     });
 
     patientSelect.addEventListener("change", updateSummary);
 
-    doctorSelect.addEventListener("change", function () {
-        filterSchedules();
-    });
+    doctorSelect.addEventListener("change", filterSchedules);
 
-    serviceSelect.addEventListener("change", function () {
-        filterSchedules();
-    });
+    serviceSelect.addEventListener("change", filterSchedules);
 
     scheduleSelect.addEventListener("change", updateSummary);
 
     form.addEventListener("submit", function (event) {
-        if (!scheduleSelect.value) {
-            event.preventDefault();
-            scheduleSelect.focus();
-            alert("Please select an available appointment schedule.");
-            return;
-        }
-
         const provider = getProviderSelect();
 
         if (!provider.value) {
             event.preventDefault();
+
             provider.focus();
-            alert("Please select a doctor or service.");
+
+            alert("Please select a doctor or healthcare service.");
+
+            return;
+        }
+
+        if (!scheduleSelect.value || scheduleSelect.disabled) {
+            event.preventDefault();
+
+            scheduleSelect.focus();
+
+            alert("Please select an available appointment schedule.");
+
+            return;
+        }
+
+        const selectedSchedule = scheduleSelect.selectedOptions[0];
+
+        if (
+            !selectedSchedule ||
+            selectedSchedule.dataset.type !== getType() ||
+            selectedSchedule.dataset.itemId !== provider.value
+        ) {
+            event.preventDefault();
+
+            alert("Please select a valid schedule for the selected provider.");
+
+            scheduleSelect.value = "";
+
+            updateSummary();
         }
     });
 

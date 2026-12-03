@@ -1,4 +1,6 @@
 (function () {
+    "use strict";
+
     function createMethods(config) {
         const {
             wrapper,
@@ -15,10 +17,8 @@
             patientLimit,
         } = config;
 
-        const patientOptions = Array.from(select.options).filter(
-            (option) =>
-                option.value.startsWith("user:") ||
-                option.value.startsWith("appointment:"),
+        const patientOptions = Array.from(select.options).filter((option) =>
+            /^(user|appointment):\d+$/.test(option.value),
         );
 
         function getPatientContact(option) {
@@ -35,6 +35,13 @@
                 : "Registered User";
         }
 
+        function setImageFallback(image) {
+            image.onerror = function () {
+                image.onerror = null;
+                image.src = defaultImage;
+            };
+        }
+
         function createAvatar(option) {
             const image = document.createElement("img");
 
@@ -42,13 +49,7 @@
             image.src = option.dataset.avatar || defaultImage;
             image.alt = "Patient profile";
 
-            image.addEventListener(
-                "error",
-                function () {
-                    image.src = defaultImage;
-                },
-                { once: true },
-            );
+            setImageFallback(image);
 
             return image;
         }
@@ -60,7 +61,6 @@
                 selectedName.textContent = placeholderName;
                 selectedContact.textContent = placeholderContact;
                 selectedAvatar.src = defaultImage;
-
                 return;
             }
 
@@ -70,6 +70,7 @@
             selectedContact.textContent = getPatientContact(option);
 
             selectedAvatar.src = option.dataset.avatar || defaultImage;
+            setImageFallback(selectedAvatar);
         }
 
         function createPatientOption(option) {
@@ -93,24 +94,17 @@
             info.className = "appointment-patient-option-info";
 
             const name = document.createElement("span");
-
             name.className = "appointment-patient-option-name";
-
             name.textContent = option.dataset.name || option.textContent.trim();
 
             const contact = document.createElement("span");
-
             contact.className = "appointment-patient-option-contact";
-
             contact.textContent = getPatientContact(option);
 
-            info.appendChild(name);
-            info.appendChild(contact);
-
+            info.append(name, contact);
             item.appendChild(info);
 
             const type = document.createElement("span");
-
             type.className = "appointment-patient-option-type";
 
             if (option.dataset.patientType === "guest") {
@@ -118,26 +112,20 @@
             }
 
             type.textContent = getPatientType(option);
-
             item.appendChild(type);
 
             const check = document.createElement("i");
-
             check.className = "fas fa-check appointment-patient-option-check";
-
             item.appendChild(check);
 
             item.addEventListener("click", function () {
                 select.value = option.value;
 
-                select.dispatchEvent(
-                    new Event("change", {
-                        bubbles: true,
-                    }),
-                );
+                select.dispatchEvent(new Event("change", { bubbles: true }));
 
                 updateSelectedPatient();
                 closeDropdown();
+                trigger.focus();
             });
 
             return item;
@@ -148,7 +136,7 @@
 
             const query = keyword.trim().toLowerCase();
 
-            const filteredOptions = patientOptions.filter((option) => {
+            let filteredOptions = patientOptions.filter((option) => {
                 const searchableText = [
                     option.dataset.name,
                     option.dataset.email,
@@ -189,20 +177,17 @@
 
             if (!visiblePatients.length) {
                 const empty = document.createElement("div");
-
                 empty.className = "appointment-patient-empty";
 
                 const icon = document.createElement("i");
                 icon.className = "fas fa-user-slash";
 
                 const message = document.createElement("span");
-
                 message.textContent = query
                     ? "No matching patients found."
                     : "No patients available.";
 
                 empty.append(icon, message);
-
                 optionsContainer.appendChild(empty);
 
                 return;
@@ -220,9 +205,7 @@
                 if (!patients.length) return;
 
                 const heading = document.createElement("div");
-
                 heading.className = "appointment-patient-group-label";
-
                 heading.textContent = label;
 
                 optionsContainer.appendChild(heading);
@@ -233,7 +216,6 @@
             }
 
             appendGroup("Registered System Users", registered);
-
             appendGroup("Patients Without Accounts", guests);
         }
 
@@ -242,10 +224,9 @@
             trigger.setAttribute("aria-expanded", "true");
 
             search.value = "";
-
             renderPatients();
 
-            setTimeout(() => search.focus(), 50);
+            search.focus();
         }
 
         function closeDropdown() {
@@ -254,9 +235,11 @@
         }
 
         function toggleDropdown() {
-            wrapper.classList.contains("is-open")
-                ? closeDropdown()
-                : openDropdown();
+            if (wrapper.classList.contains("is-open")) {
+                closeDropdown();
+            } else {
+                openDropdown();
+            }
         }
 
         return {
