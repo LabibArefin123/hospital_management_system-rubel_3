@@ -11,7 +11,6 @@
     </div>
 
     <div class="appointment-summary-body">
-
         <div class="appointment-summary-row">
             <span>Patient</span>
             <strong id="summaryPatient">Not selected</strong>
@@ -50,7 +49,6 @@
             <i class="fas fa-money-bill-wave"></i>
             Cash Payment
         </div>
-
     </div>
 
     <div class="appointment-summary-footer">
