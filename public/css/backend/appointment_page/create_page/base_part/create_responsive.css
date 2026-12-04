@@ -1,0 +1,54 @@
+/* ================================================
+   APPOINTMENT CREATE - RESPONSIVE
+================================================ */
+
+@media (max-width: 576px) {
+    .appointment-create-card {
+        margin-bottom: 17px;
+        border-radius: 11px;
+    }
+
+    .appointment-create-card-header {
+        gap: 10px;
+        padding: 15px;
+    }
+
+    .appointment-create-card-header h3 {
+        font-size: 13px;
+    }
+
+    .appointment-create-card-header p {
+        font-size: 10px;
+    }
+
+    .appointment-create-section-icon {
+        flex-basis: 38px;
+        width: 38px;
+        height: 38px;
+        font-size: 15px;
+    }
+
+    .appointment-create-card-body {
+        padding: 15px;
+    }
+
+    .appointment-required-badge {
+        padding: 4px 7px;
+        font-size: 8px;
+    }
+
+    .appointment-patient-trigger {
+        min-height: 68px;
+        padding: 10px 12px;
+    }
+
+    .appointment-patient-avatar {
+        flex-basis: 40px;
+        width: 40px;
+        height: 40px;
+    }
+
+    .appointment-patient-options {
+        max-height: 220px;
+    }
+}

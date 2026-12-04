@@ -1,0 +1,19 @@
+/* ================================================
+   APPOINTMENT CREATE - BASE LAYOUT
+================================================ */
+
+.appointment-create-container {
+    width: 100%;
+    padding-bottom: 25px;
+}
+
+.appointment-create-alert {
+    margin-bottom: 20px;
+    border: 0;
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+.appointment-create-alert ul {
+    padding-left: 20px;
+}

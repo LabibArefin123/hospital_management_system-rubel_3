@@ -1,0 +1,182 @@
+/* ================================================
+   APPOINTMENT CREATE - PATIENT DROPDOWN
+================================================ */
+
+.appointment-patient-dropdown {
+    position: absolute;
+    top: calc(100% + 7px);
+    right: 0;
+    left: 0;
+    z-index: 1050;
+    display: none;
+    padding: 10px;
+    background: #ffffff;
+    border: 1px solid #e1e7ef;
+    border-radius: 10px;
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.13);
+}
+
+.appointment-patient-select.is-open .appointment-patient-dropdown {
+    display: block;
+    animation: patientDropdownShow 0.16s ease-out;
+}
+
+@keyframes patientDropdownShow {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Search */
+
+.appointment-patient-search {
+    position: relative;
+    margin-bottom: 9px;
+}
+
+.appointment-patient-search > i {
+    position: absolute;
+    top: 50%;
+    left: 13px;
+    color: #98a2b3;
+    font-size: 13px;
+    pointer-events: none;
+    transform: translateY(-50%);
+}
+
+.appointment-patient-search input {
+    width: 100%;
+    height: 42px;
+    padding: 0 13px 0 37px;
+    color: #344054;
+    background: #f8fafc;
+    border: 1px solid #e5eaf1;
+    border-radius: 7px;
+    outline: none;
+    font-size: 12px;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.appointment-patient-search input::placeholder {
+    color: #a0a9b8;
+}
+
+.appointment-patient-search input:focus {
+    background: #ffffff;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.09);
+}
+
+/* Patient options list */
+
+.appointment-patient-options {
+    max-height: 265px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+
+.appointment-patient-options::-webkit-scrollbar {
+    width: 5px;
+}
+
+.appointment-patient-options::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.appointment-patient-options::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+.appointment-patient-option {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 3px;
+    background: #ffffff;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    text-align: left;
+    cursor: pointer;
+    transition:
+        background 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.appointment-patient-option:hover {
+    background: #f5f8ff;
+    border-color: #e4ecff;
+}
+
+.appointment-patient-option.is-selected {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+}
+
+.appointment-patient-option img {
+    flex: 0 0 39px;
+    width: 39px;
+    height: 39px;
+    object-fit: cover;
+    border: 1px solid #e5eaf1;
+    border-radius: 50%;
+}
+
+.appointment-patient-option-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.appointment-patient-option-name,
+.appointment-patient-option-email,
+.appointment-patient-option-phone {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.appointment-patient-option-name {
+    color: #344054;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.appointment-patient-option-email,
+.appointment-patient-option-phone {
+    color: #8993a3;
+    font-size: 10px;
+}
+
+.appointment-patient-option.is-selected .appointment-patient-option-name {
+    color: #1d4ed8;
+}
+
+.appointment-patient-option-check {
+    color: #2563eb;
+    font-size: 13px;
+}
+
+/* Empty dropdown state */
+
+.appointment-patient-empty {
+    padding: 22px 12px;
+    color: #8993a3;
+    font-size: 12px;
+    text-align: center;
+}

@@ -1,0 +1,98 @@
+/* ================================================
+   APPOINTMENT CREATE - COMMON CARDS
+================================================ */
+
+.appointment-create-card {
+    position: relative;
+    width: 100%;
+    margin-bottom: 22px;
+    overflow: visible;
+    background: #ffffff;
+    border: 1px solid #e9edf3;
+    border-radius: 14px;
+    box-shadow: 0 3px 14px rgba(16, 24, 40, 0.04);
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.appointment-create-card:hover {
+    border-color: #dce5f0;
+    box-shadow: 0 7px 22px rgba(16, 24, 40, 0.055);
+}
+
+.appointment-create-card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 19px 22px;
+    background: linear-gradient(135deg, #ffffff, #f9fbff);
+    border-bottom: 1px solid #edf0f5;
+    border-radius: 14px 14px 0 0;
+}
+
+.appointment-create-card-header h3 {
+    margin: 0 0 5px;
+    color: #202c3c;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.2px;
+}
+
+.appointment-create-card-header p {
+    margin: 0;
+    color: #8490a2;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.appointment-create-section-icon {
+    display: flex;
+    flex: 0 0 44px;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    font-size: 17px;
+}
+
+.patient-icon {
+    color: #2563eb;
+    background: #eff6ff;
+}
+
+.appointment-icon {
+    color: #16866c;
+    background: #e8f8f2;
+}
+
+.details-icon {
+    color: #7954c7;
+    background: #f1ebff;
+}
+
+.schedule-icon {
+    color: #c17b18;
+    background: #fff5e5;
+}
+
+.appointment-create-card-body {
+    padding: 22px;
+}
+
+.appointment-required-badge {
+    flex-shrink: 0;
+    margin-left: auto;
+    padding: 5px 10px;
+    color: #dc3545;
+    background: #fff1f2;
+    border: 1px solid #ffe0e3;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
