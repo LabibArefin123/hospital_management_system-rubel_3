@@ -1,17 +1,27 @@
-
 /* =========================================================
    02. APPOINTMENT CARD BODY & FIELDS
 ========================================================= */
 
+/* =========================================================
+   CARD BODY
+========================================================= */
+
 .appointment-create-card-body {
+    width: 100%;
+    min-width: 0;
     padding: 24px;
 }
 
-/* Field Wrapper */
+/* =========================================================
+   FIELD WRAPPER
+========================================================= */
 
 .appointment-field {
     position: relative;
+
+    width: 100%;
     min-width: 0;
+
     margin-bottom: 22px;
 }
 
@@ -19,7 +29,9 @@
     margin-bottom: 0;
 }
 
-/* Field Label */
+/* =========================================================
+   FIELD LABEL
+========================================================= */
 
 .appointment-field > label {
     display: block;
@@ -42,8 +54,161 @@
     font-weight: 800;
 }
 
-/* Provider Field */
+/* =========================================================
+   PROVIDER FIELD
+========================================================= */
 
 .appointment-provider-field {
+    width: 100%;
     min-width: 0;
+}
+
+/* Hide inactive provider field */
+
+.appointment-provider-field[hidden] {
+    display: none !important;
+}
+
+/* =========================================================
+   PROVIDER CONTROL LAYOUT
+   Select + View Button
+========================================================= */
+
+.appointment-provider-control {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+/* Select takes available space */
+
+.appointment-provider-control .appointment-input-wrapper {
+    flex: 1 1 auto;
+
+    width: 100%;
+    min-width: 0;
+}
+
+/* =========================================================
+   VIEW DOCTOR / SERVICE BUTTON
+========================================================= */
+
+.provider-view-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    flex: 0 0 auto;
+
+    min-width: 124px;
+    height: 46px;
+
+    padding: 0 14px;
+
+    color: #2878c7;
+    background: #eff6ff;
+
+    border: 1px solid #cfe2f8;
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 650;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* Button Icon */
+
+.provider-view-button > i {
+    font-size: 13px;
+}
+
+/* Hover */
+
+.provider-view-button:hover {
+    color: #ffffff;
+    background: #2878c7;
+
+    border-color: #2878c7;
+
+    box-shadow: 0 4px 12px rgba(40, 120, 199, 0.16);
+
+    transform: translateY(-1px);
+}
+
+/* Focus */
+
+.provider-view-button:focus-visible {
+    outline: none;
+
+    box-shadow: 0 0 0 3px rgba(40, 120, 199, 0.18);
+}
+
+/* Active */
+
+.provider-view-button:active {
+    transform: translateY(0);
+}
+
+/* Hidden Button */
+
+.provider-view-button[hidden] {
+    display: none !important;
+}
+
+/* =========================================================
+   FIELD VALIDATION
+========================================================= */
+
+.appointment-field-error {
+    display: block;
+
+    margin-top: 7px;
+
+    color: #dc3545;
+
+    font-size: 11px;
+    font-weight: 550;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 575.98px) {
+    .appointment-create-card-body {
+        padding: 18px;
+    }
+
+    .appointment-provider-control {
+        gap: 7px;
+    }
+
+    .provider-view-button {
+        min-width: 44px;
+        width: 44px;
+
+        padding: 0;
+    }
+
+    .provider-view-button span {
+        display: none;
+    }
 }

@@ -61,10 +61,9 @@
 @stop
 
 @section('js')
-    {{-- ==========================================
-    PATIENT SELECT - DEPENDENCIES
-========================================== --}}
-
+    {{-- Create-page provider selection --}}
+    <script src="{{ asset('js/custom_backend/appointment_menu/create_page/provider_select.js') }}"></script>
+    {{--  PATIENT SELECT - DEPENDENCIES --}}
     <script src="{{ asset('js/custom_backend/appointment_menu/create_page/patient_select/patient_select_config.js') }}">
     </script>
 
@@ -90,10 +89,7 @@
     </script>
 
 
-    {{-- ==========================================
-    PATIENT SELECT - EVENT MODULES
-========================================== --}}
-
+    {{--  PATIENT SELECT - EVENT MODULES --}}
     <script src="{{ asset('js/custom_backend/appointment_menu/create_page/patient_select/patient_select_dropdown.js') }}">
     </script>
 

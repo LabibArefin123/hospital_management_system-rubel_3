@@ -98,46 +98,54 @@ class AppointmentController extends Controller
      */
     public function create()
     {
-        abort_unless(auth()->user()->hasRole('admin'), 403);
+        $user = auth()->user();
 
-        $patients = User::whereHas('roles', function ($query) {
-            $query->where('name', 'user');
-        })
-            ->orderBy('name')
-            ->get();
+        abort_unless($user->hasAnyRole(['admin', 'user']), 403);
 
-        $guestPatients = Appointment::query()
-            ->whereNull('user_id')
-            ->where(function ($query) {
-                $query->whereNotNull('phone')
-                    ->orWhereNotNull('email');
+        $patients = collect();
+        $guestPatients = collect();
+
+        if ($user->hasRole('admin')) {
+            $patients = User::whereHas('roles', function ($query) {
+                $query->where('name', 'user');
             })
-            ->latest('id')
-            ->get()
-            ->filter(function ($guest) {
-                $phone = trim((string) $guest->phone);
-                $email = trim((string) $guest->email);
+                ->orderBy('name')
+                ->get();
 
-                if ($phone === '' && $email === '') {
-                    return false;
-                }
+            $guestPatients = Appointment::query()
+                ->whereNull('user_id')
+                ->where(function ($query) {
+                    $query->whereNotNull('phone')
+                        ->orWhereNotNull('email');
+                })
+                ->latest('id')
+                ->get()
+                ->filter(function ($guest) {
+                    $phone = trim((string) $guest->phone);
+                    $email = trim((string) $guest->email);
 
-                return !User::query()
-                    ->where(function ($query) use ($phone, $email) {
-                        if ($phone !== '') {
-                            $query->orWhere('phone', $phone);
-                        }
+                    if ($phone === '' && $email === '') {
+                        return false;
+                    }
 
-                        if ($email !== '') {
-                            $query->orWhere('email', $email);
-                        }
-                    })
-                    ->exists();
-            })
-            ->unique(function ($guest) {
-                return trim((string) $guest->phone) ?: trim((string) $guest->email);
-            })
-            ->values();
+                    return !User::query()
+                        ->where(function ($query) use ($phone, $email) {
+                            if ($phone !== '') {
+                                $query->orWhere('phone', $phone);
+                            }
+
+                            if ($email !== '') {
+                                $query->orWhere('email', $email);
+                            }
+                        })
+                        ->exists();
+                })
+                ->unique(function ($guest) {
+                    return trim((string) $guest->phone)
+                        ?: trim((string) $guest->email);
+                })
+                ->values();
+        }
 
         $defaultPatientImage = asset('uploads/images/default.jpg');
 
