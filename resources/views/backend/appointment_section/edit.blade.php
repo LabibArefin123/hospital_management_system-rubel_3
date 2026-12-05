@@ -69,5 +69,4 @@
 
     {{-- APPOINTMENT EDIT --}}
     <script src="{{ asset('js/custom_backend/appointment_menu/edit_page/appointment_edit.js') }}"></script>
-
 @stop
