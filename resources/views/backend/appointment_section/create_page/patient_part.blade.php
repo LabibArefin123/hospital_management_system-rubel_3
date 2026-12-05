@@ -8,15 +8,15 @@
             <p>Select a registered patient or a previously recorded guest patient.</p>
         </div>
 
-        <span class="appointment-required-badge">Optional</span>
+        <span class="appointment-required-badge">Required</span>
     </div>
 
     <div class="appointment-create-card-body">
         <div class="appointment-field">
-            <label for="patient_id">Select Patient</label>
+            <label for="patient_id">Select Patient<span>*</span></label>
             <div class="appointment-patient-select" id="appointmentPatientSelect"
                 data-default-image="{{ $defaultPatientImage }}">
-                <select name="patient_id" id="patient_id" class="appointment-patient-native">
+                <select name="patient_id" id="patient_id" class="appointment-patient-native" required>
                     <option value="">New Patient / Enter Details Manually</option>
                     @foreach ($patients as $patient)
                         <option value="user:{{ $patient->id }}" data-patient-type="user"

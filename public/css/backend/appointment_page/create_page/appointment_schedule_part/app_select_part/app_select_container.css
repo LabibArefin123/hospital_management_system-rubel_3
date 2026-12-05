@@ -1,8 +1,0 @@
-/* =========================================================
-   SELECT2 CONTAINER
-========================================================= */
-
-.appointment-input-wrapper .select2-container {
-    width: 100% !important;
-    min-width: 0;
-}

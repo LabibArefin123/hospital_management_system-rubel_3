@@ -70,6 +70,21 @@
 
     <script src="{{ asset('js/custom_backend/appointment_menu/create_page/patient_select/patient_select_elements.js') }}">
     </script>
+    <script
+        src="{{ asset('js/custom_backend/appointment_menu/create_page/patient_select/patient_method_part/patient_select_helpers.js') }}">
+    </script>
+
+    <script
+        src="{{ asset('js/custom_backend/appointment_menu/create_page/patient_select/patient_method_part/patient_select_dropdown.js') }}">
+    </script>
+
+    <script
+        src="{{ asset('js/custom_backend/appointment_menu/create_page/patient_select/patient_method_part/patient_select_render.js') }}">
+    </script>
+
+    <script
+        src="{{ asset('js/custom_backend/appointment_menu/create_page/patient_select/patient_method_part/patient_select_search.js') }}">
+    </script>
 
     <script src="{{ asset('js/custom_backend/appointment_menu/create_page/patient_select/patient_select_methods.js') }}">
     </script>

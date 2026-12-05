@@ -4,7 +4,7 @@
 
 .appointment-patient-option-info {
     display: flex;
-    align-items: center;
+    align-items: left;
     flex: 1;
     min-width: 0;
     gap: 11px;
