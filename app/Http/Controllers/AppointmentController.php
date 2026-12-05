@@ -391,11 +391,12 @@ class AppointmentController extends Controller
      */
 
 
+
     public function edit($id)
     {
         $appointment = Appointment::with([
             'user',
-            'doctor',
+            'doctor.user',
             'service',
         ])->findOrFail($id);
 
@@ -408,8 +409,12 @@ class AppointmentController extends Controller
 
         $defaultPatientImage = asset('uploads/images/default.jpg');
 
-        /*Registered Patients / System Users
-        (Include every registered user regardless of role. Latest registered users appear first.) */
+        /*
+    |--------------------------------------------------------------------------
+    | Registered Patients
+    |--------------------------------------------------------------------------
+    */
+
         $patients = User::query()
             ->with('roles')
             ->orderByDesc('created_at')
@@ -420,7 +425,11 @@ class AppointmentController extends Controller
                     $patient->created_at?->timestamp ?? 0;
             });
 
-        /* Guest Patients - Include guest appointments without an associated user account. */
+        /*
+    |--------------------------------------------------------------------------
+    | Guest Patients
+    |--------------------------------------------------------------------------
+    */
 
         $guestPatients = Appointment::query()
             ->whereNull('user_id')
@@ -442,7 +451,7 @@ class AppointmentController extends Controller
                 $phone = trim((string) $guest->phone);
                 $email = trim((string) $guest->email);
 
-                // Ignore records with no usable contact information.
+                // Ignore records without usable contact information.
                 if ($phone === '' && $email === '') {
                     return false;
                 }
@@ -462,11 +471,15 @@ class AppointmentController extends Controller
             ->each(function ($guest) {
 
                 $date = $guest->appointment_date
-                    ? \Carbon\Carbon::parse($guest->appointment_date)->format('Y-m-d')
+                    ? \Carbon\Carbon::parse(
+                        $guest->appointment_date
+                    )->format('Y-m-d')
                     : null;
 
                 $time = $guest->appointment_time
-                    ? \Carbon\Carbon::parse($guest->appointment_time)->format('H:i:s')
+                    ? \Carbon\Carbon::parse(
+                        $guest->appointment_time
+                    )->format('H:i:s')
                     : '00:00:00';
 
                 $guest->patient_sort_timestamp = $date
@@ -476,14 +489,31 @@ class AppointmentController extends Controller
             ->sortByDesc('patient_sort_timestamp')
             ->values();
 
+        /*
+    |--------------------------------------------------------------------------
+    | Doctors and Services
+    |--------------------------------------------------------------------------
+    */
 
-        /* Doctors and Services  */
-        $doctors = Doctor::orderBy('name')->get();
-        $services = Service::orderBy('title')->get();
+        $doctors = Doctor::query()
+            ->with('user')
+            ->orderBy('name')
+            ->get();
 
-        /*Doctor Schedules - Available future schedules + currently booked schedule. */
+        $services = Service::query()
+            ->orderBy('title')
+            ->get();
+
+        /*
+    |--------------------------------------------------------------------------
+    | Doctor Schedules
+    | Available future schedules + current appointment schedule
+    |--------------------------------------------------------------------------
+    */
+
         $doctorSchedules = DoctorSchedule::with('doctor')
             ->where(function ($query) use ($appointment) {
+
                 $query->where(function ($available) {
                     $available->where('is_booked', false)
                         ->whereDate('date', '>=', now()->toDateString());
@@ -491,9 +521,18 @@ class AppointmentController extends Controller
 
                 if ($appointment->type === 'doctor') {
                     $query->orWhere(function ($current) use ($appointment) {
-                        $current->where('doctor_id', $appointment->doctor_id)
-                            ->whereDate('date', $appointment->appointment_date)
-                            ->whereTime('time', $appointment->appointment_time);
+                        $current->where(
+                            'doctor_id',
+                            $appointment->doctor_id
+                        )
+                            ->whereDate(
+                                'date',
+                                $appointment->appointment_date
+                            )
+                            ->whereTime(
+                                'time',
+                                $appointment->appointment_time
+                            );
                     });
                 }
             })
@@ -501,9 +540,16 @@ class AppointmentController extends Controller
             ->orderBy('time')
             ->get();
 
-        /*Service Schedules  */
+        /*
+    |--------------------------------------------------------------------------
+    | Service Schedules
+    | Available future schedules + current appointment schedule
+    |--------------------------------------------------------------------------
+    */
+
         $serviceSchedules = ServiceSchedule::with('service')
             ->where(function ($query) use ($appointment) {
+
                 $query->where(function ($available) {
                     $available->where('is_booked', false)
                         ->whereDate('date', '>=', now()->toDateString());
@@ -511,9 +557,18 @@ class AppointmentController extends Controller
 
                 if ($appointment->type === 'service') {
                     $query->orWhere(function ($current) use ($appointment) {
-                        $current->where('service_id', $appointment->service_id)
-                            ->whereDate('date', $appointment->appointment_date)
-                            ->whereTime('time', $appointment->appointment_time);
+                        $current->where(
+                            'service_id',
+                            $appointment->service_id
+                        )
+                            ->whereDate(
+                                'date',
+                                $appointment->appointment_date
+                            )
+                            ->whereTime(
+                                'time',
+                                $appointment->appointment_time
+                            );
                     });
                 }
             })
@@ -536,6 +591,7 @@ class AppointmentController extends Controller
             )
         );
     }
+
 
     /**
      * Update an existing appointment.
