@@ -1,0 +1,25 @@
+/* =========================================================
+   APPOINTMENT EDIT - CARD
+========================================================= */
+
+/* Main Card */
+
+.appointment-edit-card {
+    position: relative;
+    overflow: visible;
+
+    margin-bottom: 20px;
+
+    background: #fff;
+
+    border: 1px solid #e8edf3;
+    border-radius: 13px;
+
+    box-shadow: 0 4px 16px rgba(28, 43, 61, 0.035);
+}
+
+/* Card Body */
+
+.appointment-edit-card-body {
+    padding: 22px;
+}
