@@ -13,18 +13,23 @@
 
     <div class="appointment-create-card-body">
         <div class="appointment-field">
-            <label for="patient_id">Select Patient<span>*</span></label>
+            <label for="patient_id">Select Patient <span>*</span></label>
+
             <div class="appointment-patient-select" id="appointmentPatientSelect"
-                data-default-image="{{ $defaultPatientImage }}">
-                <select name="patient_id" id="patient_id" class="appointment-patient-native" required>
+                data-default-image="{{ $defaultPatientImage }}" data-ajax-url="{{ route('ajax.appointment') }}">
+
+                {{-- Native select for form submission --}}
+                <select name="patient_id" id="patient_id" class="appointment-patient-native">   
+
                     <option value="">New Patient / Enter Details Manually</option>
+
                     @foreach ($patients as $patient)
                         <option value="user:{{ $patient->id }}" data-patient-type="user"
                             data-name="{{ $patient->name }}" data-email="{{ $patient->email ?? '' }}"
-                            data-phone="{{ $patient->phone ?? '' }}" data-age="{{ $patient->age ?? '' }}"
-                            data-gender="{{ $patient->gender ?? '' }}"
+                            data-phone="{{ $patient->phone ?? '' }}"
                             data-avatar="{{ $patient->profile_picture ? asset($patient->profile_picture) : $defaultPatientImage }}"
-                            {{ old('patient_id') === 'user:' . $patient->id ? 'selected' : '' }}>
+                            @selected(old('patient_id') === 'user:' . $patient->id)>
+
                             {{ $patient->name }}
                         </option>
                     @endforeach
@@ -32,16 +37,18 @@
                     @foreach ($guestPatients as $guest)
                         <option value="appointment:{{ $guest->id }}" data-patient-type="guest"
                             data-name="{{ $guest->name }}" data-email="{{ $guest->email ?? '' }}"
-                            data-phone="{{ $guest->phone ?? '' }}" data-age="{{ $guest->age ?? '' }}"
-                            data-gender="{{ $guest->gender ?? '' }}" data-avatar="{{ $defaultPatientImage }}"
-                            {{ old('patient_id') === 'appointment:' . $guest->id ? 'selected' : '' }}>
+                            data-phone="{{ $guest->phone ?? '' }}" data-avatar="{{ $defaultPatientImage }}"
+                            @selected(old('patient_id') === 'appointment:' . $guest->id)>
+
                             {{ $guest->name }} — Guest
                         </option>
                     @endforeach
                 </select>
 
+                {{-- Custom selector trigger --}}
                 <button type="button" class="appointment-patient-trigger" id="appointmentPatientTrigger"
                     aria-haspopup="listbox" aria-expanded="false">
+
                     <span class="appointment-patient-trigger-content">
                         <img src="{{ $defaultPatientImage }}" alt="Patient" class="appointment-patient-avatar"
                             id="appointmentPatientAvatar">
@@ -60,9 +67,12 @@
                     <i class="fas fa-chevron-down appointment-patient-arrow"></i>
                 </button>
 
+                {{-- Searchable dropdown --}}
                 <div class="appointment-patient-dropdown" id="appointmentPatientDropdown">
+
                     <div class="appointment-patient-search">
                         <i class="fas fa-search"></i>
+
                         <input type="text" id="appointmentPatientSearch" placeholder="Search name, email or phone..."
                             autocomplete="off">
                     </div>
@@ -78,7 +88,8 @@
             @enderror
 
             <small class="appointment-field-help">
-                Select a previous patient to autofill their information, or leave empty to enter a new patient.
+                Select a previous patient to retrieve their information automatically,
+                or leave empty to enter a new patient's details manually.
             </small>
         </div>
     </div>

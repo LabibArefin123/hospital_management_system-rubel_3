@@ -41,7 +41,7 @@
                 <label for="age">Age <span>*</span></label>
                 <div class="appointment-input-wrapper">
                     <i class="fas fa-calendar"></i>
-                    <input type="number" name="age" id="age" min="1" max="120"
+                    <input type="number" name="age" id="age" min="1" max="100"
                         value="{{ old('age') }}" placeholder="Patient age">
                 </div>
 

@@ -11,6 +11,7 @@ use App\Http\Controllers\Frontend\FrontendAppointmentController;
 use App\Http\Controllers\Frontend\FrontendPaymentController;
 use App\Http\Controllers\Frontend\FrontendNewsletterController;
 
+use App\Http\Controllers\AjaxController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DoctorController;
@@ -40,25 +41,25 @@ Route::get('/our-doctors', [FrontendDoctorController::class, 'doctor'])->name('d
 Route::get('/doctor/{id}', [FrontendDoctorController::class, 'doctor_show'])->name('doctor.show');
 
 // FRONTEND SERVICE PART
-Route::get('/service', [FrontendServiceController::class, 'service']) ->name('service');
-Route::get('/service/{id}', [FrontendServiceController::class, 'service_show']) ->name('service.show');
+Route::get('/service', [FrontendServiceController::class, 'service'])->name('service');
+Route::get('/service/{id}', [FrontendServiceController::class, 'service_show'])->name('service.show');
 
 // FRONTEND APPOINTMENT PART
 Route::get('/our-appointments', [FrontendAppointmentController::class, 'appointment'])->name('appointment');
-Route::get('/appointments/doctor-filter', [ FrontendAppointmentController::class,'doctor_appointment_filter'])->name('appointment.doctor.filter');
-Route::get('/appointments/service-filter', [FrontendAppointmentController::class,'service_appointment_filter'])->name('appointment.service.filter');
-Route::post('/appointment-store', [FrontendAppointmentController::class,'appointment_store'])->name('appointment.store');
+Route::get('/appointments/doctor-filter', [FrontendAppointmentController::class, 'doctor_appointment_filter'])->name('appointment.doctor.filter');
+Route::get('/appointments/service-filter', [FrontendAppointmentController::class, 'service_appointment_filter'])->name('appointment.service.filter');
+Route::post('/appointment-store', [FrontendAppointmentController::class, 'appointment_store'])->name('appointment.store');
 
 // FRONTEND PAYMENT PART
 Route::get('/payment/{id}', [FrontendPaymentController::class, 'payment_page'])->name('payment.page');
-Route::post('/payment-store', [FrontendPaymentController::class,'payment_store'])->name('payment.store');
+Route::post('/payment-store', [FrontendPaymentController::class, 'payment_store'])->name('payment.store');
 
 // FRONTEND CONTACT PART
 Route::get('/contact-us', [FrontendContactController::class, 'contact'])->name('contact');
 Route::post('/contact-store', [FrontendContactController::class, 'contact_store'])->name('contact.store');
 
 // NEWSLETTER PART
-Route::post('/newsletter/subscribe', [FrontendNewsletterController::class,'newsletter_store'])->name('newsletter.store');
+Route::post('/newsletter/subscribe', [FrontendNewsletterController::class, 'newsletter_store'])->name('newsletter.store');
 
 //Auth Routes
 require __DIR__ . '/auth.php';
@@ -89,7 +90,7 @@ Route::group(['middleware' => ['auth', 'permission']], function () {
     Route::get('/user_profile_show', [ProfileController::class, 'user_profile_show'])->name('system_users.user_profile_show');
     Route::get('/user_profile_edit', [ProfileController::class, 'user_profile_edit'])->name('system_users.user_profile_edit');
     Route::put('/user_profile_edit', [ProfileController::class, 'user_profile_update'])->name('system_users.user_profile_update');
-
+    Route::get('ajax/appointment', [AjaxController::class, 'appointment'])->name('ajax.appointment');
     //Doctor Menu
     Route::resource('doctors', DoctorController::class);
     Route::resource('doctor-schedules', DoctorScheduleController::class);

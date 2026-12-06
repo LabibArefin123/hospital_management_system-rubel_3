@@ -92,10 +92,7 @@ class AppointmentController extends Controller
         return view('backend.appointment_section.index', compact('doctorAppointments', 'serviceAppointments'));
     }
 
-
-    /**
-     * Create Appointment - Admin Only
-     */
+    /**  * Create Appointment - Admin Only*/
     public function create()
     {
         $user = auth()->user();
@@ -177,7 +174,6 @@ class AppointmentController extends Controller
             'serviceSchedules'
         ));
     }
-
 
     /**
      * Store Appointment - Admin Only
@@ -389,8 +385,6 @@ class AppointmentController extends Controller
      * Show appointment edit page.
      * Only admin users can edit appointments.
      */
-
-
 
     public function edit($id)
     {

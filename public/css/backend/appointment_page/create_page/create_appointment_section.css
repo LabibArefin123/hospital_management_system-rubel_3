@@ -4,8 +4,4 @@
    Main CSS File
 ========================================================= */
 
-@import url("./appointment_schedule_part/appt_type/app_appointment_type.css");
-@import url("./appointment_schedule_part/appt_type/app_appointment_type_grid.css");
-@import url("./appointment_schedule_part/appt_type/app_appointment_type_option.css");
-@import url("./appointment_schedule_part/appt_type/app_appointment_type_state.css");
 @import url("./appointment_schedule_part/app_card_body_fields.css");

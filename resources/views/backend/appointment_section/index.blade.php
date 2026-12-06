@@ -6,62 +6,39 @@
     {{-- Header Part --}}
     <link rel="stylesheet" href="{{ asset('css/backend/appointment_page/index_page/header_part/appointment_header.css') }}">
     {{-- Start of Appointment Filter Part --}}
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/appointment_page/index_page/filter_part/appointment_filter_card.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/appointment_page/index_page/filter_part/appointment_filter_header.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/appointment_page/index_page/filter_part/appointment_filter_body.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/appointment_page/index_page/filter_part/appointment_filter_control.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/appointment_page/index_page/filter_part/appointment_filter_actions.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/appointment_page/index_page/filter_part/appointment_filter_card.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/appointment_page/index_page/filter_part/appointment_filter_header.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/appointment_page/index_page/filter_part/appointment_filter_body.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/appointment_page/index_page/filter_part/appointment_filter_control.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/appointment_page/index_page/filter_part/appointment_filter_actions.css') }}">
     {{-- End of Appointment Filter Part --}}
     {{-- Start of Appointment Card Part --}}
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/appointment_page/index_page/card_part/appointment_card_base.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/appointment_page/index_page/card_part/appointment_card_section.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/appointment_page/index_page/card_part/appointment_card_header.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/appointment_page/index_page/card_part/appointment_card_details.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/appointment_page/index_page/card_part/appointment_card_footer.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/appointment_page/index_page/card_part/appointment_card_empty.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/appointment_page/index_page/card_part/appointment_card_base.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/appointment_page/index_page/card_part/appointment_card_section.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/appointment_page/index_page/card_part/appointment_card_header.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/appointment_page/index_page/card_part/appointment_card_details.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/appointment_page/index_page/card_part/appointment_card_footer.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/appointment_page/index_page/card_part/appointment_card_empty.css') }}">
     {{-- End of Appointment Card Part --}}
     {{-- Start of Patient Part --}}
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/appointment_page/index_page/patient_part/appointment_patient_base.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/appointment_page/index_page/patient_part/appointment_patient_info.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/appointment_page/index_page/patient_part/appointment_patient_meta.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/appointment_page/index_page/patient_part/appointment_patient_base.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/appointment_page/index_page/patient_part/appointment_patient_info.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/appointment_page/index_page/patient_part/appointment_patient_meta.css') }}">
     {{-- End of Patient Part --}}
     {{-- Start of Provider Part --}}
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/appointment_page/index_page/provider_part/appointment_provider_base.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/appointment_page/index_page/provider_part/appointment_provider_image.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/appointment_page/index_page/provider_part/appointment_provider_info.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/appointment_page/index_page/provider_part/appointment_provider_base.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/appointment_page/index_page/provider_part/appointment_provider_image.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/appointment_page/index_page/provider_part/appointment_provider_info.css') }}">
     {{-- End of Patient Part --}}
     <link rel="stylesheet" href="{{ asset('css/backend/appointment_page/index_page/appointment_action.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/appointment_page/index_page/appointment_resp.css') }}">
     {{-- Start of Pagination --}}
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/appointment_page/index_page/pagination_part/appointment_pagination_base.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/appointment_page/index_page/pagination_part/appointment_pagination_info.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/appointment_page/index_page/pagination_part/appointment_pagination_navigation.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/appointment_page/index_page/pagination_part/appointment_pagination_states.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/appointment_page/index_page/pagination_part/appointment_pagination_resp.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/appointment_page/index_page/pagination_part/appointment_pagination_mobile.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/appointment_page/index_page/pagination_part/appointment_pagination_base.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/appointment_page/index_page/pagination_part/appointment_pagination_info.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/appointment_page/index_page/pagination_part/appointment_pagination_navigation.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/appointment_page/index_page/pagination_part/appointment_pagination_states.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/appointment_page/index_page/pagination_part/appointment_pagination_resp.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/appointment_page/index_page/pagination_part/appointment_pagination_mobile.css') }}">
     {{-- End of Pagination Part --}}
 @stop
 
