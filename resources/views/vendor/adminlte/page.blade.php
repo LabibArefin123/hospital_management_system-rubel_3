@@ -43,9 +43,22 @@
 {{-- Validation Modal CSS Start  --}}
 <link rel="stylesheet" href="{{ asset('css/backend/custom_components/validation_part/validation_modal.css') }}">
 <link rel="stylesheet" href="{{ asset('css/backend/custom_components/validation_part/validation_modal_icon.css') }}">
-<link rel="stylesheet"
-    href="{{ asset('css/backend/custom_components/validation_part/validation_modal_actions.css') }}">
+<link rel="stylesheet" href="{{ asset('css/backend/custom_components/validation_part/validation_modal_actions.css') }}">
 {{-- Validation Modal CSS End  --}}
+{{-- Off Date Modal CSS Start  --}}
+<link rel="stylesheet" href="{{ asset('css/backend/custom_components/global_modal/off_date_modal/offday_modal_base.css') }}">
+<link rel="stylesheet" href="{{ asset('css/backend/custom_components/global_modal/off_date_modal/offday_modal_content.css') }}">
+<link rel="stylesheet" href="{{ asset('css/backend/custom_components/global_modal/off_date_modal/offday_modal_dialog.css') }}">
+<link rel="stylesheet" href="{{ asset('css/backend/custom_components/global_modal/off_date_modal/offday_modal_actions.css') }}">
+<link rel="stylesheet" href="{{ asset('css/backend/custom_components/global_modal/off_date_modal/offday_modal_resp.css') }}">
+{{--  Off Date Modal CSS End  --}}
+{{-- Off Time Modal CSS Start  --}}
+<link rel="stylesheet" href="{{ asset('css/backend/custom_components/global_modal/schedule_time_modal/time_modal_base.css') }}">
+<link rel="stylesheet" href="{{ asset('css/backend/custom_components/global_modal/schedule_time_modal/time_modal_content.css') }}">
+<link rel="stylesheet" href="{{ asset('css/backend/custom_components/global_modal/schedule_time_modal/time_modal_dialog.css') }}">
+<link rel="stylesheet" href="{{ asset('css/backend/custom_components/global_modal/schedule_time_modal/time_modal_actions.css') }}">
+<link rel="stylesheet" href="{{ asset('css/backend/custom_components/global_modal/schedule_time_modal/time_modal_resp.css') }}">
+{{--  Off Time Modal CSS End  --}}
 {{-- Appointment Status Start  --}}
 <link rel="stylesheet" href="{{ asset('css/backend/custom_components/appointment_status/status_modal.css') }}">
 <link rel="stylesheet" href="{{ asset('css/backend/custom_components/appointment_status/status_modal_header.css') }}">
@@ -64,6 +77,8 @@
 
 @section('body')
     <div class="wrapper">
+        @include('backend.global_modals.schedule_time_modal')
+        @include('backend.global_modals.off_date_modal')
         @include('backend.global_modals.validation_modal')
         @include('backend.global_modals.non_user_modal')
         @include('backend.global_modals.user_modal')

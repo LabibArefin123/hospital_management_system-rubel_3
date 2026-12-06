@@ -1,0 +1,66 @@
+
+@media (max-width: 991.98px) {
+    .calendar-main {
+        grid-template-columns: 185px minmax(0, 1fr);
+    }
+
+    .calendar-toolbar {
+        padding: 13px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .schedule-page-heading {
+        align-items: flex-start;
+    }
+
+    .calendar-main {
+        grid-template-columns: 1fr;
+    }
+
+    .calendar-doctor-sidebar {
+        border-right: 0;
+        border-bottom: 1px solid #edf0f4;
+    }
+
+    .doctor-sidebar-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .doctor-sidebar-item {
+        min-width: 0;
+    }
+
+    .calendar-toolbar {
+        align-items: flex-start;
+    }
+
+    .calendar-toolbar-left {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .schedule-page-heading {
+        flex-direction: column;
+    }
+
+    .calendar-toolbar {
+        flex-direction: column;
+    }
+
+    .calendar-view-label {
+        display: none;
+    }
+
+    .doctor-sidebar-list {
+        grid-template-columns: 1fr;
+    }
+
+    .calendar-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

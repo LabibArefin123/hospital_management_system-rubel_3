@@ -26,6 +26,3 @@
     @include('backend.doctor_schedule_section.partial_layout.create_page.part_2')
 @stop
 
-@section('js')
-    <script src="{{ asset('js/custom_backend/schedule_section/create_page/doctor-preview.js') }}"></script>
-@stop

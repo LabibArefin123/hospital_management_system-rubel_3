@@ -1,0 +1,120 @@
+.doctor-calendar {
+    background: #fff;
+    border: 1px solid #e8edf3;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 14px rgba(25, 42, 70, 0.04);
+}
+
+.schedule-page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.schedule-page-heading h1 {
+    margin: 0;
+    color: #243247;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.schedule-page-heading p {
+    margin: 5px 0 0;
+    color: #8793a5;
+    font-size: 13px;
+}
+
+.schedule-add-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    color: #fff;
+    background: #2563eb;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.schedule-add-btn:hover {
+    color: #fff;
+    background: #1d4ed8;
+}
+
+.calendar-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 18px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.calendar-toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.calendar-month-title {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.calendar-month-title span {
+    color: #25344a;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.calendar-month-title small {
+    color: #8b96a7;
+    font-size: 11px;
+}
+
+.calendar-navigation {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.calendar-nav-btn,
+.calendar-today-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 31px;
+    padding: 0 10px;
+    color: #536176;
+    background: #f6f8fb;
+    border: 1px solid #e9edf2;
+    border-radius: 6px;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.calendar-nav-btn {
+    width: 31px;
+    padding: 0;
+}
+
+.calendar-nav-btn:hover,
+.calendar-today-btn:hover {
+    color: #2563eb;
+    background: #eff6ff;
+}
+
+.calendar-view-label {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.calendar-view-label i {
+    margin-right: 5px;
+    color: #2563eb;
+}

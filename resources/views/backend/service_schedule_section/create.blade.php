@@ -25,5 +25,6 @@
 @stop
 
 @section('js')
+    <script src="{{ asset('js/custom_backend/service_schedule/create_page/service-schedule.js') }}"></script>
     <script src="{{ asset('js/custom_backend/service_schedule/create_page/service-preview.js') }}"></script>
 @stop

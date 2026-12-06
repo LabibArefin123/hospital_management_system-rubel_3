@@ -1,0 +1,259 @@
+.ds-date-group + .ds-date-group {
+    margin-top: 15px;
+}
+
+.ds-date-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 9px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid #edf1f6;
+}
+
+.ds-date-icon {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    background: #eef4ff;
+    color: #3976df;
+}
+
+.ds-date-heading strong {
+    color: #334155;
+    font-size: 0.72rem;
+}
+
+.ds-date-heading > div:nth-child(2) {
+    display: flex;
+    flex-direction: column;
+}
+
+.ds-date-heading > div:nth-child(2) span {
+    color: #94a3b8;
+    font-size: 0.6rem;
+}
+
+.ds-date-count {
+    margin-left: auto;
+    padding: 4px 7px;
+    border-radius: 5px;
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 0.58rem;
+}
+
+.ds-schedule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.ds-schedule-item {
+    padding: 10px;
+    border: 1px solid #edf1f6;
+    border-left: 3px solid transparent;
+    border-radius: 8px;
+    background: #fafbfd;
+    transition: 0.2s;
+}
+
+.ds-schedule-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.ds-schedule-item.is-available {
+    border-left-color: #16a36a;
+}
+.ds-schedule-item.is-booked {
+    border-left-color: #e05260;
+}
+
+.ds-schedule-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+}
+
+.ds-schedule-time {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #334155;
+}
+
+.ds-schedule-time strong {
+    font-size: 0.72rem;
+}
+
+.ds-schedule-time i {
+    color: #94a3b8;
+}
+
+.ds-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 6px;
+    border-radius: 5px;
+    font-size: 0.56rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.ds-status span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.status-available {
+    background: #eaf8f0;
+    color: #158653;
+}
+.status-available span {
+    background: #16a36a;
+}
+
+.status-booked {
+    background: #fff0f0;
+    color: #d94b5a;
+}
+.status-booked span {
+    background: #e05260;
+}
+
+.ds-schedule-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px solid #edf1f6;
+}
+
+.ds-action-btn {
+    width: 29px;
+    height: 27px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 6px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.ds-action-view {
+    background: #eaf3ff;
+    color: #2871d8 !important;
+}
+.ds-action-edit {
+    background: #fff5df;
+    color: #d69b1e !important;
+}
+.ds-action-delete {
+    background: #fff0f0;
+    color: #dc4e5c !important;
+}
+
+.ds-action-view:hover {
+    background: #2871d8;
+    color: #fff !important;
+}
+.ds-action-edit:hover {
+    background: #d69b1e;
+    color: #fff !important;
+}
+.ds-action-delete:hover {
+    background: #dc4e5c;
+    color: #fff !important;
+}
+
+.ds-delete-form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.ds-doctor-empty,
+.ds-empty-state {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    padding: 35px 15px;
+    text-align: center;
+}
+
+.ds-doctor-empty i,
+.ds-empty-icon {
+    margin-bottom: 10px;
+    color: #cbd5e1;
+    font-size: 27px;
+}
+
+.ds-doctor-empty strong,
+.ds-empty-state h3 {
+    color: #475569;
+    font-weight: 800;
+}
+
+.ds-doctor-empty span,
+.ds-empty-state p {
+    color: #94a3b8;
+    font-size: 0.72rem;
+}
+
+.ds-empty-state {
+    padding: 55px 20px;
+    border: 1px dashed #dce4ed;
+    border-radius: 13px;
+    background: #fff;
+}
+
+.ds-empty-state h3 {
+    margin: 5px 0;
+    font-size: 1rem;
+}
+
+.ds-empty-state p {
+    max-width: 400px;
+    line-height: 1.7;
+}
+
+/* Card View */
+
+.ds-page[data-view="cards"] .ds-doctor-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ds-page[data-view="cards"] .ds-schedule-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.ds-page[data-view="cards"] .ds-schedule-item {
+    padding: 12px;
+    border: 1px solid #edf1f6;
+    border-top: 3px solid transparent;
+}
+
+.ds-page[data-view="cards"] .ds-schedule-item.is-available {
+    border-top-color: #16a36a;
+}
+
+.ds-page[data-view="cards"] .ds-schedule-item.is-booked {
+    border-top-color: #e05260;
+}
+
+.ds-page[data-view="cards"] .ds-schedule-main {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 9px;
+}

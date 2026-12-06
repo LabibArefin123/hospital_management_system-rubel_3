@@ -1,0 +1,146 @@
+.calendar-main {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    min-height: 360px;
+}
+
+.calendar-doctor-sidebar {
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #edf0f4;
+    background: #fbfcfe;
+}
+
+.doctor-sidebar-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 14px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.doctor-sidebar-heading h3 {
+    margin: 0;
+    color: #2d3b50;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.doctor-sidebar-heading span {
+    display: block;
+    margin-top: 3px;
+    color: #929daf;
+    font-size: 11px;
+}
+
+.doctor-sidebar-heading > i {
+    color: #2563eb;
+    font-size: 18px;
+}
+
+.doctor-sidebar-list {
+    flex: 1;
+}
+
+.doctor-sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 72px;
+    padding: 11px 13px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.doctor-sidebar-avatar {
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #e8eef8;
+}
+
+.doctor-sidebar-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.doctor-sidebar-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.doctor-sidebar-info strong {
+    overflow: hidden;
+    color: #344258;
+    font-size: 12px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.doctor-sidebar-info span {
+    color: #16a36a;
+    font-size: 10px;
+}
+
+.doctor-sidebar-info small {
+    color: #929daf;
+    font-size: 10px;
+}
+
+.doctor-sidebar-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    border-top: 1px solid #edf0f4;
+}
+
+.doctor-sidebar-pagination a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 27px;
+    height: 27px;
+    color: #526176;
+    background: #fff;
+    border: 1px solid #e4e9f0;
+    border-radius: 6px;
+    font-size: 10px;
+    text-decoration: none;
+}
+
+.doctor-sidebar-pagination a:hover {
+    color: #2563eb;
+    border-color: #2563eb;
+}
+
+.doctor-sidebar-pagination a.disabled {
+    pointer-events: none;
+    opacity: 0.35;
+}
+
+.doctor-sidebar-pagination span {
+    color: #788599;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.doctor-sidebar-empty {
+    padding: 35px 10px;
+    color: #9aa5b5;
+    text-align: center;
+}
+
+.doctor-sidebar-empty i {
+    font-size: 24px;
+}
+
+.doctor-sidebar-empty p {
+    margin: 8px 0 0;
+    font-size: 12px;
+}

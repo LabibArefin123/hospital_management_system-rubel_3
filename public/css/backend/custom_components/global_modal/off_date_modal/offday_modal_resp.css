@@ -1,0 +1,29 @@
+
+/* ==========================================
+   Friday Off-Day Modal Responsive
+========================================== */
+
+@media (max-width: 480px) {
+
+    /* Dialog */
+
+    .schedule-offday-dialog {
+        padding: 28px 22px 24px;
+        border-radius: 17px;
+    }
+
+    /* Heading */
+
+    .schedule-offday-content h3 {
+        font-size: 20px;
+    }
+
+    /* Icon */
+
+    .schedule-offday-icon {
+        width: 65px;
+        height: 65px;
+
+        font-size: 26px;
+    }
+}

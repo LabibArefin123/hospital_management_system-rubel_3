@@ -1,0 +1,94 @@
+.ds-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 17px 20px;
+    border: 1px solid #e8edf3;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.ds-toolbar-info h3 {
+    margin: 0 0 4px;
+    color: #263449;
+    font-size: 0.98rem;
+    font-weight: 800;
+}
+
+.ds-toolbar-info p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 0.72rem;
+}
+
+.ds-view-switch {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid #e6ebf2;
+    border-radius: 9px;
+    background: #f8fafc;
+}
+
+.ds-view-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 14px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #8491a4;
+    font-size: 0.73rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.ds-view-btn:hover,
+.ds-view-btn.active {
+    background: #fff;
+    color: #2563eb;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.ds-view-btn:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+.ds-legend {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 15px 3px;
+}
+
+.ds-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #64748b;
+    font-size: 0.7rem;
+}
+
+.ds-legend-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.ds-legend-dot.available {
+    background: #16a36a;
+}
+.ds-legend-dot.booked {
+    background: #e05260;
+}
+
+.ds-legend-right {
+    margin-left: auto;
+    color: #94a3b8;
+    font-size: 0.7rem;
+}

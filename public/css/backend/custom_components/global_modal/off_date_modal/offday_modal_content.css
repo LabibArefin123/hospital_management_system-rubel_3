@@ -1,0 +1,52 @@
+/* ==========================================
+   Friday Off-Day Modal Content
+========================================== */
+
+/* Main Content */
+
+.schedule-offday-content {
+    margin-bottom: 25px;
+}
+
+/* Badge */
+
+.schedule-offday-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 7px 13px;
+    margin-bottom: 15px;
+
+    border-radius: 30px;
+
+    background: #fff1f2;
+    color: #be123c;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+/* Heading */
+
+.schedule-offday-content h3 {
+    margin: 0 0 12px;
+
+    color: #172033;
+
+    font-size: 23px;
+    font-weight: 750;
+}
+
+/* Description */
+
+.schedule-offday-content p {
+    margin: 0;
+
+    color: #64748b;
+
+    font-size: 14px;
+    line-height: 1.7;
+}

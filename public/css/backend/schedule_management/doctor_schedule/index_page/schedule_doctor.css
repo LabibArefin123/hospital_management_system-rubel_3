@@ -1,0 +1,120 @@
+.ds-doctor-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: start;
+    gap: 15px;
+}
+
+.ds-doctor-column {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #e8edf3;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+}
+
+.ds-doctor-header {
+    padding: 15px;
+    border-bottom: 1px solid #edf1f6;
+}
+
+.ds-doctor-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ds-doctor-avatar {
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+    overflow: hidden;
+    padding: 2px;
+    border: 1px solid #e5ebf3;
+    border-radius: 50%;
+}
+
+.ds-doctor-avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.ds-doctor-info {
+    min-width: 0;
+}
+
+.ds-doctor-info h4 {
+    margin: 0 0 5px;
+    overflow: hidden;
+    color: #263449;
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ds-doctor-info span {
+    color: #94a3b8;
+    font-size: 0.63rem;
+}
+
+.ds-doctor-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.ds-doctor-stat {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    padding: 8px;
+    border-radius: 7px;
+}
+
+.ds-doctor-stat strong {
+    font-size: 0.9rem;
+}
+.ds-doctor-stat span {
+    font-size: 0.6rem;
+    font-weight: 700;
+}
+
+.ds-doctor-stat.available {
+    background: #effbf4;
+    color: #158653;
+}
+
+.ds-doctor-stat.booked {
+    background: #fff2f2;
+    color: #d94b5a;
+}
+
+.ds-doctor-body {
+    min-height: 120px;
+    padding: 13px 11px;
+}
+
+.ds-doctor-footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 11px 13px;
+    border-top: 1px solid #edf1f6;
+    background: #fbfcfe;
+}
+
+.ds-doctor-footer span {
+    color: #8491a4;
+    font-size: 0.62rem;
+    font-weight: 700;
+}
+
+.ds-doctor-footer-indicator,
+.ds-doctor-footer-indicator i {
+    color: #16a36a !important;
+}

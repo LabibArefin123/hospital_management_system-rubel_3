@@ -1,0 +1,41 @@
+
+/* ==========================================
+   Friday Off-Day Modal Actions
+========================================== */
+
+.schedule-offday-close {
+    width: 100%;
+    min-height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: #e11d48;
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+/* Hover */
+
+.schedule-offday-close:hover {
+    background: #be123c;
+    transform: translateY(-2px);
+}
+
+/* Focus */
+
+.schedule-offday-close:focus-visible {
+    outline: 3px solid rgba(225, 29, 72, 0.3);
+    outline-offset: 3px;
+}

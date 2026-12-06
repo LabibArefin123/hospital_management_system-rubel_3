@@ -19,6 +19,11 @@
   <script src="{{ asset('js/custom_backend/global_modal/user_modal.js') }}"></script>
   <script src="{{ asset('js/custom_backend/global_modal/doctor_modal.js') }}"></script>
   <script src="{{ asset('js/custom_backend/global_modal/service_modal.js') }}"></script>
+  <script src="{{ asset('js/custom_backend/global_modal/global_schedule_manager.js') }}"></script>
+  <script src="{{ asset('js/custom_backend/doctor_schedule/doctor_schedule_date.js') }}"></script>
+  <script src="{{ asset('js/custom_backend/doctor_schedule/doctor_schedule_time.js') }}"></script>
+  <script src="{{ asset('js/custom_backend/service_schedule/service_schedule_date.js') }}"></script>
+  <script src="{{ asset('js/custom_backend/service_schedule/service_schedule_time.js') }}"></script>
   <script src="{{ asset('js/custom_backend/logout.js') }}"></script>
   <script src="{{ asset('js/custom_backend/phone_validation.js') }}"></script>
   <script src="{{ asset('js/custom_backend/data-table-loader.js') }}"></script>

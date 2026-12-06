@@ -1,0 +1,84 @@
+@media (max-width: 1199.98px) {
+    .ds-overview {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .ds-doctor-grid,
+    .ds-page[data-view="cards"] .ds-doctor-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767.98px) {
+    .ds-page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .ds-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .ds-view-switch {
+        width: 100%;
+    }
+
+    .ds-view-btn {
+        flex: 1;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .ds-page-heading h1 {
+        font-size: 1.2rem;
+    }
+
+    .ds-add-btn {
+        width: 100%;
+    }
+
+    .ds-overview {
+        gap: 9px;
+    }
+
+    .ds-overview-card {
+        gap: 9px;
+        padding: 12px 10px;
+    }
+
+    .ds-overview-icon {
+        width: 35px;
+        height: 35px;
+        flex-basis: 35px;
+    }
+
+    .ds-doctor-grid,
+    .ds-page[data-view="cards"] .ds-doctor-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ds-page[data-view="cards"] .ds-schedule-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ds-legend {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .ds-legend-right {
+        width: 100%;
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 380px) {
+    .ds-overview {
+        grid-template-columns: 1fr;
+    }
+
+    .ds-page[data-view="cards"] .ds-schedule-list {
+        grid-template-columns: 1fr;
+    }
+}

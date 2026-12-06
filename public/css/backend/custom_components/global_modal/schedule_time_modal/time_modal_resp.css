@@ -1,0 +1,39 @@
+/* ==========================================
+   Schedule Time Modal Responsive
+========================================== */
+
+@media (max-width: 480px) {
+    /* Dialog */
+
+    .schedule-time-dialog {
+        padding: 28px 20px 24px;
+        border-radius: 17px;
+    }
+
+    /* Heading */
+
+    .schedule-time-content h3 {
+        font-size: 20px;
+    }
+
+    /* Icon */
+
+    .schedule-time-icon {
+        width: 65px;
+        height: 65px;
+
+        font-size: 26px;
+    }
+
+    /* Time Range */
+
+    .schedule-time-range {
+        gap: 10px;
+    }
+
+    /* Time Values */
+
+    .schedule-time-range-item strong {
+        font-size: 15px;
+    }
+}

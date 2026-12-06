@@ -1,0 +1,112 @@
+
+/* ==========================================
+   Schedule Time Modal Content
+========================================== */
+
+/* Main Content */
+
+.schedule-time-content {
+    margin-bottom: 24px;
+}
+
+/* Badge */
+
+.schedule-time-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 7px 13px;
+    margin-bottom: 15px;
+
+    border-radius: 30px;
+
+    background: #fff7ed;
+    color: #c2410c;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+/* Heading */
+
+.schedule-time-content h3 {
+    margin: 0 0 12px;
+
+    color: #172033;
+
+    font-size: 23px;
+    font-weight: 750;
+}
+
+/* Description */
+
+.schedule-time-content p {
+    margin: 0;
+
+    color: #64748b;
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Allowed Time Range */
+
+.schedule-time-range {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+
+    margin-top: 24px;
+    padding: 18px 12px;
+
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+}
+
+/* Individual Time Item */
+
+.schedule-time-range-item {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Time Icons */
+
+.schedule-time-range-item i {
+    color: #64748b;
+    font-size: 17px;
+}
+
+/* Time Labels */
+
+.schedule-time-range-item span {
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Time Values */
+
+.schedule-time-range-item strong {
+    color: #172033;
+    font-size: 17px;
+    font-weight: 750;
+}
+
+/* Divider */
+
+.schedule-time-range-divider {
+    width: 1px;
+    height: 55px;
+
+    background: #e2e8f0;
+}
