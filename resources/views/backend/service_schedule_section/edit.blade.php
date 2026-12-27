@@ -4,16 +4,11 @@
 
 @section('adminlte_css')
     <link rel="stylesheet" href="{{ asset('css/backend/schedule_management/service_schedule/edit_page/input_hidden.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/schedule_management/service_schedule/shared_layout/service_header.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/schedule_management/service_schedule/shared_layout/service_preview.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/schedule_management/service_schedule/shared_layout/service_form.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/schedule_management/service_schedule/shared_layout/service_actions.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/schedule_management/service_schedule/shared_layout/service_resp.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/schedule_management/service_schedule/shared_layout/service_header.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/schedule_management/service_schedule/shared_layout/service_preview.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/schedule_management/service_schedule/shared_layout/service_form.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/schedule_management/service_schedule/shared_layout/service_actions.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/schedule_management/service_schedule/shared_layout/service_resp.css') }}">
 @stop
 
 @section('content_header')

@@ -3,16 +3,11 @@
 @section('title', 'Service Schedules')
 
 @section('adminlte_css')
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/schedule_management/service_schedule/index_page/service_schedule_base.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/schedule_management/service_schedule/index_page/service_schedule_header.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/schedule_management/service_schedule/index_page/service_schedule_cards.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/schedule_management/service_schedule/index_page/service_schedule_actions.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/schedule_management/service_schedule/index_page/service_schedule_resp.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/schedule_management/service_schedule/index_page/service_schedule_base.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/schedule_management/service_schedule/index_page/service_schedule_header.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/schedule_management/service_schedule/index_page/service_schedule_cards.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/schedule_management/service_schedule/index_page/service_schedule_actions.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/schedule_management/service_schedule/index_page/service_schedule_resp.css') }}">
 @stop
 
 @section('content_header')
